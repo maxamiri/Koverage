@@ -1,0 +1,149 @@
+//! The encoder (DEF-11): the bytes of `<prefix>.series.csv` and `<prefix>.summary.csv`
+//! (REQ-E-9…REQ-E-13, a `disk` run).
+
+ghost { from Rattle.core.specs.Numbers.Decimal use of_natural, of_integer };
+ghost { from Rattle.kcore.specs.Emit use renderSeries, renderSummary, putArea, unionName, windowMeanName };
+
+use crate::Out;
+use crate::Mode;
+
+/// canonical decimal of `n` (REQ-E-13): `0`, or its digits with no leading zero
+#[total]
+pub fn dec(n: u64) -> Vec<u8>
+    ensures { result ≡ of_natural n }
+{
+    if n < 10 {
+        let mut out: Vec<u8> = Vec::new();
+        out.push((48 + n) as u8);
+        out
+    } else {
+        let mut out = dec(n / 10);
+        out.push((48 + n % 10) as u8);
+        out
+    }
+}
+
+/// the decimal form of the history setting `K` (the one place a `-` is legal, REQ-E-13)
+#[total]
+pub fn decK(K: i64) -> Vec<u8>
+    ensures { result ≡ of_integer K }
+{
+    let mut out: Vec<u8> = Vec::new();
+    if K < 0 {
+        out.push(45);
+        let u: u64 = K.cast_unsigned();
+        out.extend_from_bytes(&dec(u.wrapping_neg()));
+    } else {
+        out.extend_from_bytes(&dec(K.cast_unsigned()));
+    }
+    out
+}
+
+/// appends `b` to `out`
+#[total]
+fn put(out: &mut Vec<u8>, b: u8)
+    ensures { out.new ≡ out.old ++ [ b ] }
+{
+    out.push(b);
+}
+
+/// appends the literal `lit` to `out`
+#[total]
+fn puts(out: &mut Vec<u8>, lit: &[u8])
+    ensures { out.new ≡ out.old ++ lit.now }
+{
+    out.extend_from_bytes(lit);
+}
+
+/// `area=<W>x<L>` followed by LF
+#[total]
+fn areaLine(out: &mut Vec<u8>, w: u64, l: u64)
+    ensures { out.new ≡ out.old ++ putArea w l }
+{
+    out.extend_from_bytes(b"area=");
+    out.extend_from_bytes(&dec(w));
+    out.push(120);
+    out.extend_from_bytes(&dec(l));
+    out.push(10);
+}
+
+/// `<name><value>` followed by LF: `out ++ name ++ dec(value) ++ LF`
+#[total]
+fn line(out: &mut Vec<u8>, name: &[u8], value: u64)
+    ensures { out.new ≡ out.old ++ name.now ++ of_natural value ++ [ 10 ] }
+{
+    out.extend_from_bytes(name);
+    out.extend_from_bytes(&dec(value));
+    out.push(10);
+}
+
+/// the series file of a `disk` run: the six header lines of REQ-E-9 and the rows of REQ-E-10
+#[total]
+pub fn emitSeries(o: &Out, sha: &[u8]) -> Vec<u8>
+    ensures { result ≡ renderSeries o.now.areaW o.now.areaL o.now.radiusM o.now.history sha.now o.now.series }
+{
+    let mut out: Vec<u8> = Vec::new();
+    puts(&mut out, b"koverage-coverage-series v1\n");
+    puts(&mut out, b"trace_sha256=");
+    puts(&mut out, sha);
+    put(&mut out, 10);
+    areaLine(&mut out, o.areaW, o.areaL);
+    line(&mut out, b"radius_m=", o.radiusM);
+    puts(&mut out, b"history=");
+    puts(&mut out, &decK(o.history));
+    put(&mut out, 10);
+    puts(&mut out, b"t,covered_cells,history_cells\n");
+    let mut i = 0;
+    while i < o.series.len() {
+        let row = o.series[i];
+        out.extend_from_bytes(&dec(row.0));
+        put(&mut out, 44);
+        out.extend_from_bytes(&dec(row.1));
+        put(&mut out, 44);
+        out.extend_from_bytes(&dec(row.2));
+        put(&mut out, 10);
+        i += 1;
+    }
+    out
+}
+
+/// the summary file of a `disk` run: the thirteen lines of REQ-E-11
+#[total]
+pub fn emitSummary(o: &Out, sha: &[u8]) -> Vec<u8>
+    ensures {
+        o.now.mode ≡ types.Mode.Union →
+        result ≡ renderSummary o.now.areaW o.now.areaL o.now.radiusM o.now.history
+            o.now.duration o.now.totalCells o.now.windowSum o.now.windowCount o.now.finalUnion
+            o.now.percentNum o.now.percentDen unionName sha.now
+    }
+    ensures {
+        o.now.mode ≡ types.Mode.WindowMean →
+        result ≡ renderSummary o.now.areaW o.now.areaL o.now.radiusM o.now.history
+            o.now.duration o.now.totalCells o.now.windowSum o.now.windowCount o.now.finalUnion
+            o.now.percentNum o.now.percentDen windowMeanName sha.now
+    }
+{
+    let mut out: Vec<u8> = Vec::new();
+    puts(&mut out, b"koverage-coverage-summary v1\n");
+    puts(&mut out, b"trace_sha256=");
+    puts(&mut out, sha);
+    put(&mut out, 10);
+    areaLine(&mut out, o.areaW, o.areaL);
+    line(&mut out, b"radius_m=", o.radiusM);
+    puts(&mut out, b"history=");
+    puts(&mut out, &decK(o.history));
+    put(&mut out, 10);
+    line(&mut out, b"duration=", o.duration);
+    line(&mut out, b"total_cells=", o.totalCells);
+    puts(&mut out, b"mode=");
+    match o.mode {
+        Mode::Union => puts(&mut out, b"union\n"),
+        Mode::WindowMean => puts(&mut out, b"window_mean\n"),
+    }
+    line(&mut out, b"window_sum=", o.windowSum);
+    line(&mut out, b"window_count=", o.windowCount);
+    line(&mut out, b"final_union_cells=", o.finalUnion);
+    line(&mut out, b"percent_num=", o.percentNum);
+    line(&mut out, b"percent_den=", o.percentDen);
+    out
+}

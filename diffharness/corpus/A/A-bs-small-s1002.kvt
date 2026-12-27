@@ -1,0 +1,13 @@
+kvtrace 1
+area=200x200
+config_sha256=36ebae6016f1cffb2bd8a0e1f5c01156a07680bf30deb894c9208720c536304d
+devices=1
+dt=1
+duration=1
+generator=Boundless
+generator_version=2.2.0
+params=maxSpeed=15;minSpeed=5;waitTime=0
+rng=xoshiro256starstar-1.0
+seed=1002
+t,id,x_cm,y_cm
+1,0,19956,13605

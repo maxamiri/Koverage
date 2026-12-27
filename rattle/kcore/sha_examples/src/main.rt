@@ -1,0 +1,60 @@
+//! Evaluates `kcore::sha256` on the FIPS 180-4 vectors of the contract of `sha256.rt`:
+//! the empty string, `abc`, and the 218-byte golden trace of `conformance.md` §2, whose digest
+//! `508412c0…f4d9` the outputs of the core also carry.  Prints one lower-case hex digest per
+//! line: `empty`, `abc`, `golden`.
+
+use std::io;
+use kcore::sha256::{hexBytes, sha256};
+
+/// writes `bytes` to fd 1, giving up at the first failure
+#[unconfined]
+fn out(bytes: &[u8])
+{
+    let mut rest = bytes;
+    while rest.len() > 0 {
+        let r = io::write(1, rest);
+        match r {
+            Err(_) => break,
+            Ok(n) => {
+                if n == 0 {
+                    break;
+                }
+                rest = rest.split_at(n).1;
+            }
+        }
+    }
+}
+
+/// prints `<label>=<hex>` and LF for the digest of `bytes`
+#[unconfined]
+fn show(label: &[u8], bytes: &[u8])
+{
+    if bytes.len() <= 1000000000000000000 {
+        let d = sha256(bytes);
+        let h = hexBytes(&d[..]);
+        out(label);
+        out(b"=");
+        out(&h[..]);
+        out(b"\n");
+    }
+}
+
+#[unconfined]
+fn main() -> u8
+{
+    let empty: Vec<u8> = Vec::new();
+    show(b"empty", &empty[..]);
+    let abc: Vec<u8> = b"abc".to_vec();
+    show(b"abc", &abc[..]);
+    let path = std::string::String::from("golden.kvt");
+    match std::fs::read(path) {
+        Ok(b) => {
+            show(b"golden", &b[..]);
+            0
+        }
+        Err(_) => {
+            out(b"golden: cannot read golden.kvt\n");
+            1
+        }
+    }
+}

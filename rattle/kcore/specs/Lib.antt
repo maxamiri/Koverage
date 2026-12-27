@@ -1,0 +1,630 @@
+-- The abstract specification library of the verified core of Koverage: `kcore`.
+--
+-- Definitions only: no implementation code.  Normative text: spec/ --
+-- engine.md (§1 DEF-1..DEF-13, L-6), trace-format.md (REQ-T-7, REQ-T-8), range-models.md
+-- (DEF-R-2, DEF-R-7 (B), DEF-R-8), conformance.md (§2 golden example, §3 test vectors).
+--
+-- Notation follows engine.md §1: everything is in ℕ (native, subtraction truncating at 0,
+-- `a / b` integer division with `n / 0 = 0`), `ℤ` only for the history setting K, and a set is
+-- written as its predicate.  Where a count has to compute (the examples) the predicate is
+-- written in its Bool-valued (decidable) form; the Type 0 form beside it is the statement.
+
+from Prim.Native.Nat use suc, zero, min
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, leb, ltb, true, [], ℕ, refl, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌, ◌≡◌,
+    ◌∷◌, ◌++◌, ◌↔◌, ◌⊎◌, ◌&&◌, ◌||◌, ◌^◌, eqb, inl, inr, length, take
+from RattleIntegers.Integer use pos, negsuc, ℤ, positive_part, ◌≤ℤ◌
+from std.List use Mem
+from native.List use get_or
+pub mod Lemmas
+pub mod History
+pub mod Metrics
+pub mod Parse
+pub mod ParseLemmas
+pub mod Emit
+
+-- ============================================================ DEF-1: the grid ===========
+
+-- cell c = (i, j) is in the grid: DEF-1 inG(W, L, (i, j)) = (i < W) × (j < L)
+abbrev pub inG : (W L : ℕ) → ℕ × ℕ → Type 0
+inG W L c = (c.0 < W) × (c.1 < L)
+
+-- the cells of row l: DEF-1 row(W, l)
+abbrev pub row : (W : ℕ) → (l : ℕ) → List (ℕ × ℕ)
+row zero _ = []
+row (suc w) l = row w l ++ [ (w, l) ]
+
+-- the enumeration of the grid: DEF-1 cells(W, L)  ((i, j) is at position j·W + i)
+abbrev pub cells : (W : ℕ) → (L : ℕ) → List (ℕ × ℕ)
+cells W zero = []
+cells W (suc l) = cells W l ++ row W l
+
+-- the cell index of the reference algorithm: DEF-1 index(i, j) = i·L + j
+abbrev pub index : (L : ℕ) → ℕ → ℕ → ℕ
+index L i j = i * L + j
+
+-- ============================================================ DEF-2: position, anchor ===
+
+-- the anchor of a stored position (centimetres): DEF-2 anchor(x_cm, y_cm) = (x_cm div 100, y_cm div 100)
+abbrev pub anchor : ℕ × ℕ → ℕ × ℕ
+anchor q = (q.0 / 100, q.1 / 100)
+
+-- ============================================================ DEF-3: the lattice disk ===
+
+-- |a - b| on ℕ: DEF-3 diff
+abbrev pub diff : ℕ → ℕ → ℕ
+diff a b = cond (leb b a) (a - b) (b - a)
+
+-- the squared lattice distance: DEF-3 d2(c, a)
+abbrev pub d2 : ℕ × ℕ → ℕ × ℕ → ℕ
+d2 c a = diff c.0 a.0 * diff c.0 a.0 + diff c.1 a.1 * diff c.1 a.1
+
+-- the disk predicate: DEF-3 inDisk(r, a, c) = d2(c, a) ≤ r·r  (Bool, so that it computes)
+abbrev pub inDisk : (r : ℕ) → ℕ × ℕ → ℕ × ℕ → Bool
+inDisk r a c = leb (d2 c a) (r * r)
+
+-- the set D(W, L, r, a) of DEF-3, as a predicate on cells: inG × inDisk
+abbrev pub diskSet : (W L r : ℕ) → ℕ × ℕ → ℕ × ℕ → Type 0
+diskSet W L r a c = inG W L c × (inDisk r a c ≡ true)
+
+-- ============================================================ counts ===================
+
+-- the sum of f j for j < n (the ℕ sum of engine.md DEF-8, written as a sum over an initial segment)
+abbrev pub sumf : (ℕ → ℕ) → ℕ → ℕ
+sumf f zero = zero
+sumf f (suc n) = sumf f n + f n
+
+-- the number of j < n with p j true
+abbrev pub cnt : (ℕ → Bool) → ℕ → ℕ
+cnt p n = sumf (λ j. cond (p j) 1 0) n
+
+-- |{ c ∈ G | p c }|: the number of cells (i, j) with i < W, j < L that satisfy p
+abbrev pub countG : (W L : ℕ) → (ℕ × ℕ → Bool) → ℕ
+countG W L p = sumf (λ i. cnt (λ j. p (i, j)) L) W
+
+-- the grid membership as a Bool (the decidable form of inG)
+abbrev pub inGb : (W L : ℕ) → ℕ × ℕ → Bool
+inGb W L c = ltb c.0 W && ltb c.1 L
+
+-- |D(W, L, r, a)|: the clipped lattice disk of DEF-3 (the centre (ax, ay) may be (W, L))
+abbrev pub diskCount : (W L r : ℕ) → ℕ × ℕ → ℕ
+diskCount W L r a = countG W L (λ c. inDisk r a c)
+
+-- |{(u, v) ∈ ℤ² : u² + v² ≤ r²}|: the unclipped disk at the origin (L-6), counted over the
+-- box 0..2r × 0..2r shifted by (r, r)
+abbrev pub diskCard : ℕ → ℕ
+diskCard r = sumf (λ u. cnt (λ v. leb (d2 (u, v) (r, r)) (r * r)) (2 * r + 1)) (2 * r + 1)
+
+-- ============================================================ the trace record =========
+
+-- one data row (t, id, x_cm, y_cm) of a `kvtrace 1` trace: REQ-T-7
+pub record Row : Type 0 where
+  time : ℕ
+  dev : ℕ
+  xCm : ℕ
+  yCm : ℕ
+
+-- the trace record: the metadata the engine reads (area = width x height, devices = N,
+-- duration = T; dt = 1 is the only value the format has, REQ-T-4) and the data rows
+pub record Trace : Type 0 where
+  width : ℕ
+  height : ℕ
+  devices : ℕ
+  duration : ℕ
+  rows : List Row
+
+abbrev pub mkRow : (t k x y : ℕ) → Row
+mkRow t k x y = record { time = t; dev = k; xCm = x; yCm = y }
+
+abbrev pub mkTrace : (W L N T : ℕ) → List Row → Trace
+mkTrace W L N T rows = record { width = W; height = L; devices = N; duration = T; rows = rows }
+
+-- ============================================================ DEF-4: the covered set ====
+
+-- c ∈ S(t): cell c of G is covered at time t by some device (DEF-4 S(t, c)); the rows of time
+-- t are exactly the rows with time = t (WF, DEF-12), whose dev is a device id
+abbrev pub covAt : (r : ℕ) → Trace → ℕ → ℕ × ℕ → Type 0
+covAt r τ t c =
+    inG τ.width τ.height c
+  × (row : Row) × Mem row τ.rows × (row.time ≡ t) × (row.dev < τ.devices)
+  × (inDisk r (anchor (row.xCm, row.yCm)) c ≡ true)
+
+-- any row of time t, of a device id < N, covers cell c (the Bool form of the union over the
+-- devices and of the ∃ k < N of DEF-4)
+abbrev pub anyCov : (r : ℕ) → (N : ℕ) → (t : ℕ) → ℕ × ℕ → List Row → Bool
+anyCov r N t c [] = false
+anyCov r N t c (row ∷ rs) =
+  cond (eqb row.time t && ltb row.dev N && inDisk r (anchor (row.xCm, row.yCm)) c) true
+    (anyCov r N t c rs)
+
+-- the decidable form of covAt (DEF-4): c ∈ S(t) as a Bool
+abbrev pub covB : (r : ℕ) → Trace → ℕ → ℕ × ℕ → Bool
+covB r τ t c = cond (inGb τ.width τ.height c) (anyCov r τ.devices t c τ.rows) false
+
+-- ============================================================ DEF-5: the count ==========
+
+-- I(t) = |S(t)| (DEF-5)
+abbrev pub instCount : (r : ℕ) → Trace → ℕ → ℕ
+instCount r τ t = countG τ.width τ.height (λ c. covB r τ t c)
+
+-- ============================================================ DEF-6: the history sets ===
+
+-- lo(t) = max(1, t - K + 1) for the window length k = K ≥ 1: DEF-6 lo(t) (t + 1 ≤ K ↦ 1)
+abbrev pub lo : (k : ℕ) → ℕ → ℕ
+lo k t = cond (leb (t + 1) k) 1 (t + 1 - k)
+
+-- the cumulative union U(t, c) = ⋁_{s = 1}^{t} S(s, c): DEF-6 U
+abbrev pub inU : (r : ℕ) → Trace → ℕ → ℕ × ℕ → Type 0
+inU r τ zero _ = ⊥
+inU r τ (suc t) c = (inU r τ t c) ⊎ (covAt r τ (suc t) c)
+
+-- the window Wset(t, c) = ⋁_{s = lo(t)}^{t} S(s, c) for K ≥ 1: DEF-6 Wset
+abbrev pub inW : (r : ℕ) → (k : ℕ) → Trace → ℕ → ℕ × ℕ → Type 0
+inW r k τ t c = (s : ℕ) × (lo k t ≤ s) × (s ≤ t) × covAt r τ s c
+
+-- ============================================================ DEF-7: last visit ========
+
+-- last(t, c): the last time ≤ t at which c was covered (0 if never): DEF-7
+abbrev pub last : (r : ℕ) → Trace → ℕ → ℕ × ℕ → ℕ
+last r τ zero _ = 0
+last r τ (suc t) c = cond (covB r τ (suc t) c) (suc t) (last r τ t c)
+
+-- u(t) = |U(t)| = #{ c ∈ G : last(t, c) ≥ 1 }: DEF-7
+abbrev pub uCount : (r : ℕ) → Trace → ℕ → ℕ
+uCount r τ t = countG τ.width τ.height (λ c. leb 1 (last r τ t c))
+
+-- w(t) = |Wset(t)| = #{ c ∈ G : last(t, c) ≥ lo(t) } for the window length k: DEF-7
+abbrev pub wCount : (r : ℕ) → (k : ℕ) → Trace → ℕ → ℕ
+wCount r k τ t = countG τ.width τ.height (λ c. leb (lo k t) (last r τ t c))
+
+-- bucket_t(v) = #{ c ∈ G : last(t, c) = v }: DEF-7
+abbrev pub bucket : (r : ℕ) → Trace → ℕ → ℕ → ℕ
+bucket r τ t v = countG τ.width τ.height (λ c. eqb (last r τ t c) v)
+
+-- ============================================================ DEF-8: counts, summary ===
+
+-- the history setting K : ℤ is in the window regime iff 1 ≤ K (REQ-E-5: K ≤ 0 or 1 ≤ K ≤ T)
+abbrev pub windowed : ℤ → Bool
+windowed K = ltb 0 (positive_part K)
+
+-- the window length of K when K ≥ 1 (0 when K ≤ 0)
+abbrev pub kWin : ℤ → ℕ
+kWin K = positive_part K
+
+-- h(t), the history_cells column: w(t) for K ≥ 1, u(t) for K ≤ 0: DEF-8
+abbrev pub hcol : (r : ℕ) → (K : ℤ) → Trace → ℕ → ℕ
+hcol r K τ t = cond (windowed K) (wCount r (kWin K) τ t) (uCount r τ t)
+
+-- Σ_{t = k}^{T} f(t) (the ℕ sum of DEF-8)
+abbrev pub sigma : (ℕ → ℕ) → (k T : ℕ) → ℕ
+sigma f k T = sumf (λ i. f (k + i)) (T - k + 1)
+
+-- Nsum: u(T) for K ≤ 0; Σ_{t=K}^{T} w(t) for K ≥ 1: DEF-8
+abbrev pub nsum : (r : ℕ) → (K : ℤ) → Trace → ℕ
+nsum r K τ =
+  cond (windowed K) (sigma (λ t. wCount r (kWin K) τ t) (kWin K) τ.duration) (uCount r τ τ.duration)
+
+-- C, the window count: 1 for K ≤ 0; T - K + 1 for K ≥ 1: DEF-8
+abbrev pub wcountOf : (K : ℤ) → Trace → ℕ
+wcountOf K τ = cond (windowed K) (τ.duration - kWin K + 1) 1
+
+-- percent_num = P = 100 · Nsum: DEF-8 (never reduced, never divided)
+abbrev pub percentNum : (r : ℕ) → (K : ℤ) → Trace → ℕ
+percentNum r K τ = 100 * nsum r K τ
+
+-- percent_den = D = C · W · L: DEF-8
+abbrev pub percentDen : (K : ℤ) → Trace → ℕ
+percentDen K τ = wcountOf K τ * (τ.width * τ.height)
+
+-- ============================================================ DEF-9: the abstract output =
+
+-- mode = union (K ≤ 0) or window_mean (1 ≤ K ≤ T)
+pub data Mode : Type 0 where
+  union-mode : Mode
+  window-mean : Mode
+
+-- the series rows (t, I(t), h(t)) for t = 1..T
+abbrev pub seriesUpTo : (r : ℕ) → (K : ℤ) → Trace → ℕ → List (ℕ × ℕ × ℕ)
+seriesUpTo r K τ zero = []
+seriesUpTo r K τ (suc n) =
+  seriesUpTo r K τ n ++ [ (suc n, instCount r τ (suc n), hcol r K τ (suc n)) ]
+
+-- the abstract output record abs(W, L, r, K, T, N, τ): DEF-9
+pub record Abs : Type 0 where
+  series : List (ℕ × ℕ × ℕ)
+  mode : Mode
+  windowSum : ℕ
+  windowCount : ℕ
+  duration : ℕ
+  totalCells : ℕ
+  finalUnion : ℕ
+  percentNum : ℕ
+  percentDen : ℕ
+  areaW : ℕ
+  areaL : ℕ
+  radiusM : ℕ
+  history : ℤ
+
+abbrev pub absOf : (r : ℕ) → (K : ℤ) → Trace → Abs
+absOf r K τ = record {
+  series = seriesUpTo r K τ τ.duration;
+  mode = cond (windowed K) window-mean union-mode;
+  windowSum = nsum r K τ;
+  windowCount = wcountOf K τ;
+  duration = τ.duration;
+  totalCells = τ.width * τ.height;
+  finalUnion = uCount r τ τ.duration;
+  percentNum = percentNum r K τ;
+  percentDen = percentDen K τ;
+  areaW = τ.width;
+  areaL = τ.height;
+  radiusM = r;
+  history = K }
+
+-- ============================================================ DEF-10: the range model ===
+
+-- a range model on the lattice: a total box and a total integer predicate covers (DEF-10).
+-- The engine clips the box to G and calls covers only inside the clipped box.
+pub record RangeModel : Type 0 where
+  box : ℕ × ℕ → ℕ × ℕ × ℕ × ℕ
+  covers : ℕ × ℕ → ℕ × ℕ → Bool
+
+-- the disk model: box(x_cm, y_cm) = (ax - r, ax + r, ay - r, ay + r), covers = inDisk (DEF-10, DEF-R-2).
+-- A box side below 0 is written as 0 here: ℕ subtraction truncates, which is the engine's clip
+-- max(0, ·) of DEF-10 (the clip at the top, min(W - 1, ·), is the engine's too).
+abbrev pub diskBox : (r : ℕ) → ℕ × ℕ → ℕ × ℕ × ℕ × ℕ
+diskBox r q = let p : ℕ × ℕ = anchor q in (p.0 - r, p.0 + r, p.1 - r, p.1 + r)
+
+abbrev pub diskModel : ℕ → RangeModel
+diskModel r = record { box = diskBox r; covers = λ q c. inDisk r (anchor q) c }
+
+-- ============================================================ DEF-13: the reach model ====
+
+-- Q(R) = (R·R) div 10^4: DEF-13
+abbrev pub Qreach : ℕ → ℕ
+Qreach R = (R * R) / 10000
+
+-- inReach(R, a, c) = d2(c, a) ≤ Q(R): DEF-13, and the threshold predicate of DEF-R-7 (B) with
+-- the quantile reach R_cm
+abbrev pub inReach : (R : ℕ) → ℕ × ℕ → ℕ × ℕ → Bool
+inReach R a c = leb (d2 c a) (Qreach R)
+
+-- box_R(x_cm, y_cm) = (ax - R div 100, ax + R div 100, ay - R div 100, ay + R div 100): DEF-13
+-- (a side below 0 is 0: ℕ subtraction truncates, as in the engine's clip of DEF-10)
+abbrev pub reachBox : (R : ℕ) → ℕ × ℕ → ℕ × ℕ × ℕ × ℕ
+reachBox R q = let p : ℕ × ℕ = anchor q in
+  (p.0 - R / 100, p.0 + R / 100, p.1 - R / 100, p.1 + R / 100)
+
+-- covers_R(x_cm, y_cm, i, j) = d2((i, j), anchor(x_cm, y_cm)) ≤ Q(R): DEF-13
+abbrev pub coversR : (R : ℕ) → ℕ × ℕ → ℕ × ℕ → Bool
+coversR R q c = inReach R (anchor q) c
+
+abbrev pub reachModel : ℕ → RangeModel
+reachModel R = record { box = reachBox R; covers = coversR R }
+
+-- |{ c ∈ G : inReach(R, a, c) }|: the reach of one row, clipped to the grid
+abbrev pub reachCount : (W L R : ℕ) → ℕ × ℕ → ℕ
+reachCount W L R a = countG W L (λ c. inReach R a c)
+
+-- ============================================================ DEF-12: well-formedness ===
+
+-- the history setting: K ≤ 0, or 1 ≤ K ≤ T (REQ-E-5)
+abbrev pub wfK : (K : ℤ) → (T : ℕ) → Type 0
+wfK K T = (K ≤ℤ pos 0) ⊎ ((pos 1 ≤ℤ K) × (K ≤ℤ pos T))
+
+-- the data rows of the trace: exactly N·T rows in the order (1,0)..(T,N-1) with
+-- 0 ≤ x_cm ≤ 100·W and 0 ≤ y_cm ≤ 100·L (REQ-T-7), the rows from position p onward
+abbrev pub wfRows : (W L T N : ℕ) → (p : ℕ) → List Row → Type 0
+wfRows W L T N p [] = (p ≡ N * T)
+wfRows W L T N p (row ∷ rs) =
+    (p < N * T)
+  × (row.time ≡ p / N + 1)
+  × (row.dev ≡ p % N)
+  × (row.xCm ≤ 100 * W)
+  × (row.yCm ≤ 100 * L)
+  × wfRows W L T N (p + 1) rs
+
+-- WF at the record level: the parameter constraints of DEF-12, REQ-E-4, REQ-E-5, the envelope
+-- V of REQ-E-16 (101·T·W·L ≤ 2^63 - 1) and the grid limit maxCells of REQ-E-24, together with
+-- the canonical data rows above.  The byte-level clauses of DEF-12 (bytes are a canonical
+-- kvtrace 1 text: REQ-T-1..REQ-T-8) and the settings agreement --area = area (E20) are the
+-- parser's obligation (PROP-8, engine.md DEF-12 WF₁), stated with the parser.
+abbrev pub wfTrace : (r : ℕ) → (K : ℤ) → (maxCells : ℕ) → Trace → Type 0
+wfTrace r K maxCells τ =
+    (1 ≤ τ.width)
+  × (1 ≤ τ.height)
+  × (τ.width ≤ 21474836)
+  × (τ.height ≤ 21474836)
+  × wfRows τ.width τ.height τ.duration τ.devices 0 τ.rows
+  × (r ≤ 1000000)
+  × wfK K τ.duration
+  × (τ.width * τ.height ≤ 2 ^ 49 - 1)
+  × (τ.duration ≤ 999999999)
+  × (τ.devices ≤ 999999999)
+  × (101 * τ.duration * τ.width * τ.height ≤ 2 ^ 63 - 1)
+  × (τ.width * τ.height ≤ maxCells)
+
+-- ============================================================ marking: the row scan =
+
+-- c is covered by some position of the list: the union over the rows of one time of
+-- inDisk r (anchor q) c (DEF-3, DEF-4 read row by row; the disk of `diskModel r`)
+abbrev pub anyPos : (r : ℕ) → List (ℕ × ℕ) → ℕ × ℕ → Bool
+anyPos r [] c = false
+anyPos r (q ∷ qs) c = cond (inDisk r (anchor q) c) true (anyPos r qs c)
+
+-- the cells of G covered by a list of positions: |⋃_{q ∈ ps} D(W, L, r, anchor q)| (DEF-4)
+abbrev pub posCount : (r : ℕ) → (W L : ℕ) → List (ℕ × ℕ) → ℕ
+posCount r W L ps = countG W L (λ c. anyPos r ps c)
+
+-- the value of an array of ℕ at the cell c = (i, j) = xs[index(i, j)] (0 past the end)
+abbrev pub at : (L : ℕ) → List ℕ → ℕ × ℕ → ℕ
+at L xs c = get_or xs (index L c.0 c.1) 0
+
+-- the value of an array at the plain index v (the bucket array)
+abbrev pub bt : List ℕ → ℕ → ℕ
+bt xs v = get_or xs v 0
+
+-- c lies in the disk of the position q and strictly before (ii, jj) in the row-major scan of
+-- the box (DEF-10 `box`, the loop range of reference algorithm §3.2)
+abbrev pub inPre : (r : ℕ) → ℕ × ℕ → (ii jj : ℕ) → ℕ × ℕ → Bool
+inPre r q ii jj c = inDisk r (anchor q) c && (ltb c.0 ii || (eqb c.0 ii && ltb c.1 jj))
+
+-- the clipped box of the disk scan: lo = ax − r (ℕ subtraction: 0 when negative),
+-- hi = min(W − 1, ax + r)  (spec §3.2: i = max(0, ax − r) .. min(W − 1, ax + r))
+abbrev pub boxLo : (a r : ℕ) → ℕ
+boxLo a r = a - r
+
+abbrev pub boxHi : (W a r : ℕ) → ℕ
+boxHi W a r = min (a + r) (W - 1)
+
+-- every position of the list has 0 ≤ x_cm ≤ 100·W and 0 ≤ y_cm ≤ 100·L (REQ-T-7, wfRows)
+abbrev pub PosBnd : (W L : ℕ) → List (ℕ × ℕ) → Type 0
+PosBnd W L ps = (q : ℕ × ℕ) → Mem q ps → (q.0 ≤ 100 * W) × (q.1 ≤ 100 * L)
+
+-- coverage by the first k positions of the list (the rows of time t processed so far)
+abbrev pub covK : (r : ℕ) → (ps : List (ℕ × ℕ)) → (k : ℕ) → ℕ × ℕ → Bool
+covK r ps k c = anyPos r (take k ps) c
+
+-- coverage after the first k positions and, in the row q being scanned, the cells of its disk
+-- before the scan point (ii, jj): the state the marking loop of reference algorithm §3.2 has
+abbrev pub covPre : (r : ℕ) → (ps : List (ℕ × ℕ)) → (k : ℕ) → (q : ℕ × ℕ) → (ii jj : ℕ) → ℕ × ℕ → Bool
+covPre r ps k q ii jj c = anyPos r (take k ps) c || inPre r q ii jj c
+
+-- ============================================================ the per-time rows ===
+
+-- the rows of time t built from the list ps of the positions of that time (id 0, 1, ...):
+-- Row(t, k, x_cm, y_cm) for the k-th position (REQ-T-7)
+abbrev pub rowsBlk : (t : ℕ) → (k : ℕ) → List (ℕ × ℕ) → List Row
+rowsBlk t k [] = []
+rowsBlk t k (q ∷ qs) = mkRow t k q.0 q.1 ∷ rowsBlk t (k + 1) qs
+
+-- the rows of the times t, t+1, ... of the list of the per-time position lists
+abbrev pub rowsAll : (t : ℕ) → List (List (ℕ × ℕ)) → List Row
+rowsAll t [] = []
+rowsAll t (ps ∷ pss) = rowsBlk t 0 ps ++ rowsAll (t + 1) pss
+
+-- the block of time t+1 of the per-time position lists (the empty list past the end)
+abbrev pub blk : (pss : List (List (ℕ × ℕ))) → ℕ → List (ℕ × ℕ)
+blk pss i = get_or pss i []
+
+-- the trace of the per-time position lists: width W, height L, devices N, duration T
+abbrev pub traceOf : (W L N T : ℕ) → List (List (ℕ × ℕ)) → Trace
+traceOf W L N T pss = mkTrace W L N T (rowsAll 1 pss)
+
+-- every block of the list is within the position bounds of REQ-T-7 (PosBnd for each time)
+abbrev pub AllBnd : (W L : ℕ) → List (List (ℕ × ℕ)) → Type 0
+AllBnd W L pss = (ps : List (ℕ × ℕ)) → Mem ps pss → PosBnd W L ps
+
+-- the sum of the bucket entries v = a..b: the history counts read from the histogram
+abbrev pub bsum : (xs : List ℕ) → (a : ℕ) → (b : ℕ) → ℕ
+bsum xs a b = sigma (λ v. bt xs v) a b
+
+-- ============================================================ the metrics ========
+
+-- the `history_cells` column of a series list: the third component of row i (0 past the end)
+abbrev pub rowH : (xs : List (ℕ × ℕ × ℕ)) → (i : ℕ) → ℕ
+rowH xs i = (get_or xs i (0, 0, 0)).2
+
+-- the window sum N of DEF-8 read from a series list: Σ_{t = k}^{T} h(t) = the rows k..T
+-- (0 when k = 0: hsum is used only for a window length k ≥ 1)
+abbrev pub hsum : (xs : List (ℕ × ℕ × ℕ)) → (k : ℕ) → (T : ℕ) → ℕ
+hsum xs k T = cond (leb 1 k) (sigma (λ t. rowH xs (t - 1)) k T) 0
+
+-- the window count C of DEF-8 from the duration T: T - K + 1 for K ≥ 1, 1 for K ≤ 0
+abbrev pub wcountN : (K : ℤ) → (T : ℕ) → ℕ
+wcountN K T = cond (windowed K) (T - kWin K + 1) 1
+
+-- the summary sum Nsum read from a series list and a bucket list: hsum of the window
+-- (K ≥ 1) or bsum of the bucket histogram (K ≤ 0)
+abbrev pub sumOf : (K : ℤ) → (T : ℕ) → List (ℕ × ℕ × ℕ) → List ℕ → ℕ
+sumOf K T xs bs = cond (windowed K) (hsum xs (kWin K) T) (bsum bs 1 T)
+
+-- ============================================================ examples =================
+--
+-- The analytic vectors S2..S9, the C1 disk counts and the golden example of
+-- conformance.md §2, at spec level: each is an equation between closed terms that the
+-- checker evaluates (`refl`).
+--
+-- Not evaluated here: S3 (covered(5000,5000,50,2500,2500) = 7845),
+-- S4 (E1, 107 045) and the three C1 counts of TC-7 at 5000x5000.  Their definitional count
+-- enumerates the grid: 25 000 000 cells per count, and the kernel stops at its step limit
+-- (50 000 000 steps per declaration; S3 hits it in 13 s).  Evaluating them needs the box
+-- lemma of PROP-1 (FC-1) -- the cells of D(W, L, r, a) are exactly those in the clipped box --
+-- which is a proof, not a definition.  S6 is the study-layer decimal
+-- formatter outside the core (M4); S7 (A1, A2) are theorems.
+
+-- conformance.md §2: the golden trace: 10x10, one device, two steps; anchors (2,5) and (3,6)
+abbrev pub golden : Trace
+golden = mkTrace 10 10 1 2 [ mkRow 1 0 250 550, mkRow 2 0 300 600 ]
+
+-- TC-2, K = -1 (union): series 1,5,5 / 2,5,8; union, window_sum 8, window_count 1, 800/100
+pub ex-golden-k-1-series : (absOf 1 (negsuc 0) golden).series ≡ [ (1, 5, 5), (2, 5, 8) ]
+ex-golden-k-1-series = refl
+
+pub ex-golden-k-1-summary :
+    (absOf 1 (negsuc 0) golden).windowSum ≡ 8
+  × (absOf 1 (negsuc 0) golden).windowCount ≡ 1
+  × (absOf 1 (negsuc 0) golden).finalUnion ≡ 8
+  × (absOf 1 (negsuc 0) golden).percentNum ≡ 800
+  × (absOf 1 (negsuc 0) golden).percentDen ≡ 100
+  × (absOf 1 (negsuc 0) golden).mode ≡ union-mode
+  × (absOf 1 (negsuc 0) golden).totalCells ≡ 100
+  × (absOf 1 (negsuc 0) golden).duration ≡ 2
+ex-golden-k-1-summary = (refl, refl, refl, refl, refl, refl, refl, refl)
+
+-- TC-3, K = 1: series 1,5,5 / 2,5,5; window_mean, 10, 2, 1000/200
+pub ex-golden-k-1-x : (absOf 1 (pos 1) golden).series ≡ [ (1, 5, 5), (2, 5, 5) ]
+ex-golden-k-1-x = refl
+
+pub ex-golden-k-1-y :
+    (absOf 1 (pos 1) golden).windowSum ≡ 10
+  × (absOf 1 (pos 1) golden).windowCount ≡ 2
+  × (absOf 1 (pos 1) golden).finalUnion ≡ 8
+  × (absOf 1 (pos 1) golden).percentNum ≡ 1000
+  × (absOf 1 (pos 1) golden).percentDen ≡ 200
+  × (absOf 1 (pos 1) golden).mode ≡ window-mean
+ex-golden-k-1-y = (refl, refl, refl, refl, refl, refl)
+
+-- TC-4, K = 2: series 1,5,5 / 2,5,8; window_mean, 8, 1, 800/100
+pub ex-golden-k-2 :
+    (absOf 1 (pos 2) golden).series ≡ [ (1, 5, 5), (2, 5, 8) ]
+  × (absOf 1 (pos 2) golden).windowSum ≡ 8
+  × (absOf 1 (pos 2) golden).windowCount ≡ 1
+  × (absOf 1 (pos 2) golden).percentNum ≡ 800
+  × (absOf 1 (pos 2) golden).percentDen ≡ 100
+ex-golden-k-2 = (refl, refl, refl, refl, refl)
+
+-- TC-6: boundary anchors on 10x10 with r = 1: (1000,550) 1, (999,550) 4, (100,550) 5,
+-- (1000,1000) 0, (0,0) 3 cells; the anchor of 999 is 9 and of 1000 is 10 (far edge)
+pub ex-tc6 :
+    instCount 1 (mkTrace 10 10 1 1 [ mkRow 1 0 1000 550 ]) 1 ≡ 1
+  × instCount 1 (mkTrace 10 10 1 1 [ mkRow 1 0 999 550 ]) 1 ≡ 4
+  × instCount 1 (mkTrace 10 10 1 1 [ mkRow 1 0 100 550 ]) 1 ≡ 5
+  × instCount 1 (mkTrace 10 10 1 1 [ mkRow 1 0 1000 1000 ]) 1 ≡ 0
+  × instCount 1 (mkTrace 10 10 1 1 [ mkRow 1 0 0 0 ]) 1 ≡ 3
+ex-tc6 = (refl, refl, refl, refl, refl)
+
+-- S5: clipping at walls and corners, 20x20, r = 3: (0,0) 11, (19,19) 11, (20,5) 11, (10,10) 29
+pub ex-s5 :
+    diskCount 20 20 3 (0, 0) ≡ 11
+  × diskCount 20 20 3 (19, 19) ≡ 11
+  × diskCount 20 20 3 (20, 5) ≡ 11
+  × diskCount 20 20 3 (10, 10) ≡ 29
+ex-s5 = (refl, refl, refl, refl)
+
+-- S9: single disk, single time: 20x20, r = 3, T = 1, N = 1, x_cm = y_cm = 0, K <= 0
+abbrev pub s9 : Trace
+s9 = mkTrace 20 20 1 1 [ mkRow 1 0 0 0 ]
+
+pub ex-s9 :
+    instCount 3 s9 1 ≡ 11
+  × (absOf 3 (negsuc 0) s9).series ≡ [ (1, 11, 11) ]
+  × (absOf 3 (negsuc 0) s9).windowSum ≡ 11
+  × (absOf 3 (negsuc 0) s9).windowCount ≡ 1
+  × (absOf 3 (negsuc 0) s9).percentNum ≡ 1100
+  × (absOf 3 (negsuc 0) s9).percentDen ≡ 400
+ex-s9 = (refl, refl, refl, refl, refl, refl)
+
+-- S8: W = L = 20, r = 3, T = 2, N = 2: device 0 at (0,0) and device 1 at (10,10), both times
+abbrev pub s8 : Trace
+s8 = mkTrace 20 20 2 2
+  [ mkRow 1 0 0 0, mkRow 1 1 1000 1000
+  , mkRow 2 0 0 0, mkRow 2 1 1000 1000 ]
+
+-- K <= 0: N = 40, D = 400; K = 1: N = 80, D = 800; K = 2: N = 40, D = 400
+pub ex-s8 :
+    (absOf 3 (negsuc 0) s8).series ≡ [ (1, 40, 40), (2, 40, 40) ]
+  × (absOf 3 (negsuc 0) s8).windowSum ≡ 40
+  × (absOf 3 (negsuc 0) s8).windowCount ≡ 1
+  × (absOf 3 (negsuc 0) s8).percentNum ≡ 4000
+  × (absOf 3 (negsuc 0) s8).percentDen ≡ 400
+  × (absOf 3 (pos 1) s8).series ≡ [ (1, 40, 40), (2, 40, 40) ]
+  × (absOf 3 (pos 1) s8).windowSum ≡ 80
+  × (absOf 3 (pos 1) s8).windowCount ≡ 2
+  × (absOf 3 (pos 1) s8).percentNum ≡ 8000
+  × (absOf 3 (pos 1) s8).percentDen ≡ 800
+  × (absOf 3 (pos 2) s8).series ≡ [ (1, 40, 40), (2, 40, 40) ]
+  × (absOf 3 (pos 2) s8).windowSum ≡ 40
+  × (absOf 3 (pos 2) s8).windowCount ≡ 1
+  × (absOf 3 (pos 2) s8).percentNum ≡ 4000
+  × (absOf 3 (pos 2) s8).percentDen ≡ 400
+  × (absOf 3 (pos 0) s8).windowSum ≡ 40
+  × (absOf 3 (pos 0) s8).windowCount ≡ 1
+  × (absOf 3 (pos 0) s8).mode ≡ union-mode
+ex-s8 = (refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl)
+
+-- TC-10 (split spec M4): window aging on a 5x1 strip, r = 0, one device at x = 0, 1, 2 m
+abbrev pub s10 : Trace
+s10 = mkTrace 5 1 1 3 [ mkRow 1 0 0 50, mkRow 2 0 100 50, mkRow 3 0 200 50 ]
+
+pub ex-tc10 :
+    (absOf 0 (pos 1) s10).series ≡ [ (1, 1, 1), (2, 1, 1), (3, 1, 1) ]
+  × (absOf 0 (pos 1) s10).windowSum ≡ 3
+  × (absOf 0 (pos 1) s10).windowCount ≡ 3
+  × (absOf 0 (pos 2) s10).series ≡ [ (1, 1, 1), (2, 1, 2), (3, 1, 2) ]
+  × (absOf 0 (pos 2) s10).windowSum ≡ 4
+  × (absOf 0 (pos 2) s10).windowCount ≡ 2
+  × (absOf 0 (pos 3) s10).series ≡ [ (1, 1, 1), (2, 1, 2), (3, 1, 3) ]
+  × (absOf 0 (pos 3) s10).windowSum ≡ 3
+  × (absOf 0 (pos 3) s10).windowCount ≡ 1
+  × (absOf 0 (negsuc 0) s10).series ≡ [ (1, 1, 1), (2, 1, 2), (3, 1, 3) ]
+  × (absOf 0 (negsuc 0) s10).windowSum ≡ 3
+  × (absOf 0 (negsuc 0) s10).mode ≡ union-mode
+ex-tc10 = (refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl)
+
+-- the reach model (DEF-13): conformance.md §2.1 at the anchors: R = 150 at (2,5) gives the
+-- nine cells with d2 <= 2; R = 0 at (3,6) gives 1 cell; R = 100 at (2,5) gives 5 (L-9: the
+-- disk model with r = 1)
+pub ex-reach :
+    reachCount 10 10 150 (2, 5) ≡ 9
+  × reachCount 10 10 0 (3, 6) ≡ 1
+  × reachCount 10 10 100 (2, 5) ≡ 5
+  × reachCount 10 10 100 (2, 5) ≡ diskCount 10 10 1 (2, 5)
+  × Qreach 150 ≡ 2
+  × Qreach 0 ≡ 0
+ex-reach = (refl, refl, refl, refl, refl, refl)
+
+-- S2 / TC-5 (L-6 values), the C1 disk counts: the unclipped lattice disk count N(r)
+pub ex-s2 :
+    diskCard 0 ≡ 1
+  × diskCard 1 ≡ 5
+  × diskCard 2 ≡ 13
+  × diskCard 3 ≡ 29
+  × diskCard 5 ≡ 81
+  × diskCard 10 ≡ 317
+  × diskCard 20 ≡ 1257
+  × diskCard 50 ≡ 7845
+  × diskCard 100 ≡ 31417
+  × diskCard 150 ≡ 70681
+  × diskCard 200 ≡ 125629
+ex-s2 = (refl, refl, refl, refl, refl, refl, refl, refl, refl, refl, refl)
+
+-- TC-13, REQ-E-23: empty inputs: N = 0, T = 3 gives three rows t,0,0, final_union_cells 0,
+-- percent_num 0, percent_den W·L; T = 0 gives no row (REQ-E-10)
+pub ex-tc13 :
+    (absOf 1 (negsuc 0) (mkTrace 10 10 0 3 [])).series ≡ [ (1, 0, 0), (2, 0, 0), (3, 0, 0) ]
+  × (absOf 1 (negsuc 0) (mkTrace 10 10 0 3 [])).windowSum ≡ 0
+  × (absOf 1 (negsuc 0) (mkTrace 10 10 0 3 [])).windowCount ≡ 1
+  × (absOf 1 (negsuc 0) (mkTrace 10 10 0 3 [])).finalUnion ≡ 0
+  × (absOf 1 (negsuc 0) (mkTrace 10 10 0 3 [])).percentNum ≡ 0
+  × (absOf 1 (negsuc 0) (mkTrace 10 10 0 3 [])).percentDen ≡ 100
+  × (absOf 1 (negsuc 0) (mkTrace 10 10 1 0 [])).series ≡ []
+  × (absOf 1 (pos 1) (mkTrace 10 10 0 3 [])).windowCount ≡ 3
+ex-tc13 = (refl, refl, refl, refl, refl, refl, refl, refl)
+
+-- the golden trace is well formed: wfTrace r K maxCells golden with r = 1, K = -1,
+-- maxCells = 100000000 (the default, REQ-E-24) -- the WF predicate is inhabited
+pub ex-golden-wf : wfTrace 1 (negsuc 0) 100000000 golden
+ex-golden-wf =
+  ( omega, omega, omega, omega
+  , (omega, refl, refl, omega, omega, (omega, refl, refl, omega, omega, refl))
+  , omega, inl (record { by_parts = omega }), omega, omega, omega, omega, omega )
+
+-- WF rejects an out-of-range coordinate (E11): x_cm = 1001 > 100·W = 1000 is not well formed
+pub ex-wf-reject : wfTrace 1 (negsuc 0) 100000000 (mkTrace 10 10 1 1 [ mkRow 1 0 1001 550 ]) → ⊥
+ex-wf-reject = λ w. let h : 1001 ≤ 1000 = w.4.3 in absurd (omega h)
+
+-- WF rejects a history K outside {K ≤ 0} ∪ {1 ≤ K ≤ T} (E22): K = 3 with T = 2
+pub ex-wf-reject-k : wfTrace 1 (pos 3) 100000000 golden → ⊥
+ex-wf-reject-k = λ w. elim w.6 [ inl a ↦ absurd (omega a.by_parts)
+                               | inr b ↦ absurd (omega b.1.by_parts) ]

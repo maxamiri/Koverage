@@ -1,0 +1,13 @@
+kvtrace 1
+area=200x200
+config_sha256=8f970a01527d36f0c5e7386e57cbf8b4c63f72cb5afbcceb32fa3fd219c35e4d
+devices=1
+dt=1
+duration=1
+generator=RandomWaypoint
+generator_version=2.1.0
+params=maxSpeed=15;minSpeed=5;waitTime=0
+rng=xoshiro256starstar-1.0
+seed=1001
+t,id,x_cm,y_cm
+1,0,7051,3620

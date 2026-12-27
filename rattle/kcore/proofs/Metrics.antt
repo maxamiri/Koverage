@@ -1,0 +1,211 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Metrics ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use suc, zero, ◌^◌
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, leb, ltb, true, [], ℕ, refl, inl, inr, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌,
+    ◌++◌, ◌↔◌, ◌⊎◌, ◌&&◌, ◌||◌, ◌≢◌, ◌/◌, ◌%◌, eqb, not, length, take, drop
+from std.Path use ap, sym, ◌∙◌
+from std.Option use some, none, some-injective
+from native.List use get_or, get_elem?, get_elem?-eq-get_or
+from native.Nat use add_assoc, zero-add, add_comm, le_trans, mul-le-mul, mul-le-mul_left,
+    mul-le-mul_right, one-mul, le-mul_of_pos_right
+from native.Bool use eqb-eq-true_iff, eqb-eq-false_iff, leb-eq-true_iff, leb-eq-false_iff,
+    ltb-eq-true_iff, ltb-eq-false_iff
+from std.Bool use and-eq-true_iff, or-eq-true_iff, false≢true
+from RattleIntegers.Integer use ℤ, pos, negsuc, positive_part, ◌≤ℤ◌, ◌<ℤ◌
+use Rattle.kcore.specs as specs
+from Rattle.kcore.specs use rowH, sumf
+from Rattle.kcore.specs.Metrics use rowH-of-get_elem, hsum-pos, length-seriesUpTo,
+    rowH-seriesUpTo, hsum-seriesUpTo, kWin-le, windowed-pos, windowed-le, nsum-hcol, nsum-union,
+    bsum-uCount, sumOf-abs, wcountN-wcountOf, instCount-le, hcol-le, sigma-le, nsum-le-D,
+    wcountOf-le, wcountOf-pos, nsum-le-Tcells, percentNum-le, cells-fit, nsum-fit, FC-4, FC-5, INV-2,
+    uCount-le, kWin-zero, hsum-zero
+from Rattle.kcore.specs.Lemmas use sumf-suc, sumf-split, sumf-ge, sumf-cong, sumf-le, countG-le,
+    bool-cases, countG-cong, cond-le
+from Rattle.kcore.specs.History use countG-layers, last-le, hcol-union, hcol-window,
+    windowed-true, windowed-false, bucket-instCount
+from Rattle.kcore.crate.needs use wsum-overflow_add-s-goal, wsum-loop-i-preserved-goal,
+    output-summary-ws-requires-goal, output-returns-goal
+
+-- ---- wsum: the accumulator of the h column ------------------------------------------
+
+pub wsum-overflow_add-s {𝓁} : wsum-overflow_add-s-goal {𝓁}
+wsum-overflow_add-s known =
+  let K : ℕ = known.args.K in
+  let T : ℕ = known.args.T in
+  let ser : List (ℕ × ℕ × ℕ) = known.args.series.now in
+  let lo : ℕ = known.lo.result in
+  let n : ℕ = known.n.result in
+  let i : ℕ = known.loop-i.i in
+  let s : ℕ = known.loop-i.s in
+  let inv = known.loop-i.invariant in
+  let hlt : i < n = known.loop-i-test.is in
+  let hlen : length ser ≡ T = known.requires.2 in
+  let hn : n ≡ T - lo = known.n.is in
+  let hli : lo + i < length ser = omega (hlt, hn, hlen) in
+  let hser : known.deref-row.result.now ≡ ser = known.deref-row.ensures.value in
+  let hge : get_elem? ser (lo + i) ≡ some known.element-value.value =
+    rw (sym hser) known.element-value.is in
+  let hrow : rowH ser (lo + i) ≡ known.element-value.value.2 =
+    rowH-of-get_elem ser (lo + i) known.element-value.value hli hge in
+  let hge0 : rowH ser (lo + i + 0) ≤ sumf (λ k. rowH ser (lo + i + k)) (n - i) =
+    sumf-ge (n - i) 0 (λ k. rowH ser (lo + i + k)) (omega hlt) in
+  let hz : rowH ser (lo + i + 0) ≡ rowH ser (lo + i) = ap (λ m. rowH ser m) (omega) in
+  let hge1 : rowH ser (lo + i) ≤ sumf (λ k. rowH ser (lo + i + k)) (n - i) =
+    rw (sym hz) hge0 in
+  let hvle : known.element-value.value.2 ≤ sumf (λ k. rowH ser (lo + i + k)) (n - i) =
+    rw (sym hrow) hge1 in
+  omega (hvle, inv.2, known.requires.3)
+
+pub wsum-loop-i-preserved {𝓁} : wsum-loop-i-preserved-goal {𝓁}
+wsum-loop-i-preserved known =
+  let K : ℕ = known.args.K in
+  let T : ℕ = known.args.T in
+  let ser : List (ℕ × ℕ × ℕ) = known.args.series.now in
+  let lo : ℕ = known.lo.result in
+  let n : ℕ = known.n.result in
+  let i : ℕ = known.loop-i.i in
+  let s : ℕ = known.loop-i.s in
+  let inv = known.loop-i.invariant in
+  let hlt : i < n = known.loop-i-test.is in
+  let hlen : length ser ≡ T = known.requires.2 in
+  let hn : n ≡ T - lo = known.n.is in
+  let hli : lo + i < length ser = omega (hlt, hn, hlen) in
+  let hser : known.deref-row.result.now ≡ ser = known.deref-row.ensures.value in
+  let hge : get_elem? ser (lo + i) ≡ some known.element-value.value =
+    rw (sym hser) known.element-value.is in
+  let hrow : rowH ser (lo + i) ≡ known.element-value.value.2 =
+    rowH-of-get_elem ser (lo + i) known.element-value.value hli hge in
+  let hsi : known.s.result ≡ s + known.element-value.value.2 = known.s.is in
+  let hii : known.i.result ≡ i + 1 = known.i.is in
+  let f : ℕ → ℕ = λ k. rowH ser (lo + k) in
+  let c1 : known.i.result ≤ n = omega (hlt, hii) in
+  let hsucc : sumf f (i + 1) ≡ sumf f i + f i = sumf-suc i f in
+  let c2 : known.s.result ≡ sumf f known.i.result =
+    hsi ∙ ap (λ y. s + y) (sym hrow)
+        ∙ ap (λ z. z + rowH ser (lo + i)) inv.1
+        ∙ sym hsucc
+        ∙ ap (λ m. sumf f m) (sym hii) in
+  let g : ℕ → ℕ = λ k. rowH ser (lo + i + k) in
+  let g' : ℕ → ℕ = λ k. rowH ser (lo + known.i.result + k) in
+  let know : ℕ = sumf g' (n - known.i.result) in
+  let hnm : n - known.i.result ≡ n - i - 1 = omega (hlt, hii) in
+  let h1 : n - i ≡ 1 + (n - i - 1) = omega hlt in
+  let hsplit : sumf g (n - i) ≡ sumf g 1 + sumf (λ t. g (1 + t)) (n - i - 1) =
+    ap (λ m. sumf g m) h1 ∙ sumf-split 1 (n - i - 1) g in
+  let hg0 : g 0 ≡ rowH ser (lo + i) = ap (λ m. rowH ser m) (omega) in
+  let hA : sumf g 1 ≡ rowH ser (lo + i) = zero-add (g 0) ∙ hg0 in
+  let hcong : sumf (λ t. g (1 + t)) (n - i - 1) ≡ sumf g' (n - i - 1) =
+    sumf-cong (n - i - 1) (λ t. g (1 + t)) (λ t. rowH ser (lo + known.i.result + t))
+      (λ t ht. ap (λ m. rowH ser m) (omega (hii))) in
+  let hng : sumf g' (n - i - 1) ≡ know = ap (λ m. sumf g' m) (sym hnm) in
+  let hchain : sumf g (n - i) ≡ sumf g 1 + know =
+    hsplit ∙ ap (λ x. sumf g 1 + x) (hcong ∙ hng) in
+  let hB : rowH ser (lo + i) + know ≡ sumf g (n - i) =
+    sym (ap (λ y. y + know) hA) ∙ sym hchain in
+  let t1 : known.s.result ≡ s + rowH ser (lo + i) = hsi ∙ ap (λ y. s + y) (sym hrow) in
+  let t2 : known.s.result + know ≡ (s + rowH ser (lo + i)) + know = ap (λ z. z + know) t1 in
+  let t3 : (s + rowH ser (lo + i)) + know ≡ s + (rowH ser (lo + i) + know) =
+    add_assoc s (rowH ser (lo + i)) know in
+  let t4 : s + (rowH ser (lo + i) + know) ≡ s + sumf g (n - i) = ap (λ y. s + y) hB in
+  let c3 : known.s.result + know ≡ specs.hsum ser K T = t2 ∙ t3 ∙ t4 ∙ inv.2 in
+  (c1, c2, c3)
+
+-- ---- output: the call of summary and the assembled record ----------------------------
+
+pub output-summary-ws-requires {𝓁} : output-summary-ws-requires-goal {𝓁}
+output-summary-ws-requires known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let K : ℤ = known.args.K in
+  let T : ℕ = known.args.T in
+  let N : ℕ = known.args.N in
+  let r : ℕ = known.args.r in
+  let τ : specs.Trace = specs.traceOf W L N T known.args.blocks.now in
+  let h = known.history-series.ensures.value in
+  let h0 : known.history-series.result ≡ specs.seriesUpTo r K τ T = h.0 in
+  let hb : (v : ℕ) → v ≤ T → specs.bt known.borrow-history.new v ≡ specs.bucket r τ T v = h.2 in
+  let hT : 1 ≤ T = known.requires.7 in
+  let wf : specs.wfK K T = known.requires.8 in
+  let cf = cells-fit T W L hT known.requires.15 in
+  let nfit = nsum-fit r K τ wf hT known.requires.15 in
+  let hlen : length known.history-series.result ≡ T =
+    ap length h0 ∙ length-seriesUpTo r K τ T in
+  let hbs : specs.bsum known.borrow-history.new 1 T ≡ specs.uCount r τ T =
+    bsum-uCount r τ known.borrow-history.new hT hb in
+  let huc : specs.uCount r τ T ≤ W * L = uCount-le r τ T in
+  let hu64 : specs.uCount r τ T ≤ 2 ^ 64 - 1 =
+    le_trans (le_trans huc cf.1) (let z : 2 ^ 63 - 1 ≤ 2 ^ 64 - 1 = omega in z) in
+  let c9 : specs.bsum known.borrow-history.new 1 T ≤ 2 ^ 64 - 1 = rw hbs hu64 in
+  let sumeq : specs.sumOf K T known.history-series.result known.borrow-history.new ≡ specs.nsum r K τ =
+    ap (λ xs. specs.sumOf K T xs known.borrow-history.new) h0
+      ∙ sumOf-abs r K τ known.borrow-history.new hT wf hb in
+  let hsum-branch : specs.hsum known.history-series.result (specs.kWin K) T ≤ 2 ^ 64 - 1 =
+    elim (bool-cases (specs.windowed K))
+      [ inl hw ↦
+          let hpos : (pos 0) <ℤ K = windowed-pos K hw in
+          let hk = kWin-le K T wf hw in
+          let he : specs.hsum (specs.seriesUpTo r K τ T) (specs.kWin K) T ≡ specs.nsum r K τ =
+            hsum-seriesUpTo r K τ T (specs.kWin K) hk.0 hk.1 ∙ sym (nsum-hcol r K τ hpos) in
+          let hle : specs.nsum r K τ ≤ 2 ^ 64 - 1 =
+            le_trans nfit.0 (let z : 2 ^ 63 - 1 ≤ 2 ^ 64 - 1 = omega in z) in
+          rw h0 (rw he hle)
+      | inr hw ↦
+          let kz : specs.kWin K ≡ 0 = kWin-zero K hw in
+          rw h0 (rw kz (rw (hsum-zero (specs.seriesUpTo r K τ T) T) (let z : 0 ≤ 2 ^ 64 - 1 = omega in z))) ] in
+  let h100 : 100 * specs.sumOf K T known.history-series.result known.borrow-history.new ≤ 2 ^ 64 - 1 =
+    rw (ap (λ x. 100 * x) sumeq)
+      (le_trans nfit.1 (let z : 2 ^ 63 - 1 ≤ 2 ^ 64 - 1 = omega in z)) in
+  ( known.requires.0
+  , known.requires.1
+  , known.requires.2
+  , known.requires.3
+  , hT
+  , known.requires.5
+  , wf
+  , hlen
+  , h.5
+  , c9
+  , hsum-branch
+  , h100
+  , known.requires.15 )
+
+pub output-returns {𝓁} : output-returns-goal {𝓁}
+output-returns known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let K : ℤ = known.args.K in
+  let T : ℕ = known.args.T in
+  let N : ℕ = known.args.N in
+  let r : ℕ = known.args.r in
+  let τ : specs.Trace = specs.traceOf W L N T known.args.blocks.now in
+  let h = known.history-series.ensures.value in
+  let h0 : known.history-series.result ≡ specs.seriesUpTo r K τ T = h.0 in
+  let hb : (v : ℕ) → v ≤ T → specs.bt known.borrow-history.new v ≡ specs.bucket r τ T v = h.2 in
+  let hT : 1 ≤ T = known.requires.7 in
+  let wf : specs.wfK K T = known.requires.8 in
+  let sumeq : specs.sumOf K T known.history-series.result known.borrow-history.new ≡ specs.nsum r K τ =
+    ap (λ xs. specs.sumOf K T xs known.borrow-history.new) h0
+      ∙ sumOf-abs r K τ known.borrow-history.new hT wf hb in
+  let hbs : specs.bsum known.borrow-history.new 1 T ≡ specs.uCount r τ T =
+    bsum-uCount r τ known.borrow-history.new hT hb in
+  let sm = known.summary-ws.ensures.value in
+  ( h0
+  , sm.0 ∙ sumeq
+  , sm.1 ∙ wcountN-wcountOf K τ
+  , refl
+  , refl
+  , sm.4 ∙ hbs
+  , sm.2 ∙ ap (λ x. 100 * x) sumeq
+  , sm.3 ∙ ap (λ c. c * (W * L)) (wcountN-wcountOf K τ)
+  , refl
+  , refl
+  , refl
+  , refl
+  , λ hw. elim known.if-K-gt0.branch
+      [ inl way ↦ way.mode-is
+      | inr way ↦ absurd (false≢true (sym (windowed-false K way.if-K-gt0.is) ∙ hw)) ]
+  , λ hw. elim known.if-K-gt0.branch
+      [ inl way ↦ absurd (false≢true (sym (sym (windowed-true K way.if-K-gt0.is) ∙ hw)))
+      | inr way ↦ way.mode-is ] )

@@ -1,0 +1,50 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, leb, ltb, true, [], ℕ, refl, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌, ◌++◌,
+    ◌&&◌, ◌||◌, eqb, inl, inr, length, take, not, ◌/◌, ◌%◌, ⊤, ◌⊎◌, ◌<ℤ◌, ◌≤ℤ◌, ◌+ℤ◌, ◌-ℤ◌
+from RattleIntegers.Integer use pos, negsuc, ℤ
+from std.Path use ◌≡◌
+from Rattle.kcorebin.crate.given use intVal-given, sameBytes-given, canonVal-given, areaVal-given,
+    parseArgs-given
+from Rattle.kcorebin.specs.Io use outAfter, outPrefix
+
+-- The digits of `intVal`: the accumulated value stays within 10^17.
+abbrev pub intVal {𝓁} : intVal-given {𝓁, _}
+intVal = record {
+  loop-i = λ now. (now.i ≤ now.n) × (pos 0 ≤ℤ now.v) × (now.v ≤ℤ pos 100000000000000000);
+  loop-i-measure = λ now. now.n - now.i;
+}
+
+-- The byte comparison of `sameBytes`: the index stays inside the two lists, and the prefixes that
+-- were compared are equal.
+abbrev pub sameBytes {𝓁} : sameBytes-given {𝓁, _}
+sameBytes = record {
+  loop-i = λ now. (now.i ≤ length now.a.now) × (now.i ≤ length now.b.now)
+      × (take now.i now.a.now ≡ take now.i now.b.now);
+  loop-i-measure = λ now. length now.a - now.i;
+}
+
+-- The canonical decimal of `canonVal`: the digits are bounded by `n`.
+abbrev pub canonVal {𝓁} : canonVal-given {𝓁, _}
+canonVal = record {
+  loop-i = λ now. (now.i ≤ now.n);
+  loop-i-measure = λ now. now.n - now.i;
+}
+
+-- The `--area` scan of `areaVal`: the index stays inside the value.
+abbrev pub areaVal {𝓁} : areaVal-given {𝓁, _}
+areaVal = record {
+  loop-i = λ now. (now.i ≤ length now.a.now);
+  loop-i-measure = λ now. length now.a - now.i;
+}
+
+-- `parseArgs`: the value of `--out` read so far, against the arguments the loop began with.
+abbrev pub parseArgs {𝓁} : parseArgs-given {𝓁, _}
+parseArgs = record {
+  loop-a = λ now.
+      (outAfter now.args-2-initial ≡ cond now.o.haveOut now.o.out (outAfter now.args-2))
+      × (now.o.haveOut ≡ false → now.o.out ≡ []);
+}

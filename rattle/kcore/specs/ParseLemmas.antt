@@ -1,0 +1,72 @@
+-- Lemmas of the trace parser (C1): the block list of `parse` — `blk` after a `push`, after
+-- a `set`, and `PosBnd` under append.  Used by `kcore/proofs/Invariants.antt` (the loops of
+-- `parse`) and by the default tactic.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, leb, ltb, true, [], ℕ, refl, inl, inr, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌,
+    ◌++◌, ◌↔◌, ◌⊎◌, ◌≢◌, length, take, drop
+from std.Path use ap, sym, ◌∙◌
+from std.Option use some, none, some-injective
+from std.List use Mem, mem-append, eq-or-mem_of_mem-cons, not-mem-nil
+from std.Logic use ∥∥₁_elim
+from std.HLevel use ×_prop
+from native.Bridge use le_prop
+from native.List use get_or, set, get_elem?, get_or-set_same, get_or-set-ne, get_or-append,
+    get_or-append_right, get_or-eq_default, get_elem?-eq-get_or
+from native.Nat use le_refl, sub-eq-zero_of_le, add-mul, one-mul
+from Rattle.kcore.specs use blk, PosBnd
+
+-- ---- PosBnd under append ----------------------------------------------------------------
+
+pub posbnd-nil : (W L : ℕ) → PosBnd W L []
+posbnd-nil W L q m = absurd (not-mem-nil m)
+
+pub posbnd-push : (W L : ℕ) (xs : List (ℕ × ℕ)) (q : ℕ × ℕ) → PosBnd W L xs
+    → (q.0 ≤ 100 * W) × (q.1 ≤ 100 * L) → PosBnd W L (xs ++ [ q ])
+posbnd-push W L xs q bnd bq =
+  λ c m.
+    ∥∥₁_elim (mem-append.0 m) (×_prop le_prop le_prop)
+      (λ w. elim w
+        [ inl ml ↦ bnd c ml
+        | inr mr ↦
+            ∥∥₁_elim (eq-or-mem_of_mem-cons mr) (×_prop le_prop le_prop)
+              (λ v. elim v
+                [ inl ec ↦ rw ec bq
+                | inr mn ↦ absurd (not-mem-nil mn) ]) ])
+
+-- (n - 1) * k + k = n * k for n ≥ 1
+pub mul-sub-one : (n k : ℕ) → 1 ≤ n → (n - 1) * k + k ≡ n * k
+mul-sub-one n k h =
+  let e : n ≡ (n - 1) + 1 = omega h in
+  sym (ap (λ z. z * k) e ∙ add-mul (n - 1) 1 k ∙ ap (λ z. (n - 1) * k + z) (one-mul k))
+
+-- ---- blk of a `set` and of a push of an empty block --------------------------------------
+
+pub blk-set : (bs : List (List (ℕ × ℕ))) (j : ℕ) (v : List (ℕ × ℕ)) → j < length bs
+    → blk (set bs j v) j ≡ v
+blk-set bs j v h = get_or-set_same bs j v [] h
+
+pub blk-set-ne : (bs : List (List (ℕ × ℕ))) (j : ℕ) (v : List (ℕ × ℕ)) (i : ℕ) → i ≢ j
+    → blk (set bs j v) i ≡ blk bs i
+blk-set-ne bs j v i h = get_or-set-ne bs j i v [] (λ e. h (sym e))
+
+pub blk-append-nil : (bs : List (List (ℕ × ℕ))) (i : ℕ) → i < length bs
+    → blk (bs ++ [ [] ]) i ≡ blk bs i
+blk-append-nil bs i h = get_or-append bs [ [] ] [] i h
+
+pub blk-append-nil-end : (bs : List (List (ℕ × ℕ))) → blk (bs ++ [ [] ]) (length bs) ≡ []
+blk-append-nil-end bs =
+  get_or-append_right bs [ [] ] [] (length bs) (le_refl (length bs))
+  ∙ ap (λ k. get_or [ [] ] k []) (sub-eq-zero_of_le (le_refl (length bs)))
+
+-- the inner list read out of a block list by `get_elem?` is its `blk`
+pub blk-append-end : (bs : List (List (ℕ × ℕ))) (b : List (ℕ × ℕ)) → blk (bs ++ [ b ]) (length bs) ≡ b
+blk-append-end bs b =
+  get_or-append_right bs [ b ] [] (length bs) (le_refl (length bs))
+  ∙ ap (λ k. get_or [ b ] k []) (sub-eq-zero_of_le (le_refl (length bs)))
+
+pub blk-of-elem : (bs : List (List (ℕ × ℕ))) (j : ℕ) (v : List (ℕ × ℕ)) → j < length bs
+    → get_elem? bs j ≡ some v → v ≡ blk bs j
+blk-of-elem bs j v h he =
+  sym (some-injective (get_or bs j []) v (sym (get_elem?-eq-get_or bs [] h) ∙ he))

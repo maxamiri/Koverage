@@ -1,0 +1,783 @@
+//! `kvtrace 1` and `kvtrace 2`: the strict parser and validator (C1).
+//!
+//! Normative: `spec/trace-format.md` REQ-T-1…REQ-T-26 and
+//! `engine.md` REQ-E-7.  Every function here is a pure function of the byte
+//! buffer; the IO driver is the binary `kcorebin`.
+
+/// the `E<nn>` codes of trace-format.md REQ-T-15 as numbers (`E01` is 1 …)
+pub const E01: u64 = 1;
+pub const E02: u64 = 2;
+pub const E03: u64 = 3;
+pub const E04: u64 = 4;
+pub const E05: u64 = 5;
+pub const E06: u64 = 6;
+pub const E07: u64 = 7;
+pub const E08: u64 = 8;
+pub const E09: u64 = 9;
+pub const E10: u64 = 10;
+pub const E11: u64 = 11;
+pub const E12: u64 = 12;
+pub const E13: u64 = 13;
+
+/// largest side of `area` (REQ-T-4)
+pub const MAX_SIDE: u64 = 21474836;
+/// largest `devices` and `duration` (REQ-T-4)
+pub const MAX_COUNT: u64 = 999999999;
+/// largest `reach_cm` of a `kvtrace 2` row (REQ-T-20)
+pub const MAX_REACH: u64 = 100000000;
+/// `2^63 - 1`: the value of a data field of more than 18 digits (REQ-T-26)
+pub const SAT: u64 = 9223372036854775807;
+
+/// The outcome of `parse`: `code = 0` when the trace is accepted (the other fields are then
+/// meaningful), else `code` is the `E<nn>` number and `line` its 1-based line.
+#[derive(Drop)]
+pub struct Parsed {
+    pub code: u64,
+    pub line: u64,
+    pub version: u64,
+    pub width: u64,
+    pub height: u64,
+    pub devices: u64,
+    pub duration: u64,
+    /// the positions of each time: `blocks` has one `Vec` per time `t = 1..T`, of `N` positions
+    pub blocks: Vec<Vec<(u64, u64)>>,
+    /// the `reach_cm` column of a `kvtrace 2` trace, in file order (empty for `kvtrace 1`)
+    pub reaches: Vec<u64>,
+}
+
+#[total]
+fn failed(code: u64, line: u64) -> Parsed
+    ensures { result.code ≡ code × result.line ≡ line }
+{
+    Parsed {
+        code: code,
+        line: line,
+        version: 0,
+        width: 0,
+        height: 0,
+        devices: 0,
+        duration: 0,
+        blocks: Vec::new(),
+        reaches: Vec::new(),
+    }
+}
+
+/// Scans the line that starts at `start`: returns `(end, code)`, where `end` is the index of the
+/// LF that ends the line and `code` is 0 when its bytes meet REQ-T-1, else 1 (`E01`): a byte
+/// that is not 0x0A, 0x20 or 0x21–0x7E (a CR included), or an unterminated last line.
+#[total]
+fn scanLine(bytes: &[u8], start: usize) -> (usize, u64)
+    requires { start ≤ length bytes.now }
+    ensures { result.0 ≤ length bytes.now }
+    ensures { result.1 ≡ 0 → (result.0 < length bytes.now) × (start ≤ result.0) }
+{
+    let n = bytes.len();
+    let mut i = start;
+    let mut code: u64 = 1;
+    while i < n {
+        let b = bytes[i];
+        if b == 10 {
+            code = 0;
+            break;
+        }
+        if b == 13 || b < 32 || b > 126 {
+            code = 1;
+            break;
+        }
+        i += 1;
+    }
+    if i == n {
+        code = 1;
+    }
+    (i, code)
+}
+
+/// whether `bytes[a..b)` is exactly the literal `lit`
+#[total]
+fn eqLit(bytes: &[u8], a: usize, b: usize, lit: &[u8]) -> bool
+    requires { b ≤ length bytes.now }
+{
+    let mut ok = false;
+    if a <= b && b - a == lit.len() {
+        let m = lit.len();
+        ok = true;
+        let mut k = 0;
+        while k < m {
+            if bytes[a + k] != lit[k] {
+                ok = false;
+                break;
+            }
+            k += 1;
+        }
+    }
+    ok
+}
+
+/// the index of the first byte equal to `c` in `[a, b)`, or `b` when there is none
+#[total]
+fn findByte(bytes: &[u8], a: usize, b: usize, c: u8) -> usize
+    requires { a ≤ b × b ≤ length bytes.now }
+    ensures { a ≤ result × result ≤ b }
+{
+    let mut i = a;
+    while i < b {
+        if bytes[i] == c {
+            break;
+        }
+        i += 1;
+    }
+    i
+}
+
+/// the metadata key of `bytes[a..b)`: 1 `area`, 2 `config_sha256`, 3 `devices`, 4 `dt`,
+/// 5 `duration`, 6 `generator`, 7 `generator_version`, 8 `params`, 9 `pool_sha256`,
+/// 10 `reach_model`, 11 `rng`, 12 `seed`, 13 `source`; 0 when it is none of these.
+#[total]
+fn keyIndex(bytes: &[u8], a: usize, b: usize) -> u64
+    requires { b ≤ length bytes.now }
+{
+    let mut ki: u64 = 0;
+    if eqLit(bytes, a, b, b"area") {
+        ki = 1;
+    } else if eqLit(bytes, a, b, b"config_sha256") {
+        ki = 2;
+    } else if eqLit(bytes, a, b, b"devices") {
+        ki = 3;
+    } else if eqLit(bytes, a, b, b"dt") {
+        ki = 4;
+    } else if eqLit(bytes, a, b, b"duration") {
+        ki = 5;
+    } else if eqLit(bytes, a, b, b"generator") {
+        ki = 6;
+    } else if eqLit(bytes, a, b, b"generator_version") {
+        ki = 7;
+    } else if eqLit(bytes, a, b, b"params") {
+        ki = 8;
+    } else if eqLit(bytes, a, b, b"pool_sha256") {
+        ki = 9;
+    } else if eqLit(bytes, a, b, b"reach_model") {
+        ki = 10;
+    } else if eqLit(bytes, a, b, b"rng") {
+        ki = 11;
+    } else if eqLit(bytes, a, b, b"seed") {
+        ki = 12;
+    } else if eqLit(bytes, a, b, b"source") {
+        ki = 13;
+    }
+    ki
+}
+
+/// whether the metadata key `ki` is required in a trace of `version` (REQ-T-4, REQ-T-21)
+#[total]
+fn isRequired(ki: u64, version: u64) -> bool
+{
+    ki == 2 || ki == 3 || ki == 4 || ki == 5 || ki == 6 || ki == 7 || ki == 8
+        || ki == 12 || (version == 2 && ki == 10)
+}
+
+/// the number of required keys of a trace of `version`
+#[total]
+fn requiredCount(version: u64) -> u64
+{
+    if version == 2 { 8 + 1 } else { 8 }
+}
+
+/// whether `b` is a decimal digit
+#[total]
+fn isDigit(b: u8) -> bool
+    ensures { result ≡ true → (48 ≤ b) × (b ≤ 57) }
+{
+    b >= 48 && b <= 57
+}
+
+/// A canonical decimal integer of at most `maxDigits` digits (`0` or `[1-9][0-9]*`), as a value.
+/// Returns `(value, ok)`; `ok` is false when the field is not a canonical decimal of at most
+/// `maxDigits` digits.  A field of more digits never occurs here (the metadata grammars bound
+/// the length); a data field of more than 18 digits is saturated in `rowFields` (REQ-T-26).
+#[total]
+fn numField(bytes: &[u8], a: usize, b: usize, maxDigits: u64) -> (u64, bool)
+    requires { a ≤ b × b ≤ length bytes.now }
+    ensures { result.1 ≡ true → (result.0 ≤ 999999999) × (a < b) }
+{
+    let mut ok = false;
+    let mut v: u64 = 0;
+    if a <= b && (b - a) as u64 <= maxDigits && (b - a) as u64 >= 1 {
+        ok = true;
+        if b - a == 1 || bytes[a] != 48 {
+            let mut i = a;
+            while i < b {
+                let c = bytes[i];
+                if isDigit(c) {
+                    if v < 100000000 {
+                        v = v * 10 + (c - 48) as u64;
+                    }
+                } else {
+                    ok = false;
+                    break;
+                }
+                i += 1;
+            }
+        } else {
+            ok = false;
+        }
+    }
+    (v, ok)
+}
+
+/// The `area` value `WxL` (REQ-T-4): `(W, L, ok)`, each side `1..=21474836`.
+#[total]
+fn parseArea(bytes: &[u8], a: usize, b: usize) -> (u64, u64, bool)
+    requires { a ≤ b × b ≤ length bytes.now }
+    ensures { result.2 ≡ true → (1 ≤ result.0) × (result.0 ≤ types.parse-MAX_SIDE) × (1 ≤ result.1) × (result.1 ≤ types.parse-MAX_SIDE) }
+{
+    let x = findByte(bytes, a, b, b'x');
+    let mut w: u64 = 0;
+    let mut l: u64 = 0;
+    let mut ok = false;
+    if x < b {
+        let (wv, wok) = numField(bytes, a, x, 8);
+        let (lv, lok) = numField(bytes, x + 1, b, 8);
+        if wok && lok && wv >= 1 && wv <= MAX_SIDE && lv >= 1 && lv <= MAX_SIDE {
+            w = wv;
+            l = lv;
+            ok = true;
+        }
+    }
+    (w, l, ok)
+}
+
+/// whether every byte of `bytes[a..b)` is in the character set `kind`:
+/// 1 = `[0-9a-f]`, 2 = `[A-Za-z0-9._-]`, 3 = `[A-Za-z0-9._+-]`, 4 = `[A-Za-z0-9._:+/-]`
+#[total]
+fn charsOk(bytes: &[u8], a: usize, b: usize, kind: u64) -> bool
+    requires { b ≤ length bytes.now }
+{
+    let mut ok = true;
+    let mut i = a;
+    while i < b {
+        let c = bytes[i];
+        let mut good = false;
+        if c >= 48 && c <= 57 {
+            good = true;
+        }
+        if kind == 1 {
+            if c >= 97 && c <= 102 {
+                good = true;
+            }
+        } else if kind == 2 {
+            if (c >= 97 && c <= 122) || (c >= 65 && c <= 90) || c == 46 || c == 95 || c == 45 {
+                good = true;
+            }
+        } else if kind == 3 {
+            if (c >= 97 && c <= 122) || (c >= 65 && c <= 90) || c == 46 || c == 95 || c == 45
+                || c == 43
+            {
+                good = true;
+            }
+        } else if kind == 4 {
+            if (c >= 97 && c <= 122) || (c >= 65 && c <= 90) || c == 46 || c == 95 || c == 58
+                || c == 43 || c == 47 || c == 45
+            {
+                good = true;
+            }
+        }
+        if !good {
+            ok = false;
+            break;
+        }
+        i += 1;
+    }
+    ok
+}
+
+/// whether `bytes[a..b)` is non-empty and at most `maxLen` bytes of the set `kind`
+#[total]
+fn tokenOk(bytes: &[u8], a: usize, b: usize, maxLen: u64, kind: u64) -> bool
+    requires { b ≤ length bytes.now }
+{
+    let mut ok = false;
+    if a < b && ((b - a) as u64) <= maxLen {
+        ok = charsOk(bytes, a, b, kind);
+    }
+    ok
+}
+
+/// whether `bytes[a1..b1)` is lexicographically less than `bytes[a2..b2)` (ASCII byte order)
+#[total]
+fn lessSeg(bytes: &[u8], a1: usize, b1: usize, a2: usize, b2: usize) -> bool
+    requires { b1 ≤ length bytes.now × b2 ≤ length bytes.now }
+{
+    let mut result = false;
+    let mut decided = false;
+    let mut i = a1;
+    let mut j = a2;
+    while !decided && i < b1 && j < b2 {
+        let c1 = bytes[i];
+        let c2 = bytes[j];
+        if c1 < c2 {
+            result = true;
+            decided = true;
+        } else if c1 > c2 {
+            decided = true;
+        } else {
+            i += 1;
+            j += 1;
+        }
+    }
+    if !decided && i >= b1 && j < b2 {
+        result = true;
+    }
+    result
+}
+
+/// whether `bytes[a..b)` is one `key=value` token of the `params` grammar (REQ-T-5):
+/// a non-empty key `[A-Za-z][A-Za-z0-9_]*`, `=` and a non-empty value of printable ASCII
+/// other than `;` and `=`.  `wantEq` is true for the `params` metadata value itself and false
+/// for a single token.
+#[total]
+fn paramToken(bytes: &[u8], a: usize, b: usize) -> (u64, bool)
+    requires { a ≤ b × b ≤ length bytes.now }
+    ensures { result.1 ≡ true → (a < result.0) × (result.0 ≤ b) }
+{
+    let eq = findByte(bytes, a, b, b'=');
+    let mut keyEnd: u64 = 0;
+    let mut ok = false;
+    if eq < b && eq > a && eq + 1 < b {
+        let mut good = true;
+        let k0 = bytes[a];
+        if !((k0 >= 65 && k0 <= 90) || (k0 >= 97 && k0 <= 122)) {
+            good = false;
+        }
+        let mut i = a + 1;
+        while i < eq {
+            let c = bytes[i];
+            if !((c >= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c == 95) {
+                good = false;
+                break;
+            }
+            i += 1;
+        }
+        let mut j = eq + 1;
+        while j < b {
+            let c = bytes[j];
+            if c < 33 || c > 126 || c == 59 || c == 61 {
+                good = false;
+                break;
+            }
+            j += 1;
+        }
+        if good {
+            keyEnd = eq as u64;
+            ok = true;
+        }
+    }
+    (keyEnd, ok)
+}
+
+/// whether `bytes[a..b)` is the `params` value of REQ-T-5: empty, or `key=value` tokens
+/// separated by `;` whose keys are in strict ASCII-ascending order.
+#[total]
+fn paramsOk(bytes: &[u8], a: usize, b: usize) -> bool
+    requires { b ≤ length bytes.now }
+{
+    let mut ok = true;
+    if a < b {
+        let mut i = a;
+        let mut prevA = 0;
+        let mut prevB = 0;
+        let mut first = true;
+        while i <= b {
+            let j = findByte(bytes, i, b, b';');
+            let (keyEnd, good) = paramToken(bytes, i, j);
+            if !good {
+                ok = false;
+                break;
+            }
+            if !first && !lessSeg(bytes, prevA, prevB, i, keyEnd as usize) {
+                ok = false;
+                break;
+            }
+            prevA = i;
+            prevB = keyEnd as usize;
+            first = false;
+            if j >= b {
+                break;
+            }
+            i = j + 1;
+        }
+    }
+    ok
+}
+
+/// whether `bytes[a..b)` is a `seed` value (REQ-T-4): `none`, or an optional `-` and a
+/// canonical decimal integer.
+#[total]
+fn seedOk(bytes: &[u8], a: usize, b: usize) -> bool
+    requires { b ≤ length bytes.now }
+{
+    let mut ok = false;
+    if eqLit(bytes, a, b, b"none") {
+        ok = true;
+    } else {
+        let mut s = a;
+        if s < b && bytes[s] == 45 {
+            s += 1;
+        }
+        if s < b {
+            if b - s == 1 || bytes[s] != 48 {
+                let mut i = s;
+                ok = true;
+                while i < b {
+                    if !isDigit(bytes[i]) {
+                        ok = false;
+                        break;
+                    }
+                    i += 1;
+                }
+            }
+        }
+    }
+    ok
+}
+
+/// whether `bytes[a..b)` is a `reach_model` name of REQ-T-21
+#[total]
+fn reachOk(bytes: &[u8], a: usize, b: usize) -> bool
+    requires { b ≤ length bytes.now }
+{
+    eqLit(bytes, a, b, b"QuasiUnitDisk") || eqLit(bytes, a, b, b"LogDistance")
+        || eqLit(bytes, a, b, b"Fading") || eqLit(bytes, a, b, b"Industrial24")
+}
+
+/// whether the metadata value `bytes[a..b)` of key `ki` violates its grammar (REQ-T-4, §2).
+/// `expected` is the key whose grammar is checked; 0 never occurs.
+#[total]
+fn valueBad(ki: u64, bytes: &[u8], a: usize, b: usize) -> bool
+    requires { a ≤ b × b ≤ length bytes.now }
+{
+    let mut bad = true;
+    if ki == 1 {
+        let (w, l, ok) = parseArea(bytes, a, b);
+        bad = !(ok && w >= 1 && l >= 1);
+    } else if ki == 2 || ki == 9 {
+        bad = !(b - a == 64 && charsOk(bytes, a, b, 1));
+    } else if ki == 3 || ki == 5 {
+        let (v, ok) = numField(bytes, a, b, 9);
+        bad = !ok;
+    } else if ki == 4 {
+        bad = !eqLit(bytes, a, b, b"1");
+    } else if ki == 6 {
+        bad = !tokenOk(bytes, a, b, 64, 2);
+    } else if ki == 7 || ki == 11 {
+        bad = !tokenOk(bytes, a, b, 32, 3);
+    } else if ki == 8 {
+        bad = !paramsOk(bytes, a, b);
+    } else if ki == 10 {
+        bad = !reachOk(bytes, a, b);
+    } else if ki == 12 {
+        bad = !seedOk(bytes, a, b);
+    } else if ki == 13 {
+        bad = !tokenOk(bytes, a, b, 64, 4);
+    }
+    bad
+}
+
+/// Parses the data row `bytes[a..b)` (REQ-T-7, REQ-T-20): returns
+/// `(code, t, id, x_cm, y_cm, reach_cm)`, `code` = `E07` when the row is not `need`
+/// comma-separated canonical decimal integers, else 0.  A field of more than 18 digits is
+/// `SAT` (REQ-T-26).
+#[total]
+fn rowFields(bytes: &[u8], a: usize, b: usize, version: u64) -> (u64, u64, u64, u64, u64, u64)
+    requires { a ≤ b × b ≤ length bytes.now }
+    ensures { result.0 ≡ 0 → result.0 ≡ 0 }
+{
+    let need: u64 = if version == 1 { 4 } else { 5 };
+    let mut bad = false;
+    let mut f: u64 = 0;
+    let mut v: u64 = 0;
+    let mut digits: u64 = 0;
+    let mut first: u8 = 0;
+    let mut t: u64 = 0;
+    let mut id: u64 = 0;
+    let mut x: u64 = 0;
+    let mut y: u64 = 0;
+    let mut r: u64 = 0;
+    let mut i = a;
+    while i < b {
+        let c = bytes[i];
+        if c == 44 {
+            let mut val = v;
+            if digits > 18 {
+                val = SAT;
+            }
+            if digits == 0 || (digits > 1 && first == 48) || f + 1 >= need {
+                bad = true;
+                break;
+            }
+            if f == 0 {
+                t = val;
+            } else if f == 1 {
+                id = val;
+            } else if f == 2 {
+                x = val;
+            } else if f == 3 {
+                y = val;
+            } else {
+                r = val;
+            }
+            f += 1;
+            v = 0;
+            digits = 0;
+            first = 0;
+        } else if isDigit(c) {
+            if digits == 0 {
+                first = c;
+            }
+            if digits < 19 {
+                digits += 1;
+            }
+            if v < 1000000000000000000 {
+                v = v * 10 + (c - 48) as u64;
+            }
+        } else {
+            bad = true;
+            break;
+        }
+        i += 1;
+    }
+    if !bad {
+        let mut val = v;
+        if digits > 18 {
+            val = SAT;
+        }
+        let mut okField = true;
+        if digits == 0 || (digits > 1 && first == 48) || f + 1 > need {
+            okField = false;
+        }
+        if !okField {
+            bad = true;
+        } else {
+            if f == 0 {
+                t = val;
+            } else if f == 1 {
+                id = val;
+            } else if f == 2 {
+                x = val;
+            } else if f == 3 {
+                y = val;
+            } else {
+                r = val;
+            }
+            f += 1;
+        }
+    }
+    let mut code: u64 = 0;
+    if bad || f != need {
+        code = E07;
+    }
+    (code, t, id, x, y, r)
+}
+
+/// The strict parser of `kvtrace 1` and `kvtrace 2` (REQ-T-15, REQ-T-24): accepts exactly the
+/// canonical texts and reports the first error in file order with its code and line.
+#[total]
+pub fn parse(bytes: &[u8]) -> Parsed
+    ensures {
+        result.code ≡ 0 →
+          (1 ≤ result.width) × (result.width ≤ 21474836)
+        × (1 ≤ result.height) × (result.height ≤ 21474836)
+        × (result.devices ≤ 999999999) × (result.duration ≤ 999999999)
+        × (length result.blocks ≡ result.duration)
+        × ((i : ℕ) → i < result.duration →
+              (length (specs.blk result.blocks i) ≡ result.devices)
+            × specs.PosBnd result.width result.height (specs.blk result.blocks i))
+    }
+    ensures { result.code ≡ 0 ⊎ ((1 ≤ result.code) × (result.code ≤ 13)) }
+{
+    let n = bytes.len();
+    let (end1, e1) = scanLine(bytes, 0);
+    if e1 != 0 {
+        return failed(E01, 1);
+    }
+    let mut version: u64 = 0;
+    if eqLit(bytes, 0, end1, b"kvtrace 1") {
+        version = 1;
+    } else if eqLit(bytes, 0, end1, b"kvtrace 2") {
+        version = 2;
+    } else {
+        return failed(E02, 1);
+    }
+
+    // ---- the metadata block and the column header
+    let mut pos: usize = end1 + 1;
+    let mut lineNo: u64 = 1;
+    let mut lastKey: u64 = 0;
+    let mut missing: u64 = requiredCount(version);
+    let mut w: u64 = 0;
+    let mut l: u64 = 0;
+    let mut dev: u64 = 0;
+    let mut dur: u64 = 0;
+    let mut haveHeader = false;
+    'meta: while pos < n {
+        let (end, e) = scanLine(bytes, pos);
+        let ln = lineNo + 1;
+        if e != 0 {
+            return failed(E01, ln);
+        }
+        let eq = findByte(bytes, pos, end, b'=');
+        if eq >= end {
+            let comma = findByte(bytes, pos, end, b',');
+            if comma >= end {
+                return failed(E03, ln);
+            }
+            if missing != 0 || w == 0 {
+                return failed(E04, ln);
+            }
+            if version == 1 {
+                if !eqLit(bytes, pos, end, b"t,id,x_cm,y_cm") {
+                    return failed(E06, ln);
+                }
+            } else {
+                if !eqLit(bytes, pos, end, b"t,id,x_cm,y_cm,reach_cm") {
+                    return failed(E06, ln);
+                }
+            }
+            haveHeader = true;
+            pos = end + 1;
+            lineNo = ln;
+            break;
+        }
+        // a metadata line `key=value`
+        let ki = keyIndex(bytes, pos, eq);
+        if ki == 0 {
+            return failed(E03, ln);
+        }
+        if ki == 10 && version == 1 {
+            return failed(E03, ln);
+        }
+        if ki <= lastKey {
+            return failed(E03, ln);
+        }
+        if valueBad(ki, bytes, eq + 1, end) {
+            return failed(E05, ln);
+        }
+        if isRequired(ki, version) && missing > 0 {
+            missing -= 1;
+        }
+        if ki == 1 {
+            let (wv, lv, ok) = parseArea(bytes, eq + 1, end);
+            if !ok {
+                return failed(E05, ln);
+            }
+            w = wv;
+            l = lv;
+        }
+        if ki == 3 {
+            let (v, ok) = numField(bytes, eq + 1, end, 9);
+            if !ok {
+                return failed(E05, ln);
+            }
+            dev = v;
+        }
+        if ki == 5 {
+            let (v, ok) = numField(bytes, eq + 1, end, 9);
+            if !ok {
+                return failed(E05, ln);
+            }
+            dur = v;
+        }
+        lastKey = ki;
+        pos = end + 1;
+        lineNo = ln;
+    }
+    if !haveHeader {
+        if missing != 0 || w == 0 {
+            return failed(E04, lineNo + 1);
+        }
+        return failed(E06, lineNo + 1);
+    }
+
+    // ---- the data rows
+    let total = dev * dur;
+    let maxX = 100 * w;
+    let maxY = 100 * l;
+    // `blocks` holds the finished blocks (one per time, `dev` positions each) and `cur` the
+    // block being filled; a block is pushed when its `dev`-th position arrives.
+    let mut blocks: Vec<Vec<(u64, u64)>> = Vec::new();
+    let mut cur: Vec<(u64, u64)> = Vec::new();
+    let mut reaches: Vec<u64> = Vec::new();
+    let mut rows: u64 = 0;
+    let mut curT: u64 = 1;
+    let mut curId: u64 = 0;
+    let mut prevT: u64 = 0;
+    let mut prevId: u64 = 0;
+    'rows: while pos < n {
+        let (end, e) = scanLine(bytes, pos);
+        let ln = lineNo + 1;
+        if e != 0 {
+            return failed(E01, ln);
+        }
+        let (code, t, id, x, y, r) = rowFields(bytes, pos, end, version);
+        if code != 0 {
+            return failed(E07, ln);
+        }
+        if rows >= total {
+            return failed(E12, ln);
+        }
+        if t < 1 || t > dur {
+            return failed(E08, ln);
+        }
+        if rows > 0 && (t < prevT || (t == prevT && id <= prevId)) {
+            return failed(E08, ln);
+        }
+        if id >= dev {
+            return failed(E10, ln);
+        }
+        if t != curT || id != curId {
+            return failed(E09, ln);
+        }
+        if x > maxX || y > maxY {
+            return failed(E11, ln);
+        }
+        if version == 2 && r > MAX_REACH {
+            return failed(E13, ln);
+        }
+        cur.push((x, y));
+        if version == 2 {
+            reaches.push(r);
+        }
+        if curId + 1 < dev {
+            curId += 1;
+        } else {
+            blocks.push(cur);
+            cur = Vec::new();
+            curT += 1;
+            curId = 0;
+        }
+        prevT = t;
+        prevId = id;
+        rows += 1;
+        pos = end + 1;
+        lineNo = ln;
+    }
+    if rows < total {
+        return failed(E09, lineNo + 1);
+    }
+    // a trace with `devices = 0` has no row: its `duration` times are blocks of no position
+    let mut pad = blocks.len() as u64;
+    while pad < dur {
+        blocks.push(Vec::new());
+        pad += 1;
+    }
+    Parsed {
+        code: 0,
+        line: 0,
+        version: version,
+        width: w,
+        height: l,
+        devices: dev,
+        duration: dur,
+        blocks: blocks,
+        reaches: reaches,
+    }
+}

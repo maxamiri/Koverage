@@ -1,0 +1,9 @@
+# Synthetic .params of the S6 fixtures (written by make_fixtures.py).
+# Not a BonnMotion 3.0.1 output; the keys are the ones bonnmotion2trace.py reads.
+mobilityModel=RandomWaypoint
+x=500
+y=500
+duration=60
+randomSeed=42
+minSpeed=1
+maxSpeed=5

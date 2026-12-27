@@ -1,0 +1,13 @@
+kvtrace 1
+area=200x200
+config_sha256=79c936022fc30bed45cf4ec05a2dc4d4819c811ae5277016cd6ca5f8f0557ce8
+devices=1
+dt=1
+duration=1
+generator=GaussMarkov
+generator_version=2.2.0
+params=maxSpeed=15;minSpeed=5;waitTime=0
+rng=xoshiro256starstar-1.0
+seed=1001
+t,id,x_cm,y_cm
+1,0,5528,2934

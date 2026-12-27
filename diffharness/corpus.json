@@ -1,0 +1,2940 @@
+{
+ "spec": "1.0.0",
+ "harness": "diffharness/make_corpus.py",
+ "classes": [
+  {
+   "id": "A",
+   "name": "A. generators x parameters x seeds",
+   "count": 54
+  },
+  {
+   "id": "A2",
+   "name": "A'. IKTM",
+   "count": 9
+  },
+  {
+   "id": "A3",
+   "name": "A''. converted sources",
+   "count": 6
+  },
+  {
+   "id": "B",
+   "name": "B. adversarial/edge traces (hand-made)",
+   "count": 25
+  },
+  {
+   "id": "C",
+   "name": "C. settings sweep on one trace",
+   "count": 15
+  },
+  {
+   "id": "D",
+   "name": "D. maximum sizes",
+   "count": 4
+  },
+  {
+   "id": "E",
+   "name": "E. malformed files (negative corpus)",
+   "count": 18
+  },
+  {
+   "id": "F",
+   "name": "F. kvtrace 2 and reach settings",
+   "count": 7
+  },
+  {
+   "id": "G",
+   "name": "G. golden examples (conformance.md \u00a72)",
+   "count": 3
+  },
+  {
+   "id": "R",
+   "name": "R. uniform random integers, harness generator (S14)",
+   "count": 50
+  }
+ ],
+ "cases": [
+  {
+   "name": "A-rwp-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,RandomWaypoint,5,15,0,42,-1,",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "A-rwp-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-ref-s1001.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,RandomWaypoint,5,15,0,1001,-1,",
+   "trace_sha256": "db0f641ef23887299946d9e0cb6f2ce9410917c9a2a20bacfd42b9e851ec0635",
+   "trace_bytes": 59569
+  },
+  {
+   "name": "A-rwp-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-ref-s1002.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,RandomWaypoint,5,15,0,1002,-1,",
+   "trace_sha256": "4a2c6abf1d1d7161dfaac7f80b1b05240529b0eae63d95823e056bf9554b424b",
+   "trace_bytes": 59335
+  },
+  {
+   "name": "A-rwp-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-alt-s42.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,RandomWaypoint,2,8,3,42,-1,",
+   "trace_sha256": "8c897bffa7c3fe94d8fd9c83db2e370ec74c67fbeceec5c8abfbb5ac14dd8ad1",
+   "trace_bytes": 6672
+  },
+  {
+   "name": "A-rwp-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-alt-s1001.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,RandomWaypoint,2,8,3,1001,-1,",
+   "trace_sha256": "0d24c02b5af38f5c9d77223acf1aeb2b41fd94d0fc0bc5af1da143c25d32b1b0",
+   "trace_bytes": 6536
+  },
+  {
+   "name": "A-rwp-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-alt-s1002.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,RandomWaypoint,2,8,3,1002,-1,",
+   "trace_sha256": "0a615ac3de98444376051ad923d0c831b20639b6ad4e326aa771acc1b728eb32",
+   "trace_bytes": 6686
+  },
+  {
+   "name": "A-rwp-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-small-s42.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,RandomWaypoint,5,15,0,42,-1,",
+   "trace_sha256": "22644c05c6e87be14d583e714e2468f0ee222011fe2ee1fe4058e20ca102cd8a",
+   "trace_bytes": 282
+  },
+  {
+   "name": "A-rwp-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-small-s1001.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,RandomWaypoint,5,15,0,1001,-1,",
+   "trace_sha256": "4e19c01b60126bc26c2c9e60c114d56c902d42e35764d697b6eed29de9db9389",
+   "trace_bytes": 284
+  },
+  {
+   "name": "A-rwp-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-small-s1002.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,RandomWaypoint,5,15,0,1002,-1,",
+   "trace_sha256": "e79c0b1b39e87aa0b7ce6ab4ebc573c864799ed08e99204d9208b526e3a72f52",
+   "trace_bytes": 286
+  },
+  {
+   "name": "A-rd-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rd-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,RandomDirection,5,15,0,42,-1,",
+   "trace_sha256": "125c1e6e794f3fcc29f57da3ab49ffeaee5d804657b0920162516bd1f5e6a434",
+   "trace_bytes": 57926
+  },
+  {
+   "name": "A-rd-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rd-ref-s1001.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,RandomDirection,5,15,0,1001,-1,",
+   "trace_sha256": "371dd848118a481e1a4434d4922e95b1550a8c30e8c6511264e12597404c4583",
+   "trace_bytes": 57446
+  },
+  {
+   "name": "A-rd-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rd-ref-s1002.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,RandomDirection,5,15,0,1002,-1,",
+   "trace_sha256": "6d621cada216209f7329e806e3cbf003d5dfa93c476d6e38a333601da3960d16",
+   "trace_bytes": 58101
+  },
+  {
+   "name": "A-rd-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rd-alt-s42.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,RandomDirection,2,8,0,42,-1,",
+   "trace_sha256": "be1487b12b24c3e2fd51aa345c21b0a699c86461a0240b88e2b6785bef8b1f89",
+   "trace_bytes": 6529
+  },
+  {
+   "name": "A-rd-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rd-alt-s1001.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,RandomDirection,2,8,0,1001,-1,",
+   "trace_sha256": "545adb6cc28890db78a08fc5d60dcd543871fcaafcb1d43b360a7df8665c1e80",
+   "trace_bytes": 6517
+  },
+  {
+   "name": "A-rd-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rd-alt-s1002.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,RandomDirection,2,8,0,1002,-1,",
+   "trace_sha256": "0d97024cd6766e2848105550321ba930fa8f93ab44df5f06586d670630a8103a",
+   "trace_bytes": 6670
+  },
+  {
+   "name": "A-rd-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rd-small-s42.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,RandomDirection,5,15,0,42,-1,",
+   "trace_sha256": "9c872eac05ab13a911b8a08b3c252792b9aad4c21cfacac20ac9d79812a3af3d",
+   "trace_bytes": 283
+  },
+  {
+   "name": "A-rd-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rd-small-s1001.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,RandomDirection,5,15,0,1001,-1,",
+   "trace_sha256": "acd604bb9ac6343e8905bbf98c4156b83995e5752907d89f1f6c7bd1c1f57939",
+   "trace_bytes": 285
+  },
+  {
+   "name": "A-rd-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rd-small-s1002.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,RandomDirection,5,15,0,1002,-1,",
+   "trace_sha256": "402a7ee451b62406a3b2cd263c3e384730de4b037185a5c00d85fd5db665d63a",
+   "trace_bytes": 287
+  },
+  {
+   "name": "A-ent-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-ent-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,Enterprise,5,15,0,42,-1,",
+   "trace_sha256": "5b3f36008b47ac91a7e047033d15e06dc4f2abe55791d18e209757d921a0cd20",
+   "trace_bytes": 58412
+  },
+  {
+   "name": "A-ent-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-ent-ref-s1001.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,Enterprise,5,15,0,1001,-1,",
+   "trace_sha256": "e6b649d736c2ccf3bc5d57c4071b61bb3d615e10bf3d400e68cde7e72dac8e3e",
+   "trace_bytes": 58728
+  },
+  {
+   "name": "A-ent-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-ent-ref-s1002.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,Enterprise,5,15,0,1002,-1,",
+   "trace_sha256": "824b729f6940d3705bcdeac74195d4432dcc55c9046353f608e69c87f2723b2d",
+   "trace_bytes": 59559
+  },
+  {
+   "name": "A-ent-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-ent-alt-s42.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,Enterprise,2,8,0,42,-1,",
+   "trace_sha256": "4fda579fc963dc13165242c4084ac02ed5909b3d4fcef11ee2b2513674cb4671",
+   "trace_bytes": 6663
+  },
+  {
+   "name": "A-ent-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-ent-alt-s1001.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,Enterprise,2,8,0,1001,-1,",
+   "trace_sha256": "8dcb25910b595be087acad4fed199df6fefd1f30262d10507447e12176cafa29",
+   "trace_bytes": 6514
+  },
+  {
+   "name": "A-ent-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-ent-alt-s1002.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,Enterprise,2,8,0,1002,-1,",
+   "trace_sha256": "1942fc0c3c481e36cb8643bbca1e804349de2f03e883c960f8a879f93267b870",
+   "trace_bytes": 6665
+  },
+  {
+   "name": "A-ent-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-ent-small-s42.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,Enterprise,5,15,0,42,-1,",
+   "trace_sha256": "2e576582efe7ca9ad0c0ec4f3888717947e56ed9846aa07223eced3f11d51b31",
+   "trace_bytes": 278
+  },
+  {
+   "name": "A-ent-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-ent-small-s1001.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,Enterprise,5,15,0,1001,-1,",
+   "trace_sha256": "81d62235c90ddd446b953154b4f93f8f847c252fa9d8f8586e0acddd7d23f59d",
+   "trace_bytes": 280
+  },
+  {
+   "name": "A-ent-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-ent-small-s1002.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,Enterprise,5,15,0,1002,-1,",
+   "trace_sha256": "b128b7b19629c452b7bfa22807ffd326f25f3dd238662b0bc2e23ffa9e6c0e57",
+   "trace_bytes": 282
+  },
+  {
+   "name": "A-gm-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-gm-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,GaussMarkov,5,15,0,42,-1,,alpha=0.75;meanSpeed=10;velocityStdDev=2",
+   "trace_sha256": "78cbb4cb575f8583e9aa6e74d8760d1accd12dfed5c0b9f8cf69a6b18a0f9851",
+   "trace_bytes": 57822
+  },
+  {
+   "name": "A-gm-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-gm-ref-s1001.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,GaussMarkov,5,15,0,1001,-1,,alpha=0.75;meanSpeed=10;velocityStdDev=2",
+   "trace_sha256": "3fe3077f506899d3c4cc8b28a0b619d8e670669dd8d43a241b224497f4e85f1e",
+   "trace_bytes": 57014
+  },
+  {
+   "name": "A-gm-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-gm-ref-s1002.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,GaussMarkov,5,15,0,1002,-1,,alpha=0.75;meanSpeed=10;velocityStdDev=2",
+   "trace_sha256": "3e088fa26480216b8f5295e922709bd4d2abee280f2056f305c8ae8a7b555128",
+   "trace_bytes": 58140
+  },
+  {
+   "name": "A-gm-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-gm-alt-s42.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,GaussMarkov,2,8,0,42,-1,,alpha=0.5;meanSpeed=5;velocityStdDev=1",
+   "trace_sha256": "0a23f60418bfa0ed561a1691c6235d0c6e7dc3862d565bd29041b28940373e5b",
+   "trace_bytes": 6501
+  },
+  {
+   "name": "A-gm-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-gm-alt-s1001.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,GaussMarkov,2,8,0,1001,-1,,alpha=0.5;meanSpeed=5;velocityStdDev=1",
+   "trace_sha256": "9b45b68fb3711c64cf01a2b819db3c35bc987c16af1d6d3de4238b46083bf6e7",
+   "trace_bytes": 6584
+  },
+  {
+   "name": "A-gm-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-gm-alt-s1002.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,GaussMarkov,2,8,0,1002,-1,,alpha=0.5;meanSpeed=5;velocityStdDev=1",
+   "trace_sha256": "eb401379c5ccad3531d850106fccda85036e00fe00977ee1b354ad666caf3104",
+   "trace_bytes": 6670
+  },
+  {
+   "name": "A-gm-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-gm-small-s42.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,GaussMarkov,5,15,0,42,-1,alpha=0.75;meanSpeed=10;velocityStdDev=2",
+   "trace_sha256": "bbc5fabe3138f08b0f789409b97cb764215acd91f70298f3eb6c3e1ae5bcaef3",
+   "trace_bytes": 279
+  },
+  {
+   "name": "A-gm-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-gm-small-s1001.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,GaussMarkov,5,15,0,1001,-1,alpha=0.75;meanSpeed=10;velocityStdDev=2",
+   "trace_sha256": "d278f3845960e054a165606954118acc0a9bf395eb6d263bc9d89fe60189cadc",
+   "trace_bytes": 281
+  },
+  {
+   "name": "A-gm-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-gm-small-s1002.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,GaussMarkov,5,15,0,1002,-1,alpha=0.75;meanSpeed=10;velocityStdDev=2",
+   "trace_sha256": "74cd4357dadcfc6fbd301f9ad493cc0c8ab406573236ecd19fb46472d4afbd6d",
+   "trace_bytes": 283
+  },
+  {
+   "name": "A-bs-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-bs-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,Boundless,5,15,0,42,-1,,maxAccel=1.5;maxTurn=1.5707963267948966",
+   "trace_sha256": "dad5cb779651f0520d0c9ff489a5178238e04dd33f1fe29a7f401100bda30d4c",
+   "trace_bytes": 58395
+  },
+  {
+   "name": "A-bs-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-bs-ref-s1001.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,Boundless,5,15,0,1001,-1,,maxAccel=1.5;maxTurn=1.5707963267948966",
+   "trace_sha256": "1eef592274614e570aebc710eec271663cba962ad3f2d0e582419a4e98ef1a47",
+   "trace_bytes": 58610
+  },
+  {
+   "name": "A-bs-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-bs-ref-s1002.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,Boundless,5,15,0,1002,-1,,maxAccel=1.5;maxTurn=1.5707963267948966",
+   "trace_sha256": "7d070c8b1cd1597ae0b7d7ce6dc839ae368d7b1374e1ff291fe245f0300d7670",
+   "trace_bytes": 59396
+  },
+  {
+   "name": "A-bs-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-bs-alt-s42.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,Boundless,2,8,0,42,-1,,maxAccel=0.5;maxTurn=0.7853981633974483",
+   "trace_sha256": "7a3bb40ebfad6f827f042c280d762ee43eecb599b658a92eb5651e15ddaf3315",
+   "trace_bytes": 6724
+  },
+  {
+   "name": "A-bs-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-bs-alt-s1001.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,Boundless,2,8,0,1001,-1,,maxAccel=0.5;maxTurn=0.7853981633974483",
+   "trace_sha256": "c5d2353857773ea47b4478690fd7f152d228345315801e3a5a528bd60d3756ab",
+   "trace_bytes": 6515
+  },
+  {
+   "name": "A-bs-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-bs-alt-s1002.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,Boundless,2,8,0,1002,-1,,maxAccel=0.5;maxTurn=0.7853981633974483",
+   "trace_sha256": "4cff557622ffcc5e20d8daf4498884cde605841d9d620c665f06cbe11d864d4a",
+   "trace_bytes": 6570
+  },
+  {
+   "name": "A-bs-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-bs-small-s42.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,Boundless,5,15,0,42,-1,maxAccel=1.5;maxTurn=1.5707963267948966",
+   "trace_sha256": "2f479ba02a4145576192276ae2fe1a5200ac85753f27c5a4f9a90d98d093ed1b",
+   "trace_bytes": 277
+  },
+  {
+   "name": "A-bs-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-bs-small-s1001.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,Boundless,5,15,0,1001,-1,maxAccel=1.5;maxTurn=1.5707963267948966",
+   "trace_sha256": "714da982aff3de2dcec3afd21a6c5fe5bc9d4a674eedd42273e21c6c0f17c126",
+   "trace_bytes": 279
+  },
+  {
+   "name": "A-bs-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-bs-small-s1002.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,Boundless,5,15,0,1002,-1,maxAccel=1.5;maxTurn=1.5707963267948966",
+   "trace_sha256": "ef38a4220107cc82a26f31df940d26d617152dd722d3830b1a8e8a672e7e6b9e",
+   "trace_bytes": 281
+  },
+  {
+   "name": "A-sr-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-sr-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,SmoothRandom,5,15,0,42,-1,,prefSpeeds=5:0.25|10:0.25|15:0.25;maxAccel=1;minAccel=-1;speedChangeRate=0.016666666666666666;directionChangeRate=0.016666666666666666;curveTimeMin=2;curveTimeMax=10",
+   "trace_sha256": "b072855634bdbb60f43913771a9acacfc26ce016ff511d4420d8bc0af43c478a",
+   "trace_bytes": 58035
+  },
+  {
+   "name": "A-sr-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-sr-ref-s1001.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,SmoothRandom,5,15,0,1001,-1,,prefSpeeds=5:0.25|10:0.25|15:0.25;maxAccel=1;minAccel=-1;speedChangeRate=0.016666666666666666;directionChangeRate=0.016666666666666666;curveTimeMin=2;curveTimeMax=10",
+   "trace_sha256": "ff8c456828d66675a56509af956f8195067aa40fa89ba0a873aae504dacbba63",
+   "trace_bytes": 59238
+  },
+  {
+   "name": "A-sr-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-sr-ref-s1002.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,SmoothRandom,5,15,0,1002,-1,,prefSpeeds=5:0.25|10:0.25|15:0.25;maxAccel=1;minAccel=-1;speedChangeRate=0.016666666666666666;directionChangeRate=0.016666666666666666;curveTimeMin=2;curveTimeMax=10",
+   "trace_sha256": "45876bc6242242894c93cfa2894183f88d0fae25c63cdf93df0a41e7af91b30f",
+   "trace_bytes": 59151
+  },
+  {
+   "name": "A-sr-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-sr-alt-s42.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,SmoothRandom,2,8,0,42,-1,,prefSpeeds=2:0.5|8:0.5;maxAccel=0.5;minAccel=-0.5;curveTimeMin=1;curveTimeMax=5",
+   "trace_sha256": "4013753560412c4db8ec7470086ac58d771c619f580f7dbea0a3ab873950f02b",
+   "trace_bytes": 6681
+  },
+  {
+   "name": "A-sr-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-sr-alt-s1001.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,SmoothRandom,2,8,0,1001,-1,,prefSpeeds=2:0.5|8:0.5;maxAccel=0.5;minAccel=-0.5;curveTimeMin=1;curveTimeMax=5",
+   "trace_sha256": "ece94184af31785cebb849c95bc210df1e31d1f577e746499ef6fe2be0ec2939",
+   "trace_bytes": 6557
+  },
+  {
+   "name": "A-sr-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-sr-alt-s1002.kvt",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "3,2000,1000,120,25,SmoothRandom,2,8,0,1002,-1,,prefSpeeds=2:0.5|8:0.5;maxAccel=0.5;minAccel=-0.5;curveTimeMin=1;curveTimeMax=5",
+   "trace_sha256": "5f3b757abe90b6ef2878b620724b4f6808c5b2870ff572d0dd3485cef52c8402",
+   "trace_bytes": 6745
+  },
+  {
+   "name": "A-sr-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-sr-small-s42.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,SmoothRandom,5,15,0,42,-1,prefSpeeds=5:0.25|10:0.25|15:0.25",
+   "trace_sha256": "e5b47fc82040fd277aa0f68fadc8e762223930424f916c0b19fae89abb48f919",
+   "trace_bytes": 280
+  },
+  {
+   "name": "A-sr-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-sr-small-s1001.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,SmoothRandom,5,15,0,1001,-1,prefSpeeds=5:0.25|10:0.25|15:0.25",
+   "trace_sha256": "fbca37756955edc413774a75d969b422fe5a2c6e64887f55665b19b670267ad4",
+   "trace_bytes": 282
+  },
+  {
+   "name": "A-sr-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-sr-small-s1002.kvt",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,200,200,1,50,SmoothRandom,5,15,0,1002,-1,prefSpeeds=5:0.25|10:0.25|15:0.25",
+   "trace_sha256": "67fe06d43db2b265a35905ee82e79d68d44917a3569cf53da0f975297d473a0c",
+   "trace_bytes": 284
+  },
+  {
+   "name": "A2-iktm-n1-s42",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n1-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,5000,5000,600,50,IKTM,0,15,0,42,-1,,poolFile=src/test/resources/iktm/iktm_fixture_10.csv;poolSha256=85b16e4e1bf00083fe5782cbe9cb792f44d9f9ed91a1041ba14311f0e8d53d90",
+   "trace_sha256": "63363e57510841f6047dc0842c3d39fe62aea7242b986a901c3e24b575c547a4",
+   "trace_bytes": 11791
+  },
+  {
+   "name": "A2-iktm-n1-s1001",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n1-s1001.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,5000,5000,600,50,IKTM,0,15,0,1001,-1,,poolFile=src/test/resources/iktm/iktm_fixture_10.csv;poolSha256=85b16e4e1bf00083fe5782cbe9cb792f44d9f9ed91a1041ba14311f0e8d53d90",
+   "trace_sha256": "eb09df4ab7931d2052636d4d47e1ece4d18e232c0d6f9dbf6ab5d55ea6e9082d",
+   "trace_bytes": 11872
+  },
+  {
+   "name": "A2-iktm-n1-s1002",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n1-s1002.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "1,5000,5000,600,50,IKTM,0,15,0,1002,-1,,poolFile=src/test/resources/iktm/iktm_fixture_10.csv;poolSha256=85b16e4e1bf00083fe5782cbe9cb792f44d9f9ed91a1041ba14311f0e8d53d90",
+   "trace_sha256": "142bde74065893beb9cd696b04877da951f7a8228a82998434ff121f3ad2063e",
+   "trace_bytes": 12393
+  },
+  {
+   "name": "A2-iktm-n5-s42",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n5-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,IKTM,0,15,0,42,-1,,poolFile=src/test/resources/iktm/iktm_fixture_10.csv;poolSha256=85b16e4e1bf00083fe5782cbe9cb792f44d9f9ed91a1041ba14311f0e8d53d90",
+   "trace_sha256": "32e40649dd220c02088520130be46aa76275f98ede81aa4d1fd849f80ef6a0a6",
+   "trace_bytes": 58706
+  },
+  {
+   "name": "A2-iktm-n5-s1001",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n5-s1001.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,IKTM,0,15,0,1001,-1,,poolFile=src/test/resources/iktm/iktm_fixture_10.csv;poolSha256=85b16e4e1bf00083fe5782cbe9cb792f44d9f9ed91a1041ba14311f0e8d53d90",
+   "trace_sha256": "8e2db740e6432545458e89556be1817b5d2a1e9ec44c0a8a1f900db6da7796d4",
+   "trace_bytes": 58804
+  },
+  {
+   "name": "A2-iktm-n5-s1002",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n5-s1002.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "5,5000,5000,600,50,IKTM,0,15,0,1002,-1,,poolFile=src/test/resources/iktm/iktm_fixture_10.csv;poolSha256=85b16e4e1bf00083fe5782cbe9cb792f44d9f9ed91a1041ba14311f0e8d53d90",
+   "trace_sha256": "aef1967c82856494600ab24a96964af40c849a60c22278eefb30c98bad097165",
+   "trace_bytes": 59961
+  },
+  {
+   "name": "A2-iktm-pool20k-n5-s42",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-pool20k-n5-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "optional": true,
+   "note": "needs the 20 000-trace pool, which is not in the repository",
+   "line": "5,5000,5000,600,50,IKTM,0,15,0,42,-1,,poolFile=pool20000.csv;poolSha256=0000000000000000000000000000000000000000000000000000000000000000",
+   "trace_bytes": null
+  },
+  {
+   "name": "A2-iktm-pool20k-n5-s1001",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-pool20k-n5-s1001.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "optional": true,
+   "note": "needs the 20 000-trace pool, which is not in the repository",
+   "line": "5,5000,5000,600,50,IKTM,0,15,0,1001,-1,,poolFile=pool20000.csv;poolSha256=0000000000000000000000000000000000000000000000000000000000000000",
+   "trace_bytes": null
+  },
+  {
+   "name": "A2-iktm-pool20k-n5-s1002",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-pool20k-n5-s1002.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "optional": true,
+   "note": "needs the 20 000-trace pool, which is not in the repository",
+   "line": "5,5000,5000,600,50,IKTM,0,15,0,1002,-1,,poolFile=pool20000.csv;poolSha256=0000000000000000000000000000000000000000000000000000000000000000",
+   "trace_bytes": null
+  },
+  {
+   "name": "A3-bm",
+   "class": "A3",
+   "trace": "corpus/A3/A3-bm.kvt",
+   "settings": {
+    "area": "500x500",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "bonnmotion2trace bm_rwp5_60.movements.gz --params bm_rwp5_60.params --duration 60 --area 500x500",
+   "trace_sha256": "c80c76ae395819cc586bb3d42bbfab8651272fc35daf61d77aefaf6e451a2ba0",
+   "trace_bytes": 5357
+  },
+  {
+   "name": "A3-one",
+   "class": "A3",
+   "trace": "corpus/A3/A3-one.kvt",
+   "settings": {
+    "area": "500x500",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "one2trace one_5nodes_60s.txt",
+   "trace_sha256": "91423b8aae83d7d389a4afaeb6934c410ba8564e61edda9807818a53ee8dbc53",
+   "trace_bytes": 5341
+  },
+  {
+   "name": "A3-bm-one",
+   "class": "A3",
+   "trace": "corpus/A3/A3-bm-one.kvt",
+   "settings": {
+    "area": "500x500",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "one2trace bm_rwp5_60.one",
+   "trace_sha256": "b00476ff130adfa695eb24afc7c53b2aa39f75db25601646816c9897224fe864",
+   "trace_bytes": 5257
+  },
+  {
+   "name": "A3-bm-interp",
+   "class": "A3",
+   "trace": "corpus/A3/A3-bm-interp.kvt",
+   "settings": {
+    "area": "100x100",
+    "range": "disk",
+    "radius_m": 10,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "bonnmotion2trace bm_interp_1node.movements --duration 20 --area 100x100",
+   "trace_sha256": "1f868058ac0d67d76d51f7bb4caafd4582e4d9b0844962d9f15370b2f6c80737",
+   "trace_bytes": 551
+  },
+  {
+   "name": "A3-geolife-csv",
+   "class": "A3",
+   "trace": "corpus/A3/A3-geolife-csv.kvt",
+   "settings": {
+    "area": "500x500",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "real2trace --format csv geolife_like.csv --area 500x500 --tag geolife-like",
+   "trace_sha256": "7e8b07318513348db5d152756860aa19f390e00192e68295e0d06e2c4f266c6f",
+   "trace_bytes": 1180
+  },
+  {
+   "name": "A3-koverage-log",
+   "class": "A3",
+   "trace": "corpus/A3/A3-koverage-log.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "line": "real2trace --format koverage-log koverage_log.csv --area 5000x5000",
+   "trace_sha256": "9b912c54c7942ad23a10d2f30619390d4bb7f2b93471714551f56f82a38f69d8",
+   "trace_bytes": 59686
+  },
+  {
+   "name": "B-empty-n0-t0",
+   "class": "B",
+   "trace": "corpus/B/b-empty.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "b92680746151a7a1573077eb8e1e5170930b9afded5b0a108dcfb09dc34672af",
+   "trace_bytes": 194
+  },
+  {
+   "name": "B-n0-t3",
+   "class": "B",
+   "trace": "corpus/B/b-n0-t3.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "8eff3d81ab0aa2c06db003c5d406970d5ff32da6dc378b62b08f5a6be32a9e71",
+   "trace_bytes": 194
+  },
+  {
+   "name": "B-n1-t0",
+   "class": "B",
+   "trace": "corpus/B/b-n1-t0.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "1cf5d5b5fb4566d2d24964a186e1926abfeee12b76acdb8216f8cb1618a09b22",
+   "trace_bytes": 194
+  },
+  {
+   "name": "B-n1-t1",
+   "class": "B",
+   "trace": "corpus/B/b-n1-t1.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "57b92e85f999200181d73a5554144cc1bc7ac0d1b19c6e9a7e6dcc1e0af6abb4",
+   "trace_bytes": 206
+  },
+  {
+   "name": "B-line-r0",
+   "class": "B",
+   "trace": "corpus/B/b-line.kvt",
+   "settings": {
+    "area": "100x100",
+    "range": "disk",
+    "radius_m": 0,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "ba09715e36f89798b13a9372a4031aebac1a54c832c1ef81ca007798b7204841",
+   "trace_bytes": 1079
+  },
+  {
+   "name": "B-line-r1",
+   "class": "B",
+   "trace": "corpus/B/b-line.kvt",
+   "settings": {
+    "area": "100x100",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "ba09715e36f89798b13a9372a4031aebac1a54c832c1ef81ca007798b7204841",
+   "trace_bytes": 1079
+  },
+  {
+   "name": "B-line-r50",
+   "class": "B",
+   "trace": "corpus/B/b-line.kvt",
+   "settings": {
+    "area": "100x100",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "ba09715e36f89798b13a9372a4031aebac1a54c832c1ef81ca007798b7204841",
+   "trace_bytes": 1079
+  },
+  {
+   "name": "B-boundary-49",
+   "class": "B",
+   "trace": "corpus/B/b-boundary-49.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "65ac99ff74ad0ea23aea339e80708c06800f56ded3218d1df57b42022f707c1b",
+   "trace_bytes": 766
+  },
+  {
+   "name": "B-coincident-3",
+   "class": "B",
+   "trace": "corpus/B/b-coincident-3.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "45627596733bf6ab40c5e427308fb84af3a0f6783d84015078c19119a7d90cb1",
+   "trace_bytes": 266
+  },
+  {
+   "name": "B-swapped-ids",
+   "class": "B",
+   "trace": "corpus/B/b-swapped-ids.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "2c37d6f7195359c9b0f0ae7a745b582bba536b2b611621916664f2f7a7b48613",
+   "trace_bytes": 266
+  },
+  {
+   "name": "B-t2-k2",
+   "class": "B",
+   "trace": "corpus/B/b-t2-k2.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 2
+   },
+   "expect": "ok",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "trace_bytes": 218
+  },
+  {
+   "name": "B-strip-5x1",
+   "class": "B",
+   "trace": "corpus/B/b-strip-5x1.kvt",
+   "settings": {
+    "area": "5x1",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 2
+   },
+   "expect": "ok",
+   "trace_sha256": "d54dd62d47dce485b149df2a564983c90e38345855fabc63e2398a5c241e51f2",
+   "trace_bytes": 223
+  },
+  {
+   "name": "B-strip-1x5000",
+   "class": "B",
+   "trace": "corpus/B/b-strip-1x5000.kvt",
+   "settings": {
+    "area": "1x5000",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "47ea6d4ffe75b9c7d55ecc4cc4273dd79b6949d96b3544d34a3fdd39d4264c2f",
+   "trace_bytes": 232
+  },
+  {
+   "name": "B-radius-0",
+   "class": "B",
+   "trace": "corpus/B/b-anchor-pair.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 0,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "trace_bytes": 218
+  },
+  {
+   "name": "B-radius-1",
+   "class": "B",
+   "trace": "corpus/B/b-anchor-pair.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "trace_bytes": 218
+  },
+  {
+   "name": "B-radius-w-eq-l",
+   "class": "B",
+   "trace": "corpus/B/b-anchor-pair.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 10,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "trace_bytes": 218
+  },
+  {
+   "name": "B-far-edge",
+   "class": "B",
+   "trace": "corpus/B/b-far-edge.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "a3529a3946dcff5e630511d822a3090cceed4671e8097763da51d9602a1fdd5f",
+   "trace_bytes": 207
+  },
+  {
+   "name": "B-corner",
+   "class": "B",
+   "trace": "corpus/B/b-corner.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "49408a550dd03d62a78a19fcefbf199a7cd8b11883363e55d3559b84eaa59b23",
+   "trace_bytes": 208
+  },
+  {
+   "name": "B-window-k2",
+   "class": "B",
+   "trace": "corpus/B/b-one-cell-per-step.kvt",
+   "settings": {
+    "area": "20x1",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 2
+   },
+   "expect": "ok",
+   "trace_sha256": "102471f60eb015442303dfa31ee128dd49ea3972aa8e4c1112188b558db124de",
+   "trace_bytes": 436
+  },
+  {
+   "name": "B-window-k5",
+   "class": "B",
+   "trace": "corpus/B/b-one-cell-per-step.kvt",
+   "settings": {
+    "area": "20x1",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 5
+   },
+   "expect": "ok",
+   "trace_sha256": "102471f60eb015442303dfa31ee128dd49ea3972aa8e4c1112188b558db124de",
+   "trace_bytes": 436
+  },
+  {
+   "name": "B-diagonal",
+   "class": "B",
+   "trace": "corpus/B/b-diagonal.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "a34f943e9e989b0e254ed57fcc7a59b3d10ddd34e22b061f37604fa16843b13c",
+   "trace_bytes": 318
+  },
+  {
+   "name": "B-coincident-split",
+   "class": "B",
+   "trace": "corpus/B/b-coincident-split.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "3dd40c195b904399e142b94ee81d30f9e08c4283f69a52a5052865c9ffdbba20",
+   "trace_bytes": 242
+  },
+  {
+   "name": "B-t3-k3",
+   "class": "B",
+   "trace": "corpus/B/b-t3-k3.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 3
+   },
+   "expect": "ok",
+   "trace_sha256": "a2ba4f4852264a20c219d3975f0a5a735cae50297b08ab20f02d2159442eaa89",
+   "trace_bytes": 230
+  },
+  {
+   "name": "B-anchor-far-y",
+   "class": "B",
+   "trace": "corpus/B/b-far-y.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 2,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "7813a9c180951778e8715295bfcdfbd5dbf53cfd1d9772a44370492c4094c9fc",
+   "trace_bytes": 207
+  },
+  {
+   "name": "B-radius-gt-min-wl",
+   "class": "B",
+   "trace": "corpus/B/b-anchor-pair.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 20,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "trace_bytes": 218
+  },
+  {
+   "name": "C-k--1000",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1000
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-k--1",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-k-0",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 0
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-k-1",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 1
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-k-2",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 2
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-k-3",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 3
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-k-599",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 599
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-k-600",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 600
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-k-601",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 601
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E22"
+   },
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-r-0",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 0,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-r-1",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-r-5",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 5,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-r-50",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-r-200",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 200,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "C-area-mismatch",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "settings": {
+    "area": "10x11",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E20"
+   },
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "trace_bytes": 59534
+  },
+  {
+   "name": "D-rwp-4000x300",
+   "class": "D",
+   "trace": "corpus/D/D-rwp-4000x300.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "note": "generated on demand: python3 diffharness/make_corpus.py --with-d",
+   "line": "4000,5000,5000,300,50,RandomWaypoint,5,15,0,42,-1,",
+   "generated": true,
+   "trace_sha256": "fb92ae3d342fbfb4a357182f5cbfbcff2e3e4274aa557c3f16487b4ebe4cbb32",
+   "trace_bytes": 26564235
+  },
+  {
+   "name": "D-grid10000",
+   "class": "D",
+   "trace": "corpus/D/D-grid10000.kvt",
+   "settings": {
+    "area": "10000x10000",
+    "range": "disk",
+    "radius_m": 2000,
+    "history": -1
+   },
+   "expect": "ok",
+   "note": "generated on demand: python3 diffharness/make_corpus.py --with-d",
+   "line": "1,10000,10000,3,50,RandomWaypoint,5,15,0,42,-1,",
+   "generated": true,
+   "trace_sha256": "84b75dec530728d7a5d8585f2be815712a14eac07f7c3c1bd0186960c5f9c439",
+   "trace_bytes": 323
+  },
+  {
+   "name": "D-n2000-t1",
+   "class": "D",
+   "trace": "corpus/D/D-n2000-t1.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expect": "ok",
+   "note": "generated on demand: python3 diffharness/make_corpus.py --with-d",
+   "line": "2000,5000,5000,1,50,RandomWaypoint,5,15,0,42,-1,",
+   "generated": true,
+   "trace_sha256": "11087d94e5c67888103784cc3a82be2c90ea1eb2a147a0e66d84984d1a8b793a",
+   "trace_bytes": 40279
+  },
+  {
+   "name": "D-t5000-k100",
+   "class": "D",
+   "trace": "corpus/D/D-t5000-k100.kvt",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 100
+   },
+   "expect": "ok",
+   "note": "generated on demand: python3 diffharness/make_corpus.py --with-d",
+   "line": "1,5000,5000,5000,50,RandomWaypoint,5,15,0,42,-1,",
+   "generated": true,
+   "trace_sha256": "c601ea11a75a9d1968bb8426310c72054c49662a18df68aca8d1478df4749a78",
+   "trace_bytes": 103665
+  },
+  {
+   "name": "E-e01-crlf-line4",
+   "class": "E",
+   "trace": "corpus/E/e01-crlf-line4.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E01"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e01-crlf-line4.kvt, expected E01 line 4",
+   "trace_sha256": "38ff7379578701ca77055260175b84a6629869cf0fea3fa75921f6af28bd740e",
+   "trace_bytes": 219
+  },
+  {
+   "name": "E-e02-kvtrace-3",
+   "class": "E",
+   "trace": "corpus/E/e02-kvtrace-3.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E02"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e02-kvtrace-3.kvt, expected E02 line 1",
+   "trace_sha256": "6e650e7266ccf12a06994c45ddb20acfa679c9e9ca34d8fcd16720bcbf4545af",
+   "trace_bytes": 218
+  },
+  {
+   "name": "E-e03-unknown-key",
+   "class": "E",
+   "trace": "corpus/E/e03-unknown-key.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E03"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e03-unknown-key.kvt, expected E03 line 11",
+   "trace_sha256": "5ed067afa7ce70e0f2c7ecfb1ed7617a757b66eb061e53098d7fbb2be5b44a09",
+   "trace_bytes": 224
+  },
+  {
+   "name": "E-e03-out-of-order",
+   "class": "E",
+   "trace": "corpus/E/e03-out-of-order.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E03"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e03-out-of-order.kvt, expected E03 line 6",
+   "trace_sha256": "0bdf2c5d8c155cb55acc9bcc1e13e2bc4cb14e2f043f6c37f7a72de362653808",
+   "trace_bytes": 218
+  },
+  {
+   "name": "E-e04-missing-seed",
+   "class": "E",
+   "trace": "corpus/E/e04-missing-seed.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E04"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e04-missing-seed.kvt, expected E04 line 10",
+   "trace_sha256": "2cd6e082ac30abf837a3d8083093a1a5788e71e864b215864f65b15472e91a32",
+   "trace_bytes": 208
+  },
+  {
+   "name": "E-e05-dt-2",
+   "class": "E",
+   "trace": "corpus/E/e05-dt-2.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E05"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e05-dt-2.kvt, expected E05 line 5",
+   "trace_sha256": "9d460992ffa48f8b5363295e3e578b1a8deb0290513e2134ca89ef53daee56ef",
+   "trace_bytes": 218
+  },
+  {
+   "name": "E-e06-header-names",
+   "class": "E",
+   "trace": "corpus/E/e06-header-names.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E06"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e06-header-names.kvt, expected E06 line 11",
+   "trace_sha256": "7428a80b9f6d8892919d61e0559bf00d3ea774a59414e81f030ab118db845f3f",
+   "trace_bytes": 212
+  },
+  {
+   "name": "E-e07-leading-zero",
+   "class": "E",
+   "trace": "corpus/E/e07-leading-zero.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E07"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e07-leading-zero.kvt, expected E07 line 12",
+   "trace_sha256": "27e3707a93207bc3842201147b13a3d4649a73d6ab9c523358f4a364d8cd6cfc",
+   "trace_bytes": 219
+  },
+  {
+   "name": "E-e07-non-digit",
+   "class": "E",
+   "trace": "corpus/E/e07-non-digit.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E07"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e07-non-digit.kvt, expected E07 line 12",
+   "trace_sha256": "f2648ce91c5783472ecda3c5a59129c0340e4431561b221fb6d6996cbccab06a",
+   "trace_bytes": 218
+  },
+  {
+   "name": "E-e08-duplicate-row",
+   "class": "E",
+   "trace": "corpus/E/e08-duplicate-row.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E08"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e08-duplicate-row.kvt, expected E08 line 13",
+   "trace_sha256": "29b38e28cad8843bf48c73b0fabe5687c7132a648eccad5b482724d13b25d8f7",
+   "trace_bytes": 218
+  },
+  {
+   "name": "E-e08-t-too-big",
+   "class": "E",
+   "trace": "corpus/E/e08-t-too-big.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E08"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e08-t-too-big.kvt, expected E08 line 13",
+   "trace_sha256": "dc60654192550eeca19105bd10da27772aa990285ece7e47e4a6a3321a9864cc",
+   "trace_bytes": 218
+  },
+  {
+   "name": "E-e09-missing-id-at-time-change",
+   "class": "E",
+   "trace": "corpus/E/e09-missing-id-at-time-change.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E09"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e09-missing-id-at-time-change.kvt, expected E09 line 13",
+   "trace_sha256": "5814f6f8fb41b4335269443863696da7d56ca7e49e846254480be82224eb3831",
+   "trace_bytes": 218
+  },
+  {
+   "name": "E-e09-skip-id",
+   "class": "E",
+   "trace": "corpus/E/e09-skip-id.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E09"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e09-skip-id.kvt, expected E09 line 13",
+   "trace_sha256": "13636e409919e430d9200bef056c95a599bcc05f2d017fdf8c59ef2acd2f5c26",
+   "trace_bytes": 218
+  },
+  {
+   "name": "E-e10-id-eq-devices",
+   "class": "E",
+   "trace": "corpus/E/e10-id-eq-devices.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E10"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e10-id-eq-devices.kvt, expected E10 line 15",
+   "trace_sha256": "f9f01743aae0be7e797111dc09eefa4d066c2205bff76c2aee08beaab012964e",
+   "trace_bytes": 242
+  },
+  {
+   "name": "E-e10-id-huge",
+   "class": "E",
+   "trace": "corpus/E/e10-id-huge.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E10"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e10-id-huge.kvt, expected E10 line 12",
+   "trace_sha256": "2ba89df67c013b361ece15b8ad5ad0279a8257dcaff872b84badd5f3b8a7dc52",
+   "trace_bytes": 226
+  },
+  {
+   "name": "E-e11-x-too-big",
+   "class": "E",
+   "trace": "corpus/E/e11-x-too-big.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E11"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e11-x-too-big.kvt, expected E11 line 12",
+   "trace_sha256": "19329b0e53fa4d8afd2f85d2e05412b17f8512fedb9d420223ba6c5f5471c0ff",
+   "trace_bytes": 219
+  },
+  {
+   "name": "E-e11-y-too-big",
+   "class": "E",
+   "trace": "corpus/E/e11-y-too-big.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E11"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e11-y-too-big.kvt, expected E11 line 13",
+   "trace_sha256": "01141e8025aa59dd8e996f23207370cc0d1a9c5b1babe4f9d3a2930b8a69515c",
+   "trace_bytes": 219
+  },
+  {
+   "name": "E-e12-extra-row",
+   "class": "E",
+   "trace": "corpus/E/e12-extra-row.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E12"
+   },
+   "note": "kotlin/src/test/resources/formats/errors/e12-extra-row.kvt, expected E12 line 14",
+   "trace_sha256": "e802f4d746166d31c6e568692d159716e5f673a88485dd704fc131d7bf3b6eee",
+   "trace_bytes": 230
+  },
+  {
+   "name": "F-example",
+   "class": "F",
+   "trace": "corpus/F/F-example.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "f19bb2ff7347e12ad068ce834c76183990acc3db86d1e533dda298453eb1f8f3",
+   "trace_bytes": 257
+  },
+  {
+   "name": "F-golden-reach100",
+   "class": "F",
+   "trace": "corpus/F/F-golden-reach100.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "73a72d0838e61d2b66ba29edd75c0d86a55c75973a4d61bdbd2f3aab6c835e2a",
+   "trace_bytes": 259
+  },
+  {
+   "name": "F-reach-150",
+   "class": "F",
+   "trace": "corpus/F/F-reach-150.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "9275119db5ad4dd6bb7faea41ece347d183595a6eccab5dfbb8bfb8a89a9aba5",
+   "trace_bytes": 259
+  },
+  {
+   "name": "F-reach-0",
+   "class": "F",
+   "trace": "corpus/F/F-reach-0.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "22a8a81fca934dd61e1334c7fbc0b53124ec36d1e9b62e5eb6e3afa20bd1d911",
+   "trace_bytes": 255
+  },
+  {
+   "name": "F-example-k1",
+   "class": "F",
+   "trace": "corpus/F/F-example.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": 1
+   },
+   "expect": "ok",
+   "trace_sha256": "f19bb2ff7347e12ad068ce834c76183990acc3db86d1e533dda298453eb1f8f3",
+   "trace_bytes": 257
+  },
+  {
+   "name": "F-example-k2",
+   "class": "F",
+   "trace": "corpus/F/F-example.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": 2
+   },
+   "expect": "ok",
+   "trace_sha256": "f19bb2ff7347e12ad068ce834c76183990acc3db86d1e533dda298453eb1f8f3",
+   "trace_bytes": 257
+  },
+  {
+   "name": "F-reach-e13",
+   "class": "F",
+   "trace": "corpus/F/F-reach-e13.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": -1
+   },
+   "expect": {
+    "exit": 2,
+    "code": "E13"
+   },
+   "trace_sha256": "b60f95ee045841d6850903d855d1ccc244585e8c0865f170607a768316f9e71e",
+   "trace_bytes": 263
+  },
+  {
+   "name": "G-golden-k-1",
+   "class": "G",
+   "trace": "golden/trace.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "trace_bytes": 218
+  },
+  {
+   "name": "G-golden-k1",
+   "class": "G",
+   "trace": "golden/trace.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 1
+   },
+   "expect": "ok",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "trace_bytes": 218
+  },
+  {
+   "name": "G-golden-k2",
+   "class": "G",
+   "trace": "golden/trace.kvt",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 2
+   },
+   "expect": "ok",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "trace_bytes": 218
+  },
+  {
+   "name": "R-uniform-s20260101",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260101.kvt",
+   "settings": {
+    "area": "1x1",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "seed": 20260101,
+   "trace_sha256": "2a7dfa7cb7ef9d26257a4660a7be4231ee90ea917d20927904b619af3f83ea72",
+   "trace_bytes": 225
+  },
+  {
+   "name": "R-uniform-s20260102",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260102.kvt",
+   "settings": {
+    "area": "12x10",
+    "range": "disk",
+    "radius_m": 10,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260102,
+   "trace_sha256": "596c031d68839b7e10e42dc6c0e933fa42859ee7dfc7e59adbe33d0dfe608d43",
+   "trace_bytes": 223
+  },
+  {
+   "name": "R-uniform-s20260103",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260103.kvt",
+   "settings": {
+    "area": "5x12",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 6
+   },
+   "expect": "ok",
+   "seed": 20260103,
+   "trace_sha256": "4ae6cd42db683dc2cf7c99bbc16fe2d42fb0057ced7a8b3817d26b1bb735bfe2",
+   "trace_bytes": 479
+  },
+  {
+   "name": "R-uniform-s20260104",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260104.kvt",
+   "settings": {
+    "area": "8x12",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 2
+   },
+   "expect": "ok",
+   "seed": 20260104,
+   "trace_sha256": "ea9d82592853986a59129a2e21be2756f6da20c1ffa038f24cceddff854ed46b",
+   "trace_bytes": 391
+  },
+  {
+   "name": "R-uniform-s20260105",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260105.kvt",
+   "settings": {
+    "area": "12x12",
+    "range": "disk",
+    "radius_m": 14,
+    "history": 2
+   },
+   "expect": "ok",
+   "seed": 20260105,
+   "trace_sha256": "7cbed7b824a0e46c5e57ab525b997b3c8e34aadeed01c3d0bbe91dacaadf75d7",
+   "trace_bytes": 388
+  },
+  {
+   "name": "R-uniform-s20260106",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260106.kvt",
+   "settings": {
+    "area": "5x8",
+    "range": "disk",
+    "radius_m": 6,
+    "history": 8
+   },
+   "expect": "ok",
+   "seed": 20260106,
+   "trace_sha256": "9d119998fef218a3d91380f7cb9e0115a2de47457115bef75e05a6ea1cb5673d",
+   "trace_bytes": 477
+  },
+  {
+   "name": "R-uniform-s20260107",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260107.kvt",
+   "settings": {
+    "area": "10x12",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260107,
+   "trace_sha256": "a2ea29672453ee001afbd5aa9a62c4e1e8ddbca15925bba6c005a490148e36e2",
+   "trace_bytes": 247
+  },
+  {
+   "name": "R-uniform-s20260108",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260108.kvt",
+   "settings": {
+    "area": "12x5",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 3
+   },
+   "expect": "ok",
+   "seed": 20260108,
+   "trace_sha256": "a98e29ea5e501a72a0adb70a29b8b57caf8a137d2b9be645b6b9adc129492014",
+   "trace_bytes": 437
+  },
+  {
+   "name": "R-uniform-s20260109",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260109.kvt",
+   "settings": {
+    "area": "2x2",
+    "range": "disk",
+    "radius_m": 4,
+    "history": -1
+   },
+   "expect": "ok",
+   "seed": 20260109,
+   "trace_sha256": "51406ff5687a4e97e943f0b2ad972dc8bb595170b388c5f9d57abe26fe92992a",
+   "trace_bytes": 265
+  },
+  {
+   "name": "R-uniform-s20260110",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260110.kvt",
+   "settings": {
+    "area": "1x5",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260110,
+   "trace_sha256": "d7d4b255a243d504f6cc22b53ae9277ceec26dd0b5221ce7725795323050971d",
+   "trace_bytes": 542
+  },
+  {
+   "name": "R-uniform-s20260111",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260111.kvt",
+   "settings": {
+    "area": "5x5",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260111,
+   "trace_sha256": "c54212cf9d45c09cfe9c84d261427ae0c85d6b338048c2fb4bfd2dca8dda8d50",
+   "trace_bytes": 229
+  },
+  {
+   "name": "R-uniform-s20260112",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260112.kvt",
+   "settings": {
+    "area": "5x2",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 2
+   },
+   "expect": "ok",
+   "seed": 20260112,
+   "trace_sha256": "7102a7f4d59ffa67890d3a545ca6dfe15a90758e88b84769a76d11f637b371a3",
+   "trace_bytes": 295
+  },
+  {
+   "name": "R-uniform-s20260113",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260113.kvt",
+   "settings": {
+    "area": "3x12",
+    "range": "disk",
+    "radius_m": 14,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260113,
+   "trace_sha256": "bf4b1af92d8226136f4048ae198bdc72e788e1f79e5de50763619784b4a1645d",
+   "trace_bytes": 388
+  },
+  {
+   "name": "R-uniform-s20260114",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260114.kvt",
+   "settings": {
+    "area": "8x1",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260114,
+   "trace_sha256": "4b49fa325bb6b54ee98fcb233ab7c35833f09ee77afdd485641fec9bdb3c3c8f",
+   "trace_bytes": 218
+  },
+  {
+   "name": "R-uniform-s20260115",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260115.kvt",
+   "settings": {
+    "area": "12x2",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 3
+   },
+   "expect": "ok",
+   "seed": 20260115,
+   "trace_sha256": "614201185741c36c73855d5fded343d8c41dfa92618fca01db0006242e83f01d",
+   "trace_bytes": 302
+  },
+  {
+   "name": "R-uniform-s20260116",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260116.kvt",
+   "settings": {
+    "area": "2x5",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 2
+   },
+   "expect": "ok",
+   "seed": 20260116,
+   "trace_sha256": "61250907042fa11c7cbd06dc9165983af2327e7f8d2817ee8cd921fe550833e1",
+   "trace_bytes": 533
+  },
+  {
+   "name": "R-uniform-s20260117",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260117.kvt",
+   "settings": {
+    "area": "8x12",
+    "range": "disk",
+    "radius_m": 14,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260117,
+   "trace_sha256": "46e2a10028b80475d2d89eda48c76979244d78627bbb69b134470e80e4698022",
+   "trace_bytes": 580
+  },
+  {
+   "name": "R-uniform-s20260118",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260118.kvt",
+   "settings": {
+    "area": "5x2",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260118,
+   "trace_sha256": "cd1127a7bb282c213803a4e0bc5f7450af29c4ca0708535e0bbf90ae4209ee53",
+   "trace_bytes": 230
+  },
+  {
+   "name": "R-uniform-s20260119",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260119.kvt",
+   "settings": {
+    "area": "5x8",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260119,
+   "trace_sha256": "c0d5b2cdd0b8e2e722ade120677e508b942341e8d4441ed8934d8a903ac5b200",
+   "trace_bytes": 337
+  },
+  {
+   "name": "R-uniform-s20260120",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260120.kvt",
+   "settings": {
+    "area": "5x1",
+    "range": "disk",
+    "radius_m": 7,
+    "history": -1
+   },
+   "expect": "ok",
+   "seed": 20260120,
+   "trace_sha256": "23a99ce3e6a28f454d394820a98c32797abe1b2a2aec44e4b79645b5de33ca38",
+   "trace_bytes": 207
+  },
+  {
+   "name": "R-uniform-s20260121",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260121.kvt",
+   "settings": {
+    "area": "1x3",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 2
+   },
+   "expect": "ok",
+   "seed": 20260121,
+   "trace_sha256": "a7da3736ea0b226a14154bcecb9c696a4345e53c2afdc324e14e9a0ea2e3c58e",
+   "trace_bytes": 258
+  },
+  {
+   "name": "R-uniform-s20260122",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260122.kvt",
+   "settings": {
+    "area": "5x12",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 2
+   },
+   "expect": "ok",
+   "seed": 20260122,
+   "trace_sha256": "ff7ee5386a82e17a0afecd820236aaf51ea6677ceb1d1cfbb462aed3387c3d70",
+   "trace_bytes": 267
+  },
+  {
+   "name": "R-uniform-s20260123",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260123.kvt",
+   "settings": {
+    "area": "5x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 3
+   },
+   "expect": "ok",
+   "seed": 20260123,
+   "trace_sha256": "45e093de37ab887bc8b294d0a45be084c7eaf1d6cd571f9e76191c89c9ab83e4",
+   "trace_bytes": 245
+  },
+  {
+   "name": "R-uniform-s20260124",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260124.kvt",
+   "settings": {
+    "area": "5x8",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260124,
+   "trace_sha256": "2c9bb794b280e2d57a23b09a9fef65d9faf118c6165cb9d34634621d9a6b58dd",
+   "trace_bytes": 241
+  },
+  {
+   "name": "R-uniform-s20260125",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260125.kvt",
+   "settings": {
+    "area": "5x12",
+    "range": "disk",
+    "radius_m": 3,
+    "history": -1
+   },
+   "expect": "ok",
+   "seed": 20260125,
+   "trace_sha256": "784207f124b214735d4bb911dc299aa73af48bbd74511d6bb4c7f41b532c5ef6",
+   "trace_bytes": 269
+  },
+  {
+   "name": "R-uniform-s20260126",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260126.kvt",
+   "settings": {
+    "area": "2x10",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 3
+   },
+   "expect": "ok",
+   "seed": 20260126,
+   "trace_sha256": "f4b78e1dd03dc0212587b03f0c47a47ca7ea3e1c53ce3cb6fb8a031e4e49f79d",
+   "trace_bytes": 297
+  },
+  {
+   "name": "R-uniform-s20260127",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260127.kvt",
+   "settings": {
+    "area": "12x5",
+    "range": "disk",
+    "radius_m": 14,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260127,
+   "trace_sha256": "7f99e4f1e167a00b0ece84b93abec6d2b9d7d1a024fe892795534822b50d4009",
+   "trace_bytes": 257
+  },
+  {
+   "name": "R-uniform-s20260128",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260128.kvt",
+   "settings": {
+    "area": "10x5",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 2
+   },
+   "expect": "ok",
+   "seed": 20260128,
+   "trace_sha256": "3b225cd241ea03751db374e21a353dac53ec132ac4887dc47c56b8730ad90bee",
+   "trace_bytes": 301
+  },
+  {
+   "name": "R-uniform-s20260129",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260129.kvt",
+   "settings": {
+    "area": "5x8",
+    "range": "disk",
+    "radius_m": 10,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260129,
+   "trace_sha256": "3affd9d02ccd74e0e20176312db1bd3286e2c41ffb4df11f0460fcc920caa3cf",
+   "trace_bytes": 303
+  },
+  {
+   "name": "R-uniform-s20260130",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260130.kvt",
+   "settings": {
+    "area": "10x8",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 4
+   },
+   "expect": "ok",
+   "seed": 20260130,
+   "trace_sha256": "dbeae32aca98ad89e1139eb04c14f687fbd22467b76c20e68fe6b93c3b2e4a0a",
+   "trace_bytes": 384
+  },
+  {
+   "name": "R-uniform-s20260131",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260131.kvt",
+   "settings": {
+    "area": "5x10",
+    "range": "disk",
+    "radius_m": 12,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260131,
+   "trace_sha256": "01684697d523960846211eab0c588b09141a9b237bd40e944e109e6dbbf1bbfa",
+   "trace_bytes": 546
+  },
+  {
+   "name": "R-uniform-s20260132",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260132.kvt",
+   "settings": {
+    "area": "10x2",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 8
+   },
+   "expect": "ok",
+   "seed": 20260132,
+   "trace_sha256": "3edfa7f56e7d0096127c7e0d2fabaae6a2d708deb6eec376fa0ff993faa4edef",
+   "trace_bytes": 289
+  },
+  {
+   "name": "R-uniform-s20260133",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260133.kvt",
+   "settings": {
+    "area": "2x8",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expect": "ok",
+   "seed": 20260133,
+   "trace_sha256": "c0b4bb351dcdfb609b6ce46c250087824816838e540440c282990d357f62830d",
+   "trace_bytes": 239
+  },
+  {
+   "name": "R-uniform-s20260134",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260134.kvt",
+   "settings": {
+    "area": "3x8",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260134,
+   "trace_sha256": "4030a71cd1a95c762d408e489de689a1b24a8ca3fd3b6b6fe9052c8bee2a7859",
+   "trace_bytes": 208
+  },
+  {
+   "name": "R-uniform-s20260135",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260135.kvt",
+   "settings": {
+    "area": "3x3",
+    "range": "disk",
+    "radius_m": 4,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260135,
+   "trace_sha256": "6914b8ea595eda228139de7acd87e7efadbc4da53ad46c79ce9c28f4a38c418b",
+   "trace_bytes": 219
+  },
+  {
+   "name": "R-uniform-s20260136",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260136.kvt",
+   "settings": {
+    "area": "10x3",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260136,
+   "trace_sha256": "eb5b5ecf43af8653ff1fd03f688a356c2b456e336fbaa639abf734159df040f3",
+   "trace_bytes": 473
+  },
+  {
+   "name": "R-uniform-s20260137",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260137.kvt",
+   "settings": {
+    "area": "1x3",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260137,
+   "trace_sha256": "4c8fe17862d05092f1d584fd28383a204bf4be69e39fea77a64a1669b9cc7c69",
+   "trace_bytes": 217
+  },
+  {
+   "name": "R-uniform-s20260138",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260138.kvt",
+   "settings": {
+    "area": "12x2",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260138,
+   "trace_sha256": "2de60226d848bd38247f1beab1dafae4854b21e840629a1c64a8f6737cb3663b",
+   "trace_bytes": 315
+  },
+  {
+   "name": "R-uniform-s20260139",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260139.kvt",
+   "settings": {
+    "area": "1x3",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260139,
+   "trace_sha256": "d5ece9dcb657144786ab1b080a22fccb61cd4c38e4dc164b861abe83733c75b9",
+   "trace_bytes": 217
+  },
+  {
+   "name": "R-uniform-s20260140",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260140.kvt",
+   "settings": {
+    "area": "3x3",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260140,
+   "trace_sha256": "132b85aaecb3a36ee2cef2d6c5b2633b43f769661c698e794864076cd777ccc9",
+   "trace_bytes": 239
+  },
+  {
+   "name": "R-uniform-s20260141",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260141.kvt",
+   "settings": {
+    "area": "2x12",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 2
+   },
+   "expect": "ok",
+   "seed": 20260141,
+   "trace_sha256": "f69b6f3fcc4e096688497d770b1c9687df51b8f634e75fecc50ea7b6ace06bb2",
+   "trace_bytes": 539
+  },
+  {
+   "name": "R-uniform-s20260142",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260142.kvt",
+   "settings": {
+    "area": "10x1",
+    "range": "disk",
+    "radius_m": 12,
+    "history": -1
+   },
+   "expect": "ok",
+   "seed": 20260142,
+   "trace_sha256": "79ee05a6be24518e7eb41ae345d34aab2731ba7906ad8ba7e609823e3b55590b",
+   "trace_bytes": 454
+  },
+  {
+   "name": "R-uniform-s20260143",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260143.kvt",
+   "settings": {
+    "area": "5x10",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 5
+   },
+   "expect": "ok",
+   "seed": 20260143,
+   "trace_sha256": "b7050736f857777c87239271c38ab22ec0552e51f095be35039de82ad04e3214",
+   "trace_bytes": 431
+  },
+  {
+   "name": "R-uniform-s20260144",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260144.kvt",
+   "settings": {
+    "area": "8x12",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 3
+   },
+   "expect": "ok",
+   "seed": 20260144,
+   "trace_sha256": "bb60c8a83475a518d37703e123f27ec80eae7970301e492cb937355b9336a385",
+   "trace_bytes": 256
+  },
+  {
+   "name": "R-uniform-s20260145",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260145.kvt",
+   "settings": {
+    "area": "10x1",
+    "range": "disk",
+    "radius_m": 12,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260145,
+   "trace_sha256": "d5e91b55b4e19d1b77585468d574841a5df4789f67239fa4443b86be18c84433",
+   "trace_bytes": 308
+  },
+  {
+   "name": "R-uniform-s20260146",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260146.kvt",
+   "settings": {
+    "area": "2x1",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260146,
+   "trace_sha256": "2ffdfd63d2f8a98aef02a00835e6d9c93a2922bfb24ca75d3e0d501ca6154f7c",
+   "trace_bytes": 287
+  },
+  {
+   "name": "R-uniform-s20260147",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260147.kvt",
+   "settings": {
+    "area": "3x5",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 2
+   },
+   "expect": "ok",
+   "seed": 20260147,
+   "trace_sha256": "7187a39f3899c729fc66343b1db3ce4995995377117650c0f22d2280ff1a3c17",
+   "trace_bytes": 300
+  },
+  {
+   "name": "R-uniform-s20260148",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260148.kvt",
+   "settings": {
+    "area": "8x5",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 1
+   },
+   "expect": "ok",
+   "seed": 20260148,
+   "trace_sha256": "ac8ae2686d4c53f4e110ee475a00cad763f496b27a056eb41db143b2cc94569c",
+   "trace_bytes": 372
+  },
+  {
+   "name": "R-uniform-s20260149",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260149.kvt",
+   "settings": {
+    "area": "1x5",
+    "range": "disk",
+    "radius_m": 7,
+    "history": 0
+   },
+   "expect": "ok",
+   "seed": 20260149,
+   "trace_sha256": "74e06c099d45796eff4fae069a84348037180570a6fcc467bb9fd1b9869e476d",
+   "trace_bytes": 306
+  },
+  {
+   "name": "R-uniform-s20260150",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260150.kvt",
+   "settings": {
+    "area": "5x1",
+    "range": "disk",
+    "radius_m": 0,
+    "history": -1
+   },
+   "expect": "ok",
+   "seed": 20260150,
+   "trace_sha256": "691bfd664a4a1a02b5ddf266dbc56978ba2dc646504b3826944a6a3c072be384",
+   "trace_bytes": 416
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Parse ⦃this_target : ThisTarget⦄ where
+
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from RattleGenerated.Prelude use Bool, List, ℕ, inl, inr, refl, true, false, [], ⊤, cond, not,
+    ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌≢◌, ◌∷◌, ◌++◌, ◌⊎◌, length, take
+from std.Path use ap, sym, ◌∙◌
+from std.Option use some, none
+from std.List use Mem
+from native.List use length-append, get_or-append
+from Rattle.kcore.specs use blk, PosBnd
+from native.Nat use lt_of_mul-lt-mul_right, le_of_mul-le-mul_right, mul-le-mul_right, mul-le-mul_left,
+    mul_comm, add-mul, one-mul, le_refl, le_trans
+from Rattle.kcore.specs.ParseLemmas use posbnd-nil, posbnd-push, blk-set, blk-set-ne,
+    blk-append-nil, blk-append-nil-end, blk-append-end, blk-of-elem, mul-sub-one
+from Rattle.kcore.crate.needs use parse-scanLine-loop-i-init-goal, parse-scanLine-loop-i-preserved-goal,
+    parse-parse-loop-pad-init-goal, parse-parse-rows-preserved-goal
+
+pub parse-scanLine-loop-i-init {𝓁} : parse-scanLine-loop-i-init-goal {𝓁}
+parse-scanLine-loop-i-init known = grind_qf
+
+pub parse-scanLine-loop-i-preserved {𝓁} : parse-scanLine-loop-i-preserved-goal {𝓁}
+parse-scanLine-loop-i-preserved known = grind_qf
+
+pub parse-parse-loop-pad-init {𝓁} : parse-parse-loop-pad-init-goal {𝓁}
+parse-parse-loop-pad-init known =
+  let inv = known.rows.invariant in
+  let hpad : known.pad.result ≡ length known.rows.blocks =
+    known.pad.is ∙ known.len.ensures.value in
+  let htot : known.rows.rows ≡ known.meta.dev * known.meta.dur =
+    omega (inv.9, known.if-rows-total-2.is, known.total.is) in
+  ( omega (hpad, inv.13, inv.11)
+  , sym hpad
+  , (λ hlt.
+      let hlt2 : known.rows.curT - 1 < known.meta.dur = omega (hpad, inv.13, hlt) in
+      let cases : (known.meta.dev ≡ 0) ⊎ (0 < known.meta.dev) = omega in
+      elim cases
+        [ inl z ↦ z
+        | inr pos ↦
+            let hci : known.rows.curId < known.meta.dev = inv.17 pos in
+            let hcurT : known.rows.curT ≤ known.meta.dur = omega hlt2 in
+            let hle : known.rows.curT * known.meta.dev ≤ known.meta.dur * known.meta.dev =
+              mul-le-mul_right known.meta.dev hcurT in
+            let hc : 1 ≤ known.rows.curT = inv.10 in
+            let hs : known.rows.curT ≡ (known.rows.curT - 1) + 1 = omega hc in
+            let hsp : known.rows.curT * known.meta.dev
+                    ≡ (known.rows.curT - 1) * known.meta.dev + known.meta.dev =
+              ap (λ z. z * known.meta.dev) hs ∙ add-mul (known.rows.curT - 1) 1 known.meta.dev
+                ∙ ap (λ z. (known.rows.curT - 1) * known.meta.dev + z) (one-mul known.meta.dev) in
+            absurd (omega (inv.12, htot, hci, hle, hsp, mul_comm known.meta.dur known.meta.dev)) ])
+  , inv.15 )
+pub parse-parse-rows-preserved {𝓁} : parse-parse-rows-preserved-goal {𝓁}
+parse-parse-rows-preserved known =
+  let inv = known.rows.invariant in
+  let ob : List (List (ℕ × ℕ)) = known.rows.blocks in
+  let oc : List (ℕ × ℕ) = known.rows.cur in
+  let ww : ℕ = known.meta.w in
+  let ll : ℕ = known.meta.l in
+  let dev : ℕ = known.meta.dev in
+  let dur : ℕ = known.meta.dur in
+  let ct : ℕ = known.if-curId-dev.curT in
+  let ci : ℕ = known.if-curId-dev.curId in
+  let nb : List (List (ℕ × ℕ)) = known.if-curId-dev.blocks in
+  let nc : List (ℕ × ℕ) = known.if-curId-dev.cur in
+  let pv : List (ℕ × ℕ) = known.borrow-push.new in
+  let vx : ℕ = known.rowFields-code.result.3 in
+  let vy : ℕ = known.rowFields-code.result.4 in
+  let hv : pv ≡ oc ++ [ (vx, vy) ] = known.push.ensures.value in
+  let hbx : vx ≤ 100 * ww = omega (known.if-x-maxX.is, inv.19) in
+  let hby : vy ≤ 100 * ll = omega (known.if-y-maxY.is, inv.20) in
+  (omega (known.pos-2.is, known.scanLine-end-2.ensures.value, known.len-n.ensures.value),
+   omega (known.ln.is, known.pos-2.is, inv.1, (known.scanLine-end-2.ensures.unnamed-2 known.if-e-ne0-2.is).1),
+   omega (known.ln.is, known.pos-2.is, known.len-n.ensures.value, inv.1, (known.scanLine-end-2.ensures.unnamed-2 known.if-e-ne0-2.is).1),
+   inv.3,
+   inv.4,
+   inv.5,
+   inv.6,
+   inv.7,
+   inv.8,
+   omega (known.rows-2.is, known.if-rows-total.is, known.total.is),
+   elim known.if-curId-dev.branch [ inl way ↦ omega (way.curT-is, inv.10) | inr way ↦ omega (way.curT-is, inv.10) ],
+   elim known.if-curId-dev.branch
+      [ inl way ↦ omega (way.curT-is, inv.11)
+      | inr way ↦
+          let cs : (known.rows.curT - 1 < dur) ⊎ (dur ≤ known.rows.curT - 1) = omega in
+          elim cs
+            [ inl lt ↦ omega (way.curT-is, lt)
+            | inr ge ↦ absurd (omega (inv.12, known.if-rows-total.is, known.total.is,
+                  mul-le-mul_right dev ge, mul_comm dev dur)) ] ],
+   elim known.if-curId-dev.branch
+      [ inl way ↦ rw (way.curT-is, way.curId-is) (omega (known.rows-2.is, inv.12, way.curId.is))
+      | inr way ↦
+          let cs : (dev ≡ 0) ⊎ (0 < dev) = omega in
+          let hci : known.rows.curId + 1 ≡ dev =
+            elim cs [ inl z ↦ absurd (omega (known.if-rows-total.is, known.total.is, z)) | inr p ↦ omega (way.if-curId-dev.is, inv.17 p) ] in
+          let e1 : known.rows.curT + 1 - 1 ≡ known.rows.curT = omega in
+          rw (way.curT-is, way.curT.is, way.curId-is)
+             (rw e1 (omega (known.rows-2.is, inv.12, hci, mul-sub-one known.rows.curT dev inv.10))) ],
+   elim known.if-curId-dev.branch
+      [ inl way ↦ rw way.curT-is (omega (ap length way.blocks-is, inv.13))
+      | inr way ↦
+          let hnb : nb ≡ ob ++ [ pv ] = way.blocks-is ∙ way.push-else-curId-dev.ensures.value in
+          rw way.curT-is (omega (ap length hnb, length-append ob [ pv ], inv.13)) ],
+   elim known.if-curId-dev.branch
+      [ inl way ↦ omega (ap length (way.cur-is ∙ hv), length-append oc [ (vx, vy) ], inv.14, way.curId-is, way.curId.is)
+      | inr way ↦
+          let hnc : nc ≡ [] = way.cur-is ∙ way.new-cur-else-curId-dev.ensures.value in
+          omega (ap length hnc, way.curId-is) ],
+   elim known.if-curId-dev.branch
+      [ inl way ↦
+          λ i hi.
+            let hi' : i < length ob = rw (sym (ap length way.blocks-is)) hi in
+            let hb : blk nb i ≡ blk ob i = ap (λ z. blk z i) way.blocks-is in
+            rw hb (inv.15 i hi')
+      | inr way ↦
+          let hnb : nb ≡ ob ++ [ pv ] = way.blocks-is ∙ way.push-else-curId-dev.ensures.value in
+          λ i hi.
+            let hi' : i < length (ob ++ [ pv ]) = rw (sym hnb) hi in
+            let hl : length (ob ++ [ pv ]) ≡ length ob + 1 = length-append ob [ pv ] in
+            let cases : (i < length ob) ⊎ (i ≡ length ob) = omega (hl, hi') in
+            elim cases
+              [ inl lt ↦
+                  let hb : blk nb i ≡ blk ob i = ap (λ z. blk z i) hnb ∙ get_or-append ob [ pv ] [] i lt in
+                  rw hb (inv.15 i lt)
+              | inr eq ↦
+                  let hb : blk nb i ≡ pv =
+                    ap (λ z. blk z i) hnb ∙ ap (λ k. blk (ob ++ [ pv ]) k) eq ∙ blk-append-end ob pv in
+                  let cs : (dev ≡ 0) ⊎ (0 < dev) = omega in
+                  let hci : known.rows.curId + 1 ≡ dev =
+                    elim cs [ inl z ↦ absurd (omega (known.if-rows-total.is, known.total.is, z)) | inr p ↦ omega (way.if-curId-dev.is, inv.17 p) ] in
+                  let hlp : length pv ≡ dev =
+                    omega (ap length hv, length-append oc [ (vx, vy) ], inv.14, hci) in
+                  let hbp : PosBnd ww ll pv = rw hv (posbnd-push ww ll oc (vx, vy) inv.16 (hbx, hby)) in
+                  rw hb (hlp, hbp) ] ],
+   elim known.if-curId-dev.branch
+      [ inl way ↦
+          let hnc : nc ≡ oc ++ [ (vx, vy) ] = way.cur-is ∙ hv in
+          rw hnc (posbnd-push ww ll oc (vx, vy) inv.16 (hbx, hby))
+      | inr way ↦
+          let hnc : nc ≡ [] = way.cur-is ∙ way.new-cur-else-curId-dev.ensures.value in
+          rw hnc (posbnd-nil ww ll) ],
+   elim known.if-curId-dev.branch
+      [ inl way ↦ λ hpos. omega (way.curId-is, way.curId.is, way.if-curId-dev.is)
+      | inr way ↦ λ hpos. omega (way.curId-is) ],
+   elim known.if-curId-dev.branch
+      [ inl way ↦ λ z. omega (way.curT-is, inv.18 z)
+      | inr way ↦ λ z. absurd (omega (known.if-rows-total.is, known.total.is, z)) ],
+   inv.19,
+   inv.20)

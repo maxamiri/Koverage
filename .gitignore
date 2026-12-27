@@ -1,0 +1,17 @@
+# toolkits; not part of the repository
+/toolchain/
+
+# build output
+build/
+rattle/bazel-*
+diffharness/rattle-bin/
+diffharness/corpus/D/
+__pycache__/
+
+# local settings
+local.properties
+.gradle/
+.kotlin/
+.idea/
+*.iml
+.DS_Store

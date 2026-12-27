@@ -1,0 +1,8 @@
+# The Rattle module of the Koverage coverage core.
+# It uses the Rattle checkout in toolchain/rattle (commit 3237c149, see doc/toolchain.md).
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "../toolchain/rattle/rattle",
+)

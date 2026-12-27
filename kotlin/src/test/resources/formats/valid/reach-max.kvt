@@ -1,0 +1,16 @@
+kvtrace 2
+area=10x10
+config_sha256=427671c3b1c3d0bccac1c05fd4458a3927033f2e070399ea0c7009e814ea6a2b
+devices=1
+dt=1
+duration=1
+generator=hand
+generator_version=1
+params=
+pool_sha256=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+reach_model=Industrial24
+rng=xoshiro256starstar-1.0
+seed=none
+source=CPython-3.12.4+glibc-2.36
+t,id,x_cm,y_cm,reach_cm
+1,0,250,550,100000000

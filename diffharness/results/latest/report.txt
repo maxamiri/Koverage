@@ -1,0 +1,211 @@
+A-rwp-ref-s42                A   agree
+A-rwp-ref-s1001              A   agree
+A-rwp-ref-s1002              A   agree
+A-rwp-alt-s42                A   agree
+A-rwp-alt-s1001              A   agree
+A-rwp-alt-s1002              A   agree
+A-rwp-small-s42              A   agree
+A-rwp-small-s1001            A   agree
+A-rwp-small-s1002            A   agree
+A-rd-ref-s42                 A   agree
+A-rd-ref-s1001               A   agree
+A-rd-ref-s1002               A   agree
+A-rd-alt-s42                 A   agree
+A-rd-alt-s1001               A   agree
+A-rd-alt-s1002               A   agree
+A-rd-small-s42               A   agree
+A-rd-small-s1001             A   agree
+A-rd-small-s1002             A   agree
+A-ent-ref-s42                A   agree
+A-ent-ref-s1001              A   agree
+A-ent-ref-s1002              A   agree
+A-ent-alt-s42                A   agree
+A-ent-alt-s1001              A   agree
+A-ent-alt-s1002              A   agree
+A-ent-small-s42              A   agree
+A-ent-small-s1001            A   agree
+A-ent-small-s1002            A   agree
+A-gm-ref-s42                 A   agree
+A-gm-ref-s1001               A   agree
+A-gm-ref-s1002               A   agree
+A-gm-alt-s42                 A   agree
+A-gm-alt-s1001               A   agree
+A-gm-alt-s1002               A   agree
+A-gm-small-s42               A   agree
+A-gm-small-s1001             A   agree
+A-gm-small-s1002             A   agree
+A-bs-ref-s42                 A   agree
+A-bs-ref-s1001               A   agree
+A-bs-ref-s1002               A   agree
+A-bs-alt-s42                 A   agree
+A-bs-alt-s1001               A   agree
+A-bs-alt-s1002               A   agree
+A-bs-small-s42               A   agree
+A-bs-small-s1001             A   agree
+A-bs-small-s1002             A   agree
+A-sr-ref-s42                 A   agree
+A-sr-ref-s1001               A   agree
+A-sr-ref-s1002               A   agree
+A-sr-alt-s42                 A   agree
+A-sr-alt-s1001               A   agree
+A-sr-alt-s1002               A   agree
+A-sr-small-s42               A   agree
+A-sr-small-s1001             A   agree
+A-sr-small-s1002             A   agree
+A2-iktm-n1-s42               A2  agree
+A2-iktm-n1-s1001             A2  agree
+A2-iktm-n1-s1002             A2  agree
+A2-iktm-n5-s42               A2  agree
+A2-iktm-n5-s1001             A2  agree
+A2-iktm-n5-s1002             A2  agree
+A2-iktm-pool20k-n5-s42       A2  skip
+A2-iktm-pool20k-n5-s1001     A2  skip
+A2-iktm-pool20k-n5-s1002     A2  skip
+A3-bm                        A3  agree
+A3-one                       A3  agree
+A3-bm-one                    A3  agree
+A3-bm-interp                 A3  agree
+A3-geolife-csv               A3  agree
+A3-koverage-log              A3  agree
+B-empty-n0-t0                B   agree
+B-n0-t3                      B   agree
+B-n1-t0                      B   agree
+B-n1-t1                      B   agree
+B-line-r0                    B   agree
+B-line-r1                    B   agree
+B-line-r50                   B   agree
+B-boundary-49                B   agree
+B-coincident-3               B   agree
+B-swapped-ids                B   agree
+B-t2-k2                      B   agree
+B-strip-5x1                  B   agree
+B-strip-1x5000               B   agree
+B-radius-0                   B   agree
+B-radius-1                   B   agree
+B-radius-w-eq-l              B   agree
+B-far-edge                   B   agree
+B-corner                     B   agree
+B-window-k2                  B   agree
+B-window-k5                  B   agree
+B-diagonal                   B   agree
+B-coincident-split           B   agree
+B-t3-k3                      B   agree
+B-anchor-far-y               B   agree
+B-radius-gt-min-wl           B   agree
+C-k--1000                    C   agree
+C-k--1                       C   agree
+C-k-0                        C   agree
+C-k-1                        C   agree
+C-k-2                        C   agree
+C-k-3                        C   agree
+C-k-599                      C   agree
+C-k-600                      C   agree
+C-k-601                      C   agree
+C-r-0                        C   agree
+C-r-1                        C   agree
+C-r-5                        C   agree
+C-r-50                       C   agree
+C-r-200                      C   agree
+C-area-mismatch              C   agree
+D-rwp-4000x300               D   agree
+D-grid10000                  D   agree
+D-n2000-t1                   D   agree
+D-t5000-k100                 D   agree
+E-e01-crlf-line4             E   agree
+E-e02-kvtrace-3              E   agree
+E-e03-unknown-key            E   agree
+E-e03-out-of-order           E   agree
+E-e04-missing-seed           E   agree
+E-e05-dt-2                   E   agree
+E-e06-header-names           E   agree
+E-e07-leading-zero           E   agree
+E-e07-non-digit              E   agree
+E-e08-duplicate-row          E   agree
+E-e08-t-too-big              E   agree
+E-e09-missing-id-at-time-change E   agree
+E-e09-skip-id                E   agree
+E-e10-id-eq-devices          E   agree
+E-e10-id-huge                E   agree
+E-e11-x-too-big              E   agree
+E-e11-y-too-big              E   agree
+E-e12-extra-row              E   agree
+F-example                    F   notcovered
+    not covered by the second engine: core: the reach model is not implemented in this build
+F-golden-reach100            F   notcovered
+    not covered by the second engine: core: the reach model is not implemented in this build
+F-reach-150                  F   notcovered
+    not covered by the second engine: core: the reach model is not implemented in this build
+F-reach-0                    F   notcovered
+    not covered by the second engine: core: the reach model is not implemented in this build
+F-example-k1                 F   notcovered
+    not covered by the second engine: core: the reach model is not implemented in this build
+F-example-k2                 F   notcovered
+    not covered by the second engine: core: the reach model is not implemented in this build
+F-reach-e13                  F   agree
+G-golden-k-1                 G   agree
+G-golden-k1                  G   agree
+G-golden-k2                  G   agree
+R-uniform-s20260101          R   agree
+R-uniform-s20260102          R   agree
+R-uniform-s20260103          R   agree
+R-uniform-s20260104          R   agree
+R-uniform-s20260105          R   agree
+R-uniform-s20260106          R   agree
+R-uniform-s20260107          R   agree
+R-uniform-s20260108          R   agree
+R-uniform-s20260109          R   agree
+R-uniform-s20260110          R   agree
+R-uniform-s20260111          R   agree
+R-uniform-s20260112          R   agree
+R-uniform-s20260113          R   agree
+R-uniform-s20260114          R   agree
+R-uniform-s20260115          R   agree
+R-uniform-s20260116          R   agree
+R-uniform-s20260117          R   agree
+R-uniform-s20260118          R   agree
+R-uniform-s20260119          R   agree
+R-uniform-s20260120          R   agree
+R-uniform-s20260121          R   agree
+R-uniform-s20260122          R   agree
+R-uniform-s20260123          R   agree
+R-uniform-s20260124          R   agree
+R-uniform-s20260125          R   agree
+R-uniform-s20260126          R   agree
+R-uniform-s20260127          R   agree
+R-uniform-s20260128          R   agree
+R-uniform-s20260129          R   agree
+R-uniform-s20260130          R   agree
+R-uniform-s20260131          R   agree
+R-uniform-s20260132          R   agree
+R-uniform-s20260133          R   agree
+R-uniform-s20260134          R   agree
+R-uniform-s20260135          R   agree
+R-uniform-s20260136          R   agree
+R-uniform-s20260137          R   agree
+R-uniform-s20260138          R   agree
+R-uniform-s20260139          R   agree
+R-uniform-s20260140          R   agree
+R-uniform-s20260141          R   agree
+R-uniform-s20260142          R   agree
+R-uniform-s20260143          R   agree
+R-uniform-s20260144          R   agree
+R-uniform-s20260145          R   agree
+R-uniform-s20260146          R   agree
+R-uniform-s20260147          R   agree
+R-uniform-s20260148          R   agree
+R-uniform-s20260149          R   agree
+R-uniform-s20260150          R   agree
+
+cls  cases agree differ notcovered overlimit error skip
+A       54    54      0          0         0     0    0
+A2       9     6      0          0         0     0    3
+A3       6     6      0          0         0     0    0
+B       25    25      0          0         0     0    0
+C       15    15      0          0         0     0    0
+D        4     4      0          0         0     0    0
+E       18    18      0          0         0     0    0
+F        7     1      0          6         0     0    0
+G        3     3      0          0         0     0    0
+R       50    50      0          0         0     0    0
+
+cases=191 agree=182 differ=0 notcovered=6 overlimit=0 error=0 skip=3

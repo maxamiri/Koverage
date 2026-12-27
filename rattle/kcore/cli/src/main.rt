@@ -1,0 +1,578 @@
+
+//! The IO driver of the verified core: the CLI of `engine.md` §2.1 (REQ-E-1) and `main`
+//! (C5).  Everything it computes is a call into `kcore`.
+
+ghost { from Rattle.kcore.specs.Emit use renderSeries, renderSummary, unionName, windowMeanName };
+
+use std::fs;
+use std::io;
+use std::string::String;
+use kcore::{emptyOut, output, Out};
+use kcore::parse::parse;
+use kcore::emit::{dec, emitSeries, emitSummary};
+use kcore::sha256::{hexBytes, sha256};
+
+/// the seven options of REQ-E-1: their values and whether each was given
+#[derive(Drop)]
+struct Opts {
+    trace: Vec<u8>,
+    haveTrace: bool,
+    area: Vec<u8>,
+    haveArea: bool,
+    range: Vec<u8>,
+    haveRange: bool,
+    radius: Vec<u8>,
+    haveRadius: bool,
+    history: Vec<u8>,
+    haveHistory: bool,
+    maxCells: Vec<u8>,
+    haveMaxCells: bool,
+    out: Vec<u8>,
+    haveOut: bool,
+}
+
+fn emptyOpts() -> Opts
+    ensures { result.haveOut ≡ false }
+    ensures { result.out ≡ [] }
+{
+    Opts {
+        trace: Vec::new(),
+        haveTrace: false,
+        area: Vec::new(),
+        haveArea: false,
+        range: Vec::new(),
+        haveRange: false,
+        radius: Vec::new(),
+        haveRadius: false,
+        history: Vec::new(),
+        haveHistory: false,
+        maxCells: Vec::new(),
+        haveMaxCells: false,
+        out: Vec::new(),
+        haveOut: false,
+    }
+}
+
+/// whether the byte strings are equal
+#[total]
+fn sameBytes(a: &[u8], b: &[u8]) -> bool
+    ensures { result ≡ true → a.now ≡ b.now }
+    ensures { result ≡ false → a.now ≢ b.now }
+{
+    let mut ok = true;
+    if a.len() != b.len() {
+        ok = false;
+    } else {
+        let mut i = 0;
+        while i < a.len() {
+            if a[i] != b[i] {
+                ok = false;
+                break;
+            }
+            i += 1;
+        }
+    }
+    ok
+}
+
+/// the options as arguments (REQ-E-7 step 1): an unknown option, a duplicated option, a
+/// missing value or a missing required option (`--trace`, `--area`, `--history`, `--out`)
+/// is `E24`.  Returns `(opts, ok)`.
+fn parseArgs() -> (Opts, bool)
+    ensures { result.1 ≡ true → result.0.out ≡ specs.outPrefix (specs.arguments_in this-call.ends) }
+{
+    let mut o = emptyOpts();
+    let mut ok = true;
+    let mut args = std::env::args();
+    args.next_bytes();
+    loop {
+        let a = args.next_bytes();
+        match a {
+            None => break,
+            Some(opt) => {
+                let v = args.next_bytes();
+                match v {
+                    None => {
+                        ok = false;
+                        break;
+                    }
+                    Some(val) => {
+                        if sameBytes(opt, b"--trace") {
+                            if o.haveTrace {
+                                ok = false;
+                                break;
+                            }
+                            o.trace.extend_from_bytes(val);
+                            o.haveTrace = true;
+                        } else if sameBytes(opt, b"--area") {
+                            if o.haveArea {
+                                ok = false;
+                                break;
+                            }
+                            o.area.extend_from_bytes(val);
+                            o.haveArea = true;
+                        } else if sameBytes(opt, b"--range") {
+                            if o.haveRange {
+                                ok = false;
+                                break;
+                            }
+                            o.range.extend_from_bytes(val);
+                            o.haveRange = true;
+                        } else if sameBytes(opt, b"--radius-m") {
+                            if o.haveRadius {
+                                ok = false;
+                                break;
+                            }
+                            o.radius.extend_from_bytes(val);
+                            o.haveRadius = true;
+                        } else if sameBytes(opt, b"--history") {
+                            if o.haveHistory {
+                                ok = false;
+                                break;
+                            }
+                            o.history.extend_from_bytes(val);
+                            o.haveHistory = true;
+                        } else if sameBytes(opt, b"--max-cells") {
+                            if o.haveMaxCells {
+                                ok = false;
+                                break;
+                            }
+                            o.maxCells.extend_from_bytes(val);
+                            o.haveMaxCells = true;
+                        } else if sameBytes(opt, b"--out") {
+                            if o.haveOut {
+                                ok = false;
+                                break;
+                            }
+                            o.out.extend_from_bytes(val);
+                            o.haveOut = true;
+                        } else {
+                            ok = false;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if !o.haveTrace || !o.haveArea || !o.haveHistory || !o.haveOut {
+        ok = false;
+    }
+    (o, ok)
+}
+
+/// a decimal integer with an optional `-` (REQ-E-4, REQ-E-5 ask for an integer).  `(value,
+/// ok)`; `ok` is false on a bad character or on overflow.
+#[total]
+fn intVal(a: &[u8]) -> (i64, bool)
+{
+    let n = a.len();
+    let mut ok = false;
+    let mut v: i64 = 0;
+    if n > 0 {
+        let mut i = 0;
+        let mut neg = false;
+        if a[0] == 45 {
+            neg = true;
+            i = 1;
+        }
+        if i < n {
+            ok = true;
+            while i < n {
+                let c = a[i];
+                if c < 48 || c > 57 {
+                    ok = false;
+                    break;
+                }
+                if v > 9999999999999999 {
+                    ok = false;
+                    break;
+                }
+                v = v * 10 + (c - 48) as i64;
+                i += 1;
+            }
+            if ok && neg {
+                v = -v;
+            }
+        }
+    }
+    (v, ok)
+}
+
+/// a canonical decimal integer (`0` or `[1-9][0-9]*`) as a `u64`: `(value, ok)`
+#[total]
+fn canonVal(a: &[u8]) -> (u64, bool)
+{
+    let n = a.len();
+    let mut ok = false;
+    let mut v: u64 = 0;
+    if n > 0 && n <= 18 && (n == 1 || a[0] != 48) {
+        ok = true;
+        let mut i = 0;
+        while i < n {
+            let c = a[i];
+            if c < 48 || c > 57 {
+                ok = false;
+                break;
+            }
+            if v < 100000000000000000 {
+                v = v * 10 + (c - 48) as u64;
+            }
+            i += 1;
+        }
+    }
+    (v, ok)
+}
+
+/// the `W`, `L` of an `--area` value `WxL` (REQ-E-3): `(W, L, ok)`
+#[total]
+fn areaVal(a: &[u8]) -> (u64, u64, bool)
+{
+    let mut w: u64 = 0;
+    let mut l: u64 = 0;
+    let mut ok = false;
+    let mut i = 0;
+    while i < a.len() {
+        if a[i] == 120 {
+            if i > 0 && i + 1 < a.len() {
+                let (wv, wok) = canonVal(a.split_at(i).0);
+                let (lv, lok) = canonVal(a.split_at(i + 1).1);
+                if wok && lok {
+                    w = wv;
+                    l = lv;
+                    ok = true;
+                }
+            }
+            break;
+        }
+        i += 1;
+    }
+    (w, l, ok)
+}
+
+/// the maximum grid of `--max-cells` (REQ-E-24) when it is not given
+const DEFAULT_MAX_CELLS: u64 = 100000000;
+/// `2^49 - 1`, the largest `--max-cells`
+const MAX_MAX_CELLS: u64 = 562949953421311;
+/// `(2^63 - 1) div 101` (REQ-E-25)
+const ENVELOPE_M: u64 = 91320515216383918;
+
+/// The settings checks of REQ-E-7 step 3, in their order: `E24` (`--radius-m` missing for
+/// the disk model), `E20` area, `E21` radius, `E22` history, `E23` range name, `E25`
+/// envelope, `E26` max cells, `E27` trace version and range options.  Returns 0 or the
+/// E-code.
+#[total]
+fn checkSettings(version: u64, w: u64, l: u64, t: u64, hv: i64, hok: bool, rv: i64, rok: bool,
+                 o: &Opts) -> u64
+    requires { w ≤ 21474836 × l ≤ 21474836 × t ≤ 999999999 }
+    ensures { result ≡ 0 → hok ≡ true }
+    ensures { result ≡ 0 → (hv ≤ℤ pos 0) ⊎ ((pos 1 ≤ℤ hv) × (hv ≤ℤ pos t)) }
+    ensures { result ≡ 0 → 101 * t * w * l ≤ 2 ^ 63 - 1 }
+    ensures { result ≡ 0 ⊎ ((20 ≤ result) × (result ≤ 27)) }
+{
+    let explicitDisk = o.haveRange && sameBytes(&o.range, b"disk");
+    // E24: --radius-m is required for the disk model (REQ-E-1, REQ-E-7 step 3)
+    if !o.haveRadius && (explicitDisk || (!o.haveRange && version == 1)) {
+        return 24;
+    }
+    // E20: --area must equal the trace metadata's area (REQ-E-3)
+    let (aw, al, aok) = areaVal(&o.area);
+    if !aok || aw != w || al != l {
+        return 20;
+    }
+    // E21: --radius-m is an integer in 0..10^6 (REQ-E-4)
+    if o.haveRadius {
+        if !rok || rv < 0 || rv > 1000000 {
+            return 21;
+        }
+    }
+    // E22: K <= 0 or 1 <= K <= T (REQ-E-5)
+    if !hok {
+        return 22;
+    }
+    if hv > 0 {
+        let ht: u64 = hv as u64;
+        if ht > t {
+            return 22;
+        }
+    }
+    // E23: an unknown range name is exit code 4 (REQ-E-2)
+    let mut rangeName: u64 = 1;
+    if o.haveRange {
+        if sameBytes(&o.range, b"disk") {
+            rangeName = 1;
+        } else if sameBytes(&o.range, b"reach") {
+            rangeName = 2;
+        } else {
+            return 23;
+        }
+    } else if version == 2 {
+        rangeName = 2;
+    }
+    // E25: the envelope 101·T·W·L <= 2^63 - 1, as W·L <= M div T (REQ-E-25)
+    let cells = w * l;
+    if t >= 1 {
+        if cells > ENVELOPE_M / t {
+            return 25;
+        }
+    }
+    // E26: --max-cells (REQ-E-24)
+    let mut maxCells: u64 = DEFAULT_MAX_CELLS;
+    if o.haveMaxCells {
+        let (mv, mok) = canonVal(&o.maxCells);
+        if !mok || mv < 1 || mv > MAX_MAX_CELLS {
+            return 26;
+        }
+        maxCells = mv;
+    }
+    if cells > maxCells {
+        return 26;
+    }
+    // E27: trace version, --range and --radius-m must agree (REQ-E-27)
+    if version == 1 && rangeName == 2 {
+        return 27;
+    }
+    if version == 2 && rangeName == 1 {
+        return 27;
+    }
+    if version == 2 && o.haveRadius {
+        return 27;
+    }
+    0
+}
+
+/// writes `bytes` to the standard error stream (fd 2); gives up at the first failure
+#[unconfined]
+fn errWrite(bytes: &[u8])
+{
+    let mut rest = bytes;
+    while rest.len() > 0 {
+        let r = io::write(2, rest);
+        match r {
+            Err(_) => break,
+            Ok(n) => {
+                if n == 0 {
+                    break;
+                }
+                rest = rest.split_at(n).1;
+            }
+        }
+    }
+}
+
+/// `E<nn>` with two digits, appended to `out`
+#[total]
+fn putCode(out: &mut Vec<u8>, code: u64)
+    ensures { out.new ≡ out.old ++ [ 69, 48 + (code / 10) % 10, 48 + code % 10 ] }
+{
+    out.push(69);
+    out.push(48 + ((code / 10) % 10) as u8);
+    out.push(48 + (code % 10) as u8);
+}
+
+/// the one stderr line of a parse error (REQ-T-15): `kvtrace: E<nn> line <n>: <detail>`
+fn kvtraceLine(code: u64, line: u64) -> Vec<u8>
+    ensures { result ≡ specs.kvReport code line }
+{
+    let mut out: Vec<u8> = Vec::new();
+    out.extend_from_bytes(b"kvtrace: ");
+    putCode(&mut out, code);
+    out.extend_from_bytes(b" line ");
+    out.extend_from_bytes(&dec(line));
+    out.extend_from_bytes(b": malformed trace\n");
+    out
+}
+
+/// the one stderr line of a settings error (REQ-E-7): `core: E<nn>: <detail>`
+#[total]
+fn coreLine(code: u64) -> Vec<u8>
+    ensures { result ≡ specs.coreReport code }
+{
+    let mut out: Vec<u8> = Vec::new();
+    out.extend_from_bytes(b"core: ");
+    putCode(&mut out, code);
+    out.extend_from_bytes(b": invalid run settings\n");
+    out
+}
+
+/// `s` followed by `suffix`, as a `String`
+#[total]
+fn withSuffix(s: &[u8], suffix: &[u8]) -> Option<String>
+    ensures { elim result [ Some t ↦ t ≡ s.now ++ suffix.now | None ↦ ⊤ ] }
+{
+    let mut v: Vec<u8> = Vec::new();
+    v.extend_from_bytes(s);
+    v.extend_from_bytes(suffix);
+    match String::from_utf8(v) {
+        Ok(t) => Some(t),
+        Err(_) => None,
+    }
+}
+
+/// the two files' bytes, the abstract record they render and the hex digest of the trace
+#[derive(Drop)]
+pub struct Product {
+    series: Vec<u8>,
+    summary: Vec<u8>,
+    out: Out,
+    hex: Vec<u8>,
+}
+
+/// why the middle refused the run: which check of `engine.md` REQ-E-7 found it
+#[derive(Drop)]
+pub enum Refusal {
+    /// more than 10^18 trace bytes: a limit of the environment (exit 1)
+    TooLarge,
+    /// a `kvtrace 2` trace: the reach model is not in this build (exit 1)
+    Reach,
+    /// E01–E13: the trace does not parse, at a line (REQ-T-15)
+    Parse(u64, u64),
+    /// E20–E27: a setting (REQ-E-7 step 3)
+    Settings(u64),
+}
+
+/// the pure middle: the parse, the settings checks, the core and the two files' bytes.
+/// It does no IO: `main` reads the trace and writes what this returns.
+fn run(trace: &[u8], o: &Opts) -> Result<Product, Refusal>
+    ensures {
+        elim result [
+            Ok p ↦
+                (p.series ≡ renderSeries p.out.areaW p.out.areaL p.out.radiusM p.out.history
+                        p.hex p.out.series)
+              × (p.out.mode ≡ specs.Mode.Union →
+                    p.summary ≡ renderSummary p.out.areaW p.out.areaL p.out.radiusM p.out.history
+                        p.out.duration p.out.totalCells p.out.windowSum p.out.windowCount
+                        p.out.finalUnion p.out.percentNum p.out.percentDen unionName p.hex)
+              × (p.out.mode ≡ specs.Mode.WindowMean →
+                    p.summary ≡ renderSummary p.out.areaW p.out.areaL p.out.radiusM p.out.history
+                        p.out.duration p.out.totalCells p.out.windowSum p.out.windowCount
+                        p.out.finalUnion p.out.percentNum p.out.percentDen windowMeanName p.hex)
+          | Err f ↦
+                elim f [
+                    types.Refusal.TooLarge ↦ ⊤
+                  | types.Refusal.Reach ↦ ⊤
+                  | types.Refusal.Parse c l ↦ (1 ≤ c) × (c ≤ 13)
+                  | types.Refusal.Settings c ↦ (20 ≤ c) × (c ≤ 27)
+                ]
+        ]
+    }
+{
+    if trace.len() > 1000000000000000000 {
+        return Err(Refusal::TooLarge);
+    }
+    let p = parse(trace);
+    if p.code != 0 {
+        return Err(Refusal::Parse(p.code, p.line));
+    }
+    let (hv, hok) = intVal(&o.history);
+    let (rv, rok) = intVal(&o.radius);
+    let code = checkSettings(p.version, p.width, p.height, p.duration, hv, hok, rv, rok, o);
+    if code != 0 {
+        return Err(Refusal::Settings(code));
+    }
+    if p.version != 1 {
+        return Err(Refusal::Reach);
+    }
+    let w = p.width;
+    let l = p.height;
+    let t = p.duration;
+    let n = p.devices;
+    let r: u64 = if rv < 0 || rv > 1000000 { 0 } else { rv as u64 };
+    let k: i64 = hv;
+    // the digest of the trace bytes and its hex
+    let digest = sha256(trace);
+    let hex = hexBytes(&digest[..]);
+    let out = if t == 0 {
+        emptyOut(w, l, r, k)
+    } else {
+        let mut last: Vec<u64> = vec![0u64; (w * l) as usize];
+        let mut bk: Vec<u64> = vec![0u64; (t + 1) as usize];
+        bk[0] = w * l;
+        output(w, l, r, k, t, n, &p.blocks, &mut last, &mut bk)
+    };
+    let seriesBytes = emitSeries(&out, &hex);
+    let summaryBytes = emitSummary(&out, &hex);
+    Ok(Product { series: seriesBytes, summary: summaryBytes, out: out, hex: hex })
+}
+
+/// main: the options, the trace, the checks, the core and the two output files
+#[unconfined]
+fn main() -> u8
+{
+    let (o, argOk) = parseArgs();
+    if !argOk {
+        errWrite(&coreLine(24));
+        return 2;
+    }
+    // read the trace file
+    let tracePath: Option<String> = withSuffix(&o.trace, b"");
+    let tp: String = match tracePath {
+        None => {
+            errWrite(b"core: the trace path is not text\n");
+            return 1;
+        }
+        Some(t) => t,
+    };
+    let got = fs::read(tp);
+    let bytes: Vec<u8> = match got {
+        Err(_) => {
+            errWrite(b"core: cannot read the trace file\n");
+            return 1;
+        }
+        Ok(b) => b,
+    };
+    let done = run(&bytes, &o);
+    let product: Product = match done {
+        Ok(p) => p,
+        Err(f) => {
+            match f {
+                Refusal::TooLarge => {
+                    errWrite(b"core: the trace is too large\n");
+                    return 1;
+                }
+                Refusal::Reach => {
+                    errWrite(b"core: the reach model is not implemented in this build\n");
+                    return 1;
+                }
+                Refusal::Parse(c, l) => {
+                    errWrite(&kvtraceLine(c, l));
+                    return 2;
+                }
+                Refusal::Settings(c) => {
+                    errWrite(&coreLine(c));
+                    if c == 23 {
+                        return 4;
+                    }
+                    return 2;
+                }
+            }
+        }
+    };
+    let seriesBytes = product.series;
+    let summaryBytes = product.summary;
+    let seriesPart: Option<String> = withSuffix(&o.out, b".series.csv.part");
+    let summaryPart: Option<String> = withSuffix(&o.out, b".summary.csv.part");
+    let seriesName: Option<String> = withSuffix(&o.out, b".series.csv");
+    let summaryName: Option<String> = withSuffix(&o.out, b".summary.csv");
+    match (seriesPart, summaryPart, seriesName, summaryName) {
+        (Some(sp), Some(pp), Some(sn), Some(pn)) => {
+            let w1 = fs::write(&sp, &seriesBytes[..]);
+            let w2 = fs::write(&pp, &summaryBytes[..]);
+            match (w1, w2) {
+                (Ok(_), Ok(_)) => {
+                    let _ = fs::rename(&sp, &sn);
+                    let _ = fs::rename(&pp, &pn);
+                    0
+                }
+                _ => {
+                    errWrite(b"core: cannot write the output\n");
+                    1
+                }
+            }
+        }
+        _ => {
+            errWrite(b"core: the output prefix is not text\n");
+            1
+        }
+    }
+}

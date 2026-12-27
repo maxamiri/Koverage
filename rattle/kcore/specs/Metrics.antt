@@ -1,0 +1,392 @@
+-- Lemmas of the metrics and summary step of the verified core: the window sum N read
+-- from the series list, the summary integers of DEF-8, and the bounds of INV-2.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, leb, ltb, true, [], ℕ, refl, inl, inr, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌,
+    ◌++◌, ◌↔◌, ◌⊎◌, ◌&&◌, ◌||◌, ◌≢◌, ◌/◌, ◌%◌, eqb, not, length, take, drop
+from std.Path use ap, sym, ◌∙◌
+from native.List use get_or, get_or-append, get_or-append_right, length-append, get_elem?, get_elem?-eq-get_or
+from std.Option use some, some-injective
+from native.Bool use leb-eq-true_iff, leb-eq-false_iff, ltb-eq-true_iff, ltb-eq-false_iff,
+    eqb-eq-true_iff, eqb-eq-false_iff
+from std.Bool use and-eq-true_iff, or-eq-true_iff, false≢true
+from native.Nat use le_refl, le_trans, zero-add, add_assoc, add_comm, mul_comm, mul_assoc,
+    mul-le-mul, mul-le-mul_left, mul-le-mul_right, mul-pos, le-mul_of_pos_right, one-mul, zero-mul, add-suc, add-zero
+from Prim.Native.Nat use ◌^◌
+from RattleIntegers.Integer use ℤ, pos, negsuc, positive_part, ◌≤ℤ◌, ◌<ℤ◌
+from Rattle.kcore.specs use
+    Trace, inG, countG, sumf, sigma, bt, bucket, last, uCount, wCount, hcol, seriesUpTo, instCount,
+    nsum, wcountOf, percentNum, percentDen, windowed, kWin, wfK, rowH, hsum, wcountN, sumOf, bsum, covB, lo,
+    s9, traceOf
+from Rattle.kcore.specs.Lemmas use sumf-cong, sumf-le, countG-le, bool-cases
+from Rattle.kcore.specs.History use countG-layers, last-le, hcol-union, hcol-window,
+    windowed-true, windowed-false, bucket-instCount, s8-blocks
+
+-- ---- the series list: its length and its h column ------------------------------------
+
+pub length-seriesUpTo : (r : ℕ) (K : ℤ) (τ : Trace) (n : ℕ) → length (seriesUpTo r K τ n) ≡ n
+length-seriesUpTo r K τ zero = refl
+length-seriesUpTo r K τ (suc n) =
+  rw (length-append (seriesUpTo r K τ n) [ (suc n, instCount r τ (suc n), hcol r K τ (suc n)) ])
+    (rw (length-seriesUpTo r K τ n) omega)
+
+-- the h column of the series row i is hcol(suc i)
+pub rowH-seriesUpTo : (r : ℕ) (K : ℤ) (τ : Trace) (n i : ℕ) → i < n
+    → rowH (seriesUpTo r K τ n) i ≡ hcol r K τ (suc i)
+rowH-seriesUpTo r K τ zero i h = absurd (omega h)
+rowH-seriesUpTo r K τ (suc n) i h =
+  let x : ℕ × ℕ × ℕ = (suc n, instCount r τ (suc n), hcol r K τ (suc n)) in
+  let cases : (i < n) ⊎ (i ≡ n) = omega h in
+  elim cases
+    [ inl lt ↦
+        let hlen : i < length (seriesUpTo r K τ n) = omega (lt, length-seriesUpTo r K τ n) in
+        let e : get_or (seriesUpTo r K τ n ++ [ x ]) i (0, 0, 0)
+            ≡ get_or (seriesUpTo r K τ n) i (0, 0, 0) =
+          get_or-append (seriesUpTo r K τ n) [ x ] (0, 0, 0) i hlen in
+        ap (λ p. p.2) e ∙ rowH-seriesUpTo r K τ n i lt
+    | inr eq ↦
+        let hs : length (seriesUpTo r K τ n) ≡ n = length-seriesUpTo r K τ n in
+        let hge : length (seriesUpTo r K τ n) ≤ n = rw hs (le_refl n) in
+        let e1 : get_or (seriesUpTo r K τ n ++ [ x ]) n (0, 0, 0)
+              ≡ get_or [ x ] (n - length (seriesUpTo r K τ n)) (0, 0, 0) =
+          get_or-append_right (seriesUpTo r K τ n) [ x ] (0, 0, 0) n hge in
+        let e2 : n - length (seriesUpTo r K τ n) ≡ 0 =
+          ap (λ m. n - m) hs ∙ (let z : n - n ≡ 0 = omega in z) in
+        let e3 : get_or [ x ] (n - length (seriesUpTo r K τ n)) (0, 0, 0) ≡ x = rw e2 refl in
+        rw eq (ap (λ p. p.2) (e1 ∙ e3)) ]
+
+-- ---- the window sum from the series equals the abstract sum nsum ------------------------
+
+pub hsum-seriesUpTo : (r : ℕ) (K : ℤ) (τ : Trace) (n k : ℕ) → 1 ≤ k → k ≤ n
+    → hsum (seriesUpTo r K τ n) k n ≡ sigma (λ t. hcol r K τ t) k n
+hsum-seriesUpTo r K τ n k hk hkn =
+  let hleb : leb 1 k ≡ true = (leb-eq-true_iff 1 k).1 hk in
+  let e1 : hsum (seriesUpTo r K τ n) k n ≡ sigma (λ t. rowH (seriesUpTo r K τ n) (t - 1)) k n =
+    rw hleb refl in
+  let hpt : (i : ℕ) → i < n - k + 1
+      → rowH (seriesUpTo r K τ n) (k + i - 1) ≡ hcol r K τ (k + i) =
+    λ i hi.
+      let hlt : k + i - 1 < n = omega (hk, hi, hkn) in
+      rowH-seriesUpTo r K τ n (k + i - 1) hlt
+        ∙ ap (λ m. hcol r K τ m) (let z : suc (k + i - 1) ≡ k + i = omega (hk) in z) in
+  let e2 : sigma (λ t. rowH (seriesUpTo r K τ n) (t - 1)) k n
+        ≡ sigma (λ t. hcol r K τ t) k n =
+    sumf-cong (n - k + 1) (λ i. rowH (seriesUpTo r K τ n) (k + i - 1))
+      (λ i. hcol r K τ (k + i)) hpt in
+  e1 ∙ e2
+
+-- the window length kWin K is at least 1 and at most T when K is in the window regime
+pub kWin-le : (K : ℤ) (T : ℕ) → wfK K T → windowed K ≡ true
+    → (1 ≤ kWin K) × (kWin K ≤ T)
+kWin-le (pos n) T wf hw =
+  elim wf
+    [ inl h ↦ absurd (false≢true (sym (windowed-false (pos n) h) ∙ hw))
+    | inr h ↦ (omega h.0.by_parts, omega h.1.by_parts) ]
+kWin-le (negsuc n) T wf hw =
+  absurd (false≢true (sym (windowed-false (negsuc n) (record { by_parts = omega })) ∙ hw))
+
+pub windowed-pos : (K : ℤ) → windowed K ≡ true → (pos 0) <ℤ K
+windowed-pos (pos n) h =
+  let hn : 0 < n = (ltb-eq-true_iff 0 n).0 h in
+  omega hn
+windowed-pos (negsuc n) h = absurd (false≢true h)
+
+pub windowed-le : (K : ℤ) → windowed K ≡ false → K ≤ℤ pos 0
+windowed-le (pos zero) h = record { by_parts = omega }
+windowed-le (pos (suc n)) h = absurd (omega ((ltb-eq-false_iff 0 (suc n)).0 h))
+windowed-le (negsuc n) h = record { by_parts = omega }
+
+pub nsum-hcol : (r : ℕ) (K : ℤ) (τ : Trace) → (pos 0) <ℤ K
+    → nsum r K τ ≡ sigma (λ t. hcol r K τ t) (kWin K) τ.duration
+nsum-hcol r K τ h =
+  let hw : windowed K ≡ true = windowed-true K h in
+  let e1 : nsum r K τ ≡ sigma (λ t. wCount r (kWin K) τ t) (kWin K) τ.duration = rw hw refl in
+  let hpt : (i : ℕ) → i < τ.duration - kWin K + 1
+      → wCount r (kWin K) τ (kWin K + i) ≡ hcol r K τ (kWin K + i) =
+    λ i hi. sym (hcol-window r K τ (kWin K + i) h) in
+  let e2 : sigma (λ t. wCount r (kWin K) τ t) (kWin K) τ.duration
+        ≡ sigma (λ t. hcol r K τ t) (kWin K) τ.duration =
+    sumf-cong (τ.duration - kWin K + 1) (λ i. wCount r (kWin K) τ (kWin K + i))
+      (λ i. hcol r K τ (kWin K + i)) hpt in
+  e1 ∙ e2
+
+pub nsum-union : (r : ℕ) (K : ℤ) (τ : Trace) → K ≤ℤ pos 0
+    → nsum r K τ ≡ uCount r τ τ.duration
+nsum-union r K τ h = rw (windowed-false K h) refl
+
+-- the bucket sum of the bucket list (the u(T) entries 1..T) is the union count u(T)
+pub bsum-uCount : (r : ℕ) (τ : Trace) (bs : List ℕ) → 1 ≤ τ.duration
+    → ((v : ℕ) → v ≤ τ.duration → bt bs v ≡ bucket r τ τ.duration v)
+    → bsum bs 1 τ.duration ≡ uCount r τ τ.duration
+bsum-uCount r τ bs hT hb =
+  let hpt : (i : ℕ) → i < τ.duration - 1 + 1
+      → bt bs (1 + i) ≡ bucket r τ τ.duration (1 + i) =
+    λ i hi. hb (1 + i) (omega (hi, hT)) in
+  let e1 : bsum bs 1 τ.duration ≡ sigma (λ v. bucket r τ τ.duration v) 1 τ.duration =
+    sumf-cong (τ.duration - 1 + 1) (λ i. bt bs (1 + i))
+      (λ i. bucket r τ τ.duration (1 + i)) hpt in
+  let hbnd : (c : ℕ × ℕ) → inG τ.width τ.height c → last r τ τ.duration c ≤ τ.duration =
+    λ c hc. last-le r τ τ.duration c in
+  let e2 : sigma (λ v. bucket r τ τ.duration v) 1 τ.duration
+        ≡ countG τ.width τ.height (λ c. leb 1 (last r τ τ.duration c)) =
+    countG-layers τ.width τ.height (λ c. last r τ τ.duration c) 1 τ.duration hT hbnd in
+  e1 ∙ e2
+
+-- Nsum read from the series and the bucket list equals the abstract Nsum
+pub sumOf-abs : (r : ℕ) (K : ℤ) (τ : Trace) (bs : List ℕ) → 1 ≤ τ.duration → wfK K τ.duration
+    → ((v : ℕ) → v ≤ τ.duration → bt bs v ≡ bucket r τ τ.duration v)
+    → sumOf K τ.duration (seriesUpTo r K τ τ.duration) bs ≡ nsum r K τ
+sumOf-abs r K τ bs hT wf hb =
+  elim (bool-cases (windowed K))
+    [ inl hw ↦
+        let hk = kWin-le K τ.duration wf hw in
+        let hpos = windowed-pos K hw in
+        let e1 : sumOf K τ.duration (seriesUpTo r K τ τ.duration) bs
+              ≡ hsum (seriesUpTo r K τ τ.duration) (kWin K) τ.duration = rw hw refl in
+        let e2 : hsum (seriesUpTo r K τ τ.duration) (kWin K) τ.duration
+              ≡ sigma (λ t. hcol r K τ t) (kWin K) τ.duration =
+          hsum-seriesUpTo r K τ τ.duration (kWin K) hk.0 hk.1 in
+        e1 ∙ e2 ∙ sym (nsum-hcol r K τ hpos)
+    | inr hw ↦
+        let hle = windowed-le K hw in
+        let e1 : sumOf K τ.duration (seriesUpTo r K τ τ.duration) bs ≡ bsum bs 1 τ.duration =
+          rw hw refl in
+        e1 ∙ bsum-uCount r τ bs hT hb ∙ sym (nsum-union r K τ hle) ]
+
+-- the window count from the duration is the abstract wcountOf
+pub wcountN-wcountOf : (K : ℤ) (τ : Trace) → wcountN K τ.duration ≡ wcountOf K τ
+wcountN-wcountOf K τ = refl
+
+-- ---- INV-2: the bounds ---------------------------------------------------------------
+
+pub instCount-le : (r : ℕ) (τ : Trace) (t : ℕ) → instCount r τ t ≤ τ.width * τ.height
+instCount-le r τ t = countG-le τ.width τ.height (λ c. covB r τ t c)
+
+pub hcol-le : (r : ℕ) (K : ℤ) (τ : Trace) (t : ℕ) → hcol r K τ t ≤ τ.width * τ.height
+hcol-le r K τ t =
+  elim (bool-cases (windowed K))
+    [ inl hw ↦
+        let e : hcol r K τ t ≡ wCount r (kWin K) τ t = rw hw refl in
+        rw e (countG-le τ.width τ.height (λ c. leb (lo (kWin K) t) (last r τ t c)))
+    | inr hw ↦
+        let e : hcol r K τ t ≡ uCount r τ t = rw hw refl in
+        rw e (countG-le τ.width τ.height (λ c. leb 1 (last r τ t c))) ]
+
+pub sigma-le : (k T M : ℕ) (f : ℕ → ℕ) → ((i : ℕ) → i < T - k + 1 → f (k + i) ≤ M)
+    → sigma f k T ≤ (T - k + 1) * M
+sigma-le k T M f h = sumf-le (T - k + 1) (λ i. f (k + i)) M h
+
+pub nsum-le-D : (r : ℕ) (K : ℤ) (τ : Trace) → wfK K τ.duration → 1 ≤ τ.duration
+    → nsum r K τ ≤ percentDen K τ
+nsum-le-D r K τ wf hT =
+  elim (bool-cases (windowed K))
+    [ inl hw ↦
+        let e1 : nsum r K τ ≡ sigma (λ t. wCount r (kWin K) τ t) (kWin K) τ.duration = rw hw refl in
+        let e2 : percentDen K τ ≡ (τ.duration - kWin K + 1) * (τ.width * τ.height) = rw hw refl in
+        rw e1 (rw e2 (sigma-le (kWin K) τ.duration (τ.width * τ.height) (λ t. wCount r (kWin K) τ t)
+          (λ i hi. countG-le τ.width τ.height
+              (λ c. leb (lo (kWin K) (kWin K + i)) (last r τ (kWin K + i) c)))))
+    | inr hw ↦
+        let e1 : nsum r K τ ≡ uCount r τ τ.duration = rw hw refl in
+        let e2 : percentDen K τ ≡ τ.width * τ.height =
+          rw hw (one-mul (τ.width * τ.height)) in
+        let hU : uCount r τ τ.duration
+            ≡ countG τ.width τ.height (λ c. leb 1 (last r τ τ.duration c)) = refl in
+        rw e1 (rw e2 (rw hU (countG-le τ.width τ.height (λ c. leb 1 (last r τ τ.duration c))))) ]
+
+pub wcountOf-le : (K : ℤ) (τ : Trace) → 1 ≤ τ.duration → wfK K τ.duration
+    → wcountOf K τ ≤ τ.duration
+wcountOf-le K τ hT wf =
+  elim (bool-cases (windowed K))
+    [ inl hw ↦
+        let hk = kWin-le K τ.duration wf hw in
+        let e : wcountOf K τ ≡ τ.duration - kWin K + 1 = rw hw refl in
+        rw e (omega (hk.0, hk.1))
+    | inr hw ↦
+        let e : wcountOf K τ ≡ 1 = rw hw refl in
+        rw e hT ]
+
+pub wcountOf-pos : (K : ℤ) (τ : Trace) → wfK K τ.duration → 1 ≤ τ.duration
+    → 1 ≤ wcountOf K τ
+wcountOf-pos K τ wf hT =
+  elim (bool-cases (windowed K))
+    [ inl hw ↦
+        let hk = kWin-le K τ.duration wf hw in
+        let e : wcountOf K τ ≡ τ.duration - kWin K + 1 = rw hw refl in
+        rw e (omega (hk.0, hk.1))
+    | inr hw ↦
+        let e : wcountOf K τ ≡ 1 = rw hw refl in
+        rw e (le_refl 1) ]
+
+pub nsum-le-Tcells : (r : ℕ) (K : ℤ) (τ : Trace) → wfK K τ.duration → 1 ≤ τ.duration
+    → nsum r K τ ≤ τ.duration * (τ.width * τ.height)
+nsum-le-Tcells r K τ wf hT =
+  let h1 = nsum-le-D r K τ wf hT in
+  let h2 : percentDen K τ ≤ τ.duration * (τ.width * τ.height) =
+    mul-le-mul_right (τ.width * τ.height) (wcountOf-le K τ hT wf) in
+  le_trans h1 h2
+
+pub percentNum-le : (r : ℕ) (K : ℤ) (τ : Trace) → wfK K τ.duration → 1 ≤ τ.duration
+    → percentNum r K τ ≤ 100 * percentDen K τ
+percentNum-le r K τ wf hT = mul-le-mul_left 100 (nsum-le-D r K τ wf hT)
+
+-- ---- the envelope of engine.md: no summary integer overflows -------------------------
+
+pub cells-fit : (T W L : ℕ) → 1 ≤ T → 101 * T * W * L ≤ 2 ^ 63 - 1
+    → (T * (W * L) ≤ 2 ^ 63 - 1) × (W * L ≤ 2 ^ 63 - 1) × (100 * (T * (W * L)) ≤ 2 ^ 63 - 1)
+cells-fit T W L hT E =
+  let x : ℕ = T * (W * L) in
+  let e101 : 101 * x ≡ 101 * T * W * L =
+    sym (mul_assoc 101 T (W * L)) ∙ sym (mul_assoc (101 * T) W L) in
+  let hE : 101 * x ≤ 2 ^ 63 - 1 = rw e101 E in
+  let hx101 : x ≤ 101 * x =
+    rw (sym (mul_comm x 101)) (le-mul_of_pos_right x (let l : zero < 101 = omega in l)) in
+  let hA : x ≤ 2 ^ 63 - 1 = le_trans hx101 hE in
+  let h100 : 100 * x ≤ 101 * x =
+    mul-le-mul_right x (let l : 100 ≤ 101 = omega in l) in
+  let hB : 100 * x ≤ 2 ^ 63 - 1 = le_trans h100 hE in
+  let hC : W * L ≤ x = rw (mul_comm T (W * L)) (le-mul_of_pos_right (W * L) hT) in
+  let hD : W * L ≤ 2 ^ 63 - 1 = le_trans hC hA in
+  (hA, hD, hB)
+
+pub nsum-fit : (r : ℕ) (K : ℤ) (τ : Trace) → wfK K τ.duration → 1 ≤ τ.duration
+    → 101 * τ.duration * τ.width * τ.height ≤ 2 ^ 63 - 1
+    → (nsum r K τ ≤ 2 ^ 63 - 1)
+      × (100 * nsum r K τ ≤ 2 ^ 63 - 1)
+      × (percentDen K τ ≤ 2 ^ 63 - 1)
+      × (wcountOf K τ ≤ τ.duration)
+nsum-fit r K τ wf hT E =
+  let cf = cells-fit τ.duration τ.width τ.height hT E in
+  let hN : nsum r K τ ≤ τ.duration * (τ.width * τ.height) = nsum-le-Tcells r K τ wf hT in
+  let h1 : nsum r K τ ≤ 2 ^ 63 - 1 = le_trans hN cf.0 in
+  let h2 : 100 * nsum r K τ ≤ 100 * (τ.duration * (τ.width * τ.height)) =
+    mul-le-mul_left 100 hN in
+  let h3 : 100 * nsum r K τ ≤ 2 ^ 63 - 1 = le_trans h2 cf.2 in
+  let hD : percentDen K τ ≤ τ.duration * (τ.width * τ.height) =
+    mul-le-mul_right (τ.width * τ.height) (wcountOf-le K τ hT wf) in
+  let h4 : percentDen K τ ≤ 2 ^ 63 - 1 = le_trans hD cf.0 in
+  (h1, h3, h4, wcountOf-le K τ hT wf)
+
+-- ---- FC-4, FC-5, INV-2 ---------------------------------------------------------------
+
+pub FC-4 : (r : ℕ) (K : ℤ) (τ : Trace) (bs : List ℕ) → 1 ≤ τ.duration → wfK K τ.duration
+    → ((v : ℕ) → v ≤ τ.duration → bt bs v ≡ bucket r τ τ.duration v)
+    → (sumOf K τ.duration (seriesUpTo r K τ τ.duration) bs ≡ nsum r K τ)
+  × (wcountN K τ.duration ≡ wcountOf K τ)
+  × (100 * sumOf K τ.duration (seriesUpTo r K τ τ.duration) bs ≡ percentNum r K τ)
+  × (wcountN K τ.duration * (τ.width * τ.height) ≡ percentDen K τ)
+FC-4 r K τ bs hT wf hb =
+  let hN = sumOf-abs r K τ bs hT wf hb in
+  let hC = wcountN-wcountOf K τ in
+  (hN, hC, ap (λ n. 100 * n) hN, ap (λ c. c * (τ.width * τ.height)) hC)
+
+pub FC-5 : (r : ℕ) (K : ℤ) (τ : Trace) → wfK K τ.duration → 1 ≤ τ.duration
+    → 1 ≤ τ.width → 1 ≤ τ.height
+    → (percentNum r K τ ≡ 100 * nsum r K τ)
+  × (percentDen K τ ≡ wcountOf K τ * (τ.width * τ.height))
+  × (zero < percentDen K τ)
+FC-5 r K τ wf hT hW hL =
+  let hpos : zero < percentDen K τ =
+    let e : percentDen K τ ≡ wcountOf K τ * (τ.width * τ.height) = refl in
+    rw e (mul-pos (omega (wcountOf-pos K τ wf hT)) (mul-pos (omega hW) (omega hL))) in
+  (refl, refl, hpos)
+
+pub INV-2 : (r : ℕ) (K : ℤ) (τ : Trace) → wfK K τ.duration → 1 ≤ τ.duration
+    → 1 ≤ τ.width → 1 ≤ τ.height
+    → ((t : ℕ) → instCount r τ t ≤ τ.width * τ.height)
+  × ((t : ℕ) → hcol r K τ t ≤ τ.width * τ.height)
+  × (nsum r K τ ≤ percentDen K τ)
+  × (percentNum r K τ ≤ 100 * percentDen K τ)
+  × (zero < percentDen K τ)
+INV-2 r K τ wf hT hW hL =
+  ( instCount-le r τ
+  , hcol-le r K τ
+  , nsum-le-D r K τ wf hT
+  , percentNum-le r K τ wf hT
+  , (FC-5 r K τ wf hT hW hL).2 )
+
+-- ---- the row and the sum at the loop of wsum -----------------------------------------
+
+-- a value of the series list read by get_elem? is its h column
+pub rowH-of-get_elem : (xs : List (ℕ × ℕ × ℕ)) (i : ℕ) (v : ℕ × ℕ × ℕ) → i < length xs
+    → get_elem? xs i ≡ some v → rowH xs i ≡ v.2
+rowH-of-get_elem xs i v h hg =
+  let e : get_elem? xs i ≡ some (get_or xs i (0, 0, 0)) = get_elem?-eq-get_or xs (0, 0, 0) h in
+  let hv : get_or xs i (0, 0, 0) ≡ v = some-injective _ _ (sym e ∙ hg) in
+  ap (λ p. p.2) hv
+
+-- hsum of a series list with a window length K ≥ 1 is the sum of the rows lo + k,
+-- lo = K - 1, k = 0..T - lo - 1
+pub hsum-pos : (xs : List (ℕ × ℕ × ℕ)) (K T : ℕ) → 1 ≤ K → K ≤ T
+    → hsum xs K T ≡ sumf (λ k. rowH xs ((K - 1) + k)) (T - (K - 1))
+hsum-pos xs K T hK hKT =
+  let hleb : leb 1 K ≡ true = (leb-eq-true_iff 1 K).1 hK in
+  let e1 : hsum xs K T ≡ sigma (λ t. rowH xs (t - 1)) K T = rw hleb refl in
+  let hn : T - K + 1 ≡ T - (K - 1) = omega (hK, hKT) in
+  let e2 : sigma (λ t. rowH xs (t - 1)) K T
+        ≡ sumf (λ k. rowH xs ((K - 1) + k)) (T - K + 1) =
+    sumf-cong (T - K + 1) (λ i. rowH xs (K + i - 1)) (λ i. rowH xs ((K - 1) + i))
+      (λ i hi. ap (λ m. rowH xs m) (omega hK)) in
+  e1 ∙ e2 ∙ ap (λ n. sumf (λ k. rowH xs ((K - 1) + k)) n) hn
+
+-- ---- small facts for the call of summary from output --------------------------------
+
+pub uCount-le : (r : ℕ) (τ : Trace) (t : ℕ) → uCount r τ t ≤ τ.width * τ.height
+uCount-le r τ t = countG-le τ.width τ.height (λ c. leb 1 (last r τ t c))
+
+pub kWin-zero : (K : ℤ) → windowed K ≡ false → kWin K ≡ 0
+kWin-zero K hw =
+  let hle : kWin K ≤ 0 = (ltb-eq-false_iff 0 (kWin K)).0 hw in
+  omega hle
+
+pub hsum-zero : (xs : List (ℕ × ℕ × ℕ)) (T : ℕ) → hsum xs 0 T ≡ 0
+hsum-zero xs T = refl
+
+-- ---- S8 and S9: the summary N read from the series and the bucket list ---------------
+
+-- S9 (W = L = 20, r = 3, T = 1, N = 1, position (0,0)): after time 1 the bucket list is
+-- [389, 11] (11 cells covered of 400); N = 11 for K <= 0 and for K = 1
+pub ex-s9-sum-union : sumOf (negsuc 0) 1 (seriesUpTo 3 (negsuc 0) s9 1) [ 389, 11 ] ≡ 11
+ex-s9-sum-union = refl
+
+pub ex-s9-sum-k1 : sumOf (pos 1) 1 (seriesUpTo 3 (pos 1) s9 1) [ 389, 11 ] ≡ 11
+ex-s9-sum-k1 = refl
+
+-- percent_num = 100·N = 1100; percent_den = C·W·L = 1·400 = 400
+pub ex-s9-percent :
+    100 * sumOf (negsuc 0) 1 (seriesUpTo 3 (negsuc 0) s9 1) [ 389, 11 ] ≡ 1100
+  × wcountN (negsuc 0) 1 * (20 * 20) ≡ 400
+ex-s9-percent = (refl, refl)
+
+-- S8 (W = L = 20, r = 3, T = 2, N = 2): after time 2 the bucket list is [360, 0, 40]
+-- (40 cells covered, 0 last visited at time 1, and 360 never); N = 40, 80, 40
+pub ex-s8-sum-union :
+    sumOf (negsuc 0) 2 (seriesUpTo 3 (negsuc 0) (traceOf 20 20 2 2 s8-blocks) 2) [ 360, 0, 40 ] ≡ 40
+ex-s8-sum-union = refl
+
+pub ex-s8-sum-k1 :
+    sumOf (pos 1) 2 (seriesUpTo 3 (pos 1) (traceOf 20 20 2 2 s8-blocks) 2) [ 360, 0, 40 ] ≡ 80
+ex-s8-sum-k1 = refl
+
+pub ex-s8-sum-k2 :
+    sumOf (pos 2) 2 (seriesUpTo 3 (pos 2) (traceOf 20 20 2 2 s8-blocks) 2) [ 360, 0, 40 ] ≡ 40
+ex-s8-sum-k2 = refl
+
+-- S8, K = 1: percent_num = 8000, percent_den = 2·400 = 800
+pub ex-s8-percent :
+    100 * sumOf (pos 1) 2 (seriesUpTo 3 (pos 1) (traceOf 20 20 2 2 s8-blocks) 2) [ 360, 0, 40 ] ≡ 8000
+  × wcountN (pos 1) 2 * (20 * 20) ≡ 800
+ex-s8-percent = (refl, refl)
+
+-- S3 and S4 arithmetic: with N = 7845 and N = 107045 the summary integers are
+-- percent_num = 100·N and percent_den = C·W·L = 1·5000·5000 = 25 000 000
+pub ex-s3-summary :
+    100 * 7845 ≡ 784500
+  × wcountN (negsuc 0) 1 * (5000 * 5000) ≡ 25000000
+ex-s3-summary = (refl, refl)
+
+pub ex-s4-summary :
+    100 * 107045 ≡ 10704500
+  × wcountN (negsuc 0) 101 * (5000 * 5000) ≡ 25000000
+ex-s4-summary = (refl, refl)

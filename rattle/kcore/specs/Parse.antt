@@ -1,0 +1,34 @@
+-- The specification of the trace parser (C1): what an accepted trace is.
+--
+-- Normative: spec/trace-format.md REQ-T-1…REQ-T-26 and engine.md
+-- REQ-E-7.  The parser itself is `kcore/src/parse.rt`.
+--
+-- PROP-8 (FC-8) has two directions:
+--
+--   (soundness)   if `parse` returns code 0, the record it returns is a well-formed trace:
+--                 the clauses of `parsedOk` below, together with the metadata grammar;
+--   (completeness) `parse(KvTraceWriter τ) = τ`: every canonical text is accepted and read
+--                 back as the same record.
+--
+-- What the contract of `parse` states, and what the build proves, is the numeric part
+-- of soundness: the area, device and duration bounds of the metadata grammars.  The block
+-- structure of `parsedOk` — `length bs ≡ T`, every block has `N` positions, and each position
+-- is within `0 ≤ x_cm ≤ 100·W`, `0 ≤ y_cm ≤ 100·L` — is stated here and is the ONE goal
+-- the build leaves open (`output-out-requires` in `//kcore/cli:kcorebin`).  Completeness is not attempted: it needs the canonical
+-- encoder of trace-format.md §2 written as an AnTT function.
+
+from RattleGenerated.Prelude use ℕ, List, ◌≡◌, ◌+◌, ◌<◌, ◌≤◌, length
+from Rattle.kcore.specs use blk, PosBnd
+
+-- The numeric part of an accepted trace (the metadata grammars of REQ-T-4).
+abbrev pub parsedBounds : (W L N T : ℕ) → Type 0
+parsedBounds W L N T =
+    (1 ≤ W) × (W ≤ 21474836) × (1 ≤ L) × (L ≤ 21474836)
+  × (N ≤ 999999999) × (T ≤ 999999999)
+
+-- The block structure of an accepted trace: `T` blocks of `N` positions each, all inside the
+-- grid's coordinate range (REQ-T-7).  The open goal.
+abbrev pub parsedBlocks : (W L N T : ℕ) → List (List (ℕ × ℕ)) → Type 0
+parsedBlocks W L N T bs =
+    (length bs ≡ T)
+  × ((i : ℕ) → i < T → (length (blk bs i) ≡ N) × PosBnd W L (blk bs i))

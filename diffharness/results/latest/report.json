@@ -1,0 +1,6141 @@
+{
+ "corpus": "corpus.json",
+ "rattle": true,
+ "cases": 191,
+ "agree": 182,
+ "differ": 0,
+ "notcovered": 6,
+ "overlimit": 0,
+ "error": 0,
+ "skip": 3,
+ "by_class": {
+  "A": {
+   "cases": 54,
+   "agree": 54,
+   "differ": 0,
+   "notcovered": 0,
+   "overlimit": 0,
+   "error": 0,
+   "skip": 0
+  },
+  "A2": {
+   "cases": 9,
+   "agree": 6,
+   "differ": 0,
+   "notcovered": 0,
+   "overlimit": 0,
+   "error": 0,
+   "skip": 3
+  },
+  "A3": {
+   "cases": 6,
+   "agree": 6,
+   "differ": 0,
+   "notcovered": 0,
+   "overlimit": 0,
+   "error": 0,
+   "skip": 0
+  },
+  "B": {
+   "cases": 25,
+   "agree": 25,
+   "differ": 0,
+   "notcovered": 0,
+   "overlimit": 0,
+   "error": 0,
+   "skip": 0
+  },
+  "C": {
+   "cases": 15,
+   "agree": 15,
+   "differ": 0,
+   "notcovered": 0,
+   "overlimit": 0,
+   "error": 0,
+   "skip": 0
+  },
+  "D": {
+   "cases": 4,
+   "agree": 4,
+   "differ": 0,
+   "notcovered": 0,
+   "overlimit": 0,
+   "error": 0,
+   "skip": 0
+  },
+  "E": {
+   "cases": 18,
+   "agree": 18,
+   "differ": 0,
+   "notcovered": 0,
+   "overlimit": 0,
+   "error": 0,
+   "skip": 0
+  },
+  "F": {
+   "cases": 7,
+   "agree": 1,
+   "differ": 0,
+   "notcovered": 6,
+   "overlimit": 0,
+   "error": 0,
+   "skip": 0
+  },
+  "G": {
+   "cases": 3,
+   "agree": 3,
+   "differ": 0,
+   "notcovered": 0,
+   "overlimit": 0,
+   "error": 0,
+   "skip": 0
+  },
+  "R": {
+   "cases": 50,
+   "agree": 50,
+   "differ": 0,
+   "notcovered": 0,
+   "overlimit": 0,
+   "error": 0,
+   "skip": 0
+  }
+ },
+ "records": [
+  {
+   "case": "A-rwp-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "fecd0716c8973b5b8a3a1ee6bec7dd1c7af0a64bbbec65a3b98302da81245404",
+    "summary_sha256": "7d468def464be77ed89c5eae1e270a0ba65bff0c0528c78f2f037aa31321f228",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "fecd0716c8973b5b8a3a1ee6bec7dd1c7af0a64bbbec65a3b98302da81245404",
+    "summary_sha256": "7d468def464be77ed89c5eae1e270a0ba65bff0c0528c78f2f037aa31321f228",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "fecd0716c8973b5b8a3a1ee6bec7dd1c7af0a64bbbec65a3b98302da81245404",
+    "summary_sha256": "7d468def464be77ed89c5eae1e270a0ba65bff0c0528c78f2f037aa31321f228",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rwp-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-ref-s1001.kvt",
+   "trace_sha256": "db0f641ef23887299946d9e0cb6f2ce9410917c9a2a20bacfd42b9e851ec0635",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "9939ec9e1f8197f85e42c91e032121ced7db6ca2885f63c03c268821a1c86b3b",
+    "summary_sha256": "84e5e0db938585c9f41b4953d7b74447be697adebbda5501b7d27a09cba24f52",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "9939ec9e1f8197f85e42c91e032121ced7db6ca2885f63c03c268821a1c86b3b",
+    "summary_sha256": "84e5e0db938585c9f41b4953d7b74447be697adebbda5501b7d27a09cba24f52",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "9939ec9e1f8197f85e42c91e032121ced7db6ca2885f63c03c268821a1c86b3b",
+    "summary_sha256": "84e5e0db938585c9f41b4953d7b74447be697adebbda5501b7d27a09cba24f52",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rwp-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-ref-s1002.kvt",
+   "trace_sha256": "4a2c6abf1d1d7161dfaac7f80b1b05240529b0eae63d95823e056bf9554b424b",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "6383b6b875f90d660a35e25fb61d221ccadd33c4bad08354aa9e4bb98628a29d",
+    "summary_sha256": "b564c19b8e42ca5d76f725bc82cc586db0ea5e7293f684489731839754e534a0",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "6383b6b875f90d660a35e25fb61d221ccadd33c4bad08354aa9e4bb98628a29d",
+    "summary_sha256": "b564c19b8e42ca5d76f725bc82cc586db0ea5e7293f684489731839754e534a0",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "6383b6b875f90d660a35e25fb61d221ccadd33c4bad08354aa9e4bb98628a29d",
+    "summary_sha256": "b564c19b8e42ca5d76f725bc82cc586db0ea5e7293f684489731839754e534a0",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rwp-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-alt-s42.kvt",
+   "trace_sha256": "8c897bffa7c3fe94d8fd9c83db2e370ec74c67fbeceec5c8abfbb5ac14dd8ad1",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "607f993880048533b2b9c4b03b74e94eac898e5b6344ad9f9458ea37934f6b37",
+    "summary_sha256": "d112b59ee160b4206bee385c50a1a58d4fa0e0b4c483bc48dabc3b9ac02a31e2",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "607f993880048533b2b9c4b03b74e94eac898e5b6344ad9f9458ea37934f6b37",
+    "summary_sha256": "d112b59ee160b4206bee385c50a1a58d4fa0e0b4c483bc48dabc3b9ac02a31e2",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "607f993880048533b2b9c4b03b74e94eac898e5b6344ad9f9458ea37934f6b37",
+    "summary_sha256": "d112b59ee160b4206bee385c50a1a58d4fa0e0b4c483bc48dabc3b9ac02a31e2",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rwp-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-alt-s1001.kvt",
+   "trace_sha256": "0d24c02b5af38f5c9d77223acf1aeb2b41fd94d0fc0bc5af1da143c25d32b1b0",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "64b286ebbb4abc2a0eb117a31fb7a478d7690253b9bcc4e40eb123dffb32b8cc",
+    "summary_sha256": "00b4ff492ab07717c9fdb13fce50522ac2f3424566c1296354d71d5b9a394df0",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "64b286ebbb4abc2a0eb117a31fb7a478d7690253b9bcc4e40eb123dffb32b8cc",
+    "summary_sha256": "00b4ff492ab07717c9fdb13fce50522ac2f3424566c1296354d71d5b9a394df0",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "64b286ebbb4abc2a0eb117a31fb7a478d7690253b9bcc4e40eb123dffb32b8cc",
+    "summary_sha256": "00b4ff492ab07717c9fdb13fce50522ac2f3424566c1296354d71d5b9a394df0",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rwp-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-alt-s1002.kvt",
+   "trace_sha256": "0a615ac3de98444376051ad923d0c831b20639b6ad4e326aa771acc1b728eb32",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "98e8581fa7eb044f0b7861fe658d251529349946f976a198e221327791bd8d98",
+    "summary_sha256": "97a15c2389c5f529c399769cb7d9cb70e2fac8ec1a4f2a94ffe0fc278e8390c8",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "98e8581fa7eb044f0b7861fe658d251529349946f976a198e221327791bd8d98",
+    "summary_sha256": "97a15c2389c5f529c399769cb7d9cb70e2fac8ec1a4f2a94ffe0fc278e8390c8",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "98e8581fa7eb044f0b7861fe658d251529349946f976a198e221327791bd8d98",
+    "summary_sha256": "97a15c2389c5f529c399769cb7d9cb70e2fac8ec1a4f2a94ffe0fc278e8390c8",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rwp-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-small-s42.kvt",
+   "trace_sha256": "22644c05c6e87be14d583e714e2468f0ee222011fe2ee1fe4058e20ca102cd8a",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "2ca0bd7edb827a561685ca5be81864224ab2d8b69e879976bef0513a6d5f8c99",
+    "summary_sha256": "adcdad557689701e35ebdca42ef95c2bfadc59c165584fbc55b153d9e42d44f6",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "2ca0bd7edb827a561685ca5be81864224ab2d8b69e879976bef0513a6d5f8c99",
+    "summary_sha256": "adcdad557689701e35ebdca42ef95c2bfadc59c165584fbc55b153d9e42d44f6",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "2ca0bd7edb827a561685ca5be81864224ab2d8b69e879976bef0513a6d5f8c99",
+    "summary_sha256": "adcdad557689701e35ebdca42ef95c2bfadc59c165584fbc55b153d9e42d44f6",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rwp-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-small-s1001.kvt",
+   "trace_sha256": "4e19c01b60126bc26c2c9e60c114d56c902d42e35764d697b6eed29de9db9389",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "6707cd150e3d859c5b6d88c8e751912a92e2db148ca5409b53240d0bcf8b42b7",
+    "summary_sha256": "383599f48dc580295697cb18a927b00f92b5e7e17d7b7fdc5979325f561284fb",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "6707cd150e3d859c5b6d88c8e751912a92e2db148ca5409b53240d0bcf8b42b7",
+    "summary_sha256": "383599f48dc580295697cb18a927b00f92b5e7e17d7b7fdc5979325f561284fb",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "6707cd150e3d859c5b6d88c8e751912a92e2db148ca5409b53240d0bcf8b42b7",
+    "summary_sha256": "383599f48dc580295697cb18a927b00f92b5e7e17d7b7fdc5979325f561284fb",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rwp-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rwp-small-s1002.kvt",
+   "trace_sha256": "e79c0b1b39e87aa0b7ce6ab4ebc573c864799ed08e99204d9208b526e3a72f52",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "75afbb4b2e50b6e99337b47db5a0d33a79266692a3f046b0ff9b476f314194a9",
+    "summary_sha256": "3e14dd29f2cd23318da285e1d8618a55f980c1cd3deb2dcd5c8943dcf1119262",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "75afbb4b2e50b6e99337b47db5a0d33a79266692a3f046b0ff9b476f314194a9",
+    "summary_sha256": "3e14dd29f2cd23318da285e1d8618a55f980c1cd3deb2dcd5c8943dcf1119262",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "75afbb4b2e50b6e99337b47db5a0d33a79266692a3f046b0ff9b476f314194a9",
+    "summary_sha256": "3e14dd29f2cd23318da285e1d8618a55f980c1cd3deb2dcd5c8943dcf1119262",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rd-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rd-ref-s42.kvt",
+   "trace_sha256": "125c1e6e794f3fcc29f57da3ab49ffeaee5d804657b0920162516bd1f5e6a434",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "90707ed36fef8f4fea9f4fe5ca419c8481346e53c0c5949d5a2cf72b1eb1a54a",
+    "summary_sha256": "f34be798539eb45a3d81454fd8981faa072afc27c56660e58883fef9743b08f9",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "90707ed36fef8f4fea9f4fe5ca419c8481346e53c0c5949d5a2cf72b1eb1a54a",
+    "summary_sha256": "f34be798539eb45a3d81454fd8981faa072afc27c56660e58883fef9743b08f9",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "90707ed36fef8f4fea9f4fe5ca419c8481346e53c0c5949d5a2cf72b1eb1a54a",
+    "summary_sha256": "f34be798539eb45a3d81454fd8981faa072afc27c56660e58883fef9743b08f9",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rd-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rd-ref-s1001.kvt",
+   "trace_sha256": "371dd848118a481e1a4434d4922e95b1550a8c30e8c6511264e12597404c4583",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "a8fa128a9ba877a2fcbd9e31e67db742b53fb234d99e878098cf94c60450f302",
+    "summary_sha256": "620cf705b4f6db4b0c4665a3182cb9acb5280f30faa0ad63f1ffae7b235a86a4",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "a8fa128a9ba877a2fcbd9e31e67db742b53fb234d99e878098cf94c60450f302",
+    "summary_sha256": "620cf705b4f6db4b0c4665a3182cb9acb5280f30faa0ad63f1ffae7b235a86a4",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "a8fa128a9ba877a2fcbd9e31e67db742b53fb234d99e878098cf94c60450f302",
+    "summary_sha256": "620cf705b4f6db4b0c4665a3182cb9acb5280f30faa0ad63f1ffae7b235a86a4",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rd-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rd-ref-s1002.kvt",
+   "trace_sha256": "6d621cada216209f7329e806e3cbf003d5dfa93c476d6e38a333601da3960d16",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "55cabd34c8588d09dfeca7130aa1821e2270046e6f48a8f56247092bbfecb4a5",
+    "summary_sha256": "5a0d6bb4b1a43a487901ebc3086ca5c9a6324342cb0b70d79ed0413130117f0b",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "55cabd34c8588d09dfeca7130aa1821e2270046e6f48a8f56247092bbfecb4a5",
+    "summary_sha256": "5a0d6bb4b1a43a487901ebc3086ca5c9a6324342cb0b70d79ed0413130117f0b",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "55cabd34c8588d09dfeca7130aa1821e2270046e6f48a8f56247092bbfecb4a5",
+    "summary_sha256": "5a0d6bb4b1a43a487901ebc3086ca5c9a6324342cb0b70d79ed0413130117f0b",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rd-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rd-alt-s42.kvt",
+   "trace_sha256": "be1487b12b24c3e2fd51aa345c21b0a699c86461a0240b88e2b6785bef8b1f89",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "8aa853c8cf273272b80dd4fb7d8b683e76dd1d2ea6b3ecf3d31b3912576e6a2e",
+    "summary_sha256": "4001fd4c87338c8305db9198f533235cb6f1f4d3c425489c01036104734b131d",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "8aa853c8cf273272b80dd4fb7d8b683e76dd1d2ea6b3ecf3d31b3912576e6a2e",
+    "summary_sha256": "4001fd4c87338c8305db9198f533235cb6f1f4d3c425489c01036104734b131d",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "8aa853c8cf273272b80dd4fb7d8b683e76dd1d2ea6b3ecf3d31b3912576e6a2e",
+    "summary_sha256": "4001fd4c87338c8305db9198f533235cb6f1f4d3c425489c01036104734b131d",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rd-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rd-alt-s1001.kvt",
+   "trace_sha256": "545adb6cc28890db78a08fc5d60dcd543871fcaafcb1d43b360a7df8665c1e80",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "104ff637fefd7a26cfb69c4afca56e94b9c89baa57cd1124b386285b55cdecbc",
+    "summary_sha256": "25cc308a6389775f143f59ed91a5b77ef298702fb1f5a2c534506e97ba9f5438",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "104ff637fefd7a26cfb69c4afca56e94b9c89baa57cd1124b386285b55cdecbc",
+    "summary_sha256": "25cc308a6389775f143f59ed91a5b77ef298702fb1f5a2c534506e97ba9f5438",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "104ff637fefd7a26cfb69c4afca56e94b9c89baa57cd1124b386285b55cdecbc",
+    "summary_sha256": "25cc308a6389775f143f59ed91a5b77ef298702fb1f5a2c534506e97ba9f5438",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rd-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rd-alt-s1002.kvt",
+   "trace_sha256": "0d97024cd6766e2848105550321ba930fa8f93ab44df5f06586d670630a8103a",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "85719293e19276179a30c7e3201d68e2c5e091fc1044e6fd546363c29adfcc1e",
+    "summary_sha256": "36d5932ca70f85443dbfb2a67e74eb13764aac9769c2fbdf656677af993aa8c3",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "85719293e19276179a30c7e3201d68e2c5e091fc1044e6fd546363c29adfcc1e",
+    "summary_sha256": "36d5932ca70f85443dbfb2a67e74eb13764aac9769c2fbdf656677af993aa8c3",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "85719293e19276179a30c7e3201d68e2c5e091fc1044e6fd546363c29adfcc1e",
+    "summary_sha256": "36d5932ca70f85443dbfb2a67e74eb13764aac9769c2fbdf656677af993aa8c3",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rd-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-rd-small-s42.kvt",
+   "trace_sha256": "9c872eac05ab13a911b8a08b3c252792b9aad4c21cfacac20ac9d79812a3af3d",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "e8256f3ed3595df475d2b2c854a2f652a7d7668ca9b86a2734c1d9fa7f2bd5d8",
+    "summary_sha256": "67b1ab19756825f6678638b9ccdb3e187017ce53f96ea6e1a4f112a645e907bf",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "e8256f3ed3595df475d2b2c854a2f652a7d7668ca9b86a2734c1d9fa7f2bd5d8",
+    "summary_sha256": "67b1ab19756825f6678638b9ccdb3e187017ce53f96ea6e1a4f112a645e907bf",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "e8256f3ed3595df475d2b2c854a2f652a7d7668ca9b86a2734c1d9fa7f2bd5d8",
+    "summary_sha256": "67b1ab19756825f6678638b9ccdb3e187017ce53f96ea6e1a4f112a645e907bf",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rd-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-rd-small-s1001.kvt",
+   "trace_sha256": "acd604bb9ac6343e8905bbf98c4156b83995e5752907d89f1f6c7bd1c1f57939",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "e8f2739b1ed21a214a3ee1bf4714e4cead4761747cc40d76fa706464dbf689d0",
+    "summary_sha256": "d66292bacd1eca478e51d4970844d97d94abed556d1993f0e6e69860f8ae060a",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "e8f2739b1ed21a214a3ee1bf4714e4cead4761747cc40d76fa706464dbf689d0",
+    "summary_sha256": "d66292bacd1eca478e51d4970844d97d94abed556d1993f0e6e69860f8ae060a",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "e8f2739b1ed21a214a3ee1bf4714e4cead4761747cc40d76fa706464dbf689d0",
+    "summary_sha256": "d66292bacd1eca478e51d4970844d97d94abed556d1993f0e6e69860f8ae060a",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-rd-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-rd-small-s1002.kvt",
+   "trace_sha256": "402a7ee451b62406a3b2cd263c3e384730de4b037185a5c00d85fd5db665d63a",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "7f3c9950ab3b51ff5eb4d7bf58aba22238e59eabbabf23c990a15514cd27b91d",
+    "summary_sha256": "31b2961077f62a173e15077f393fcb907b014b3a1956eb4dbd12e620965e6b98",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "7f3c9950ab3b51ff5eb4d7bf58aba22238e59eabbabf23c990a15514cd27b91d",
+    "summary_sha256": "31b2961077f62a173e15077f393fcb907b014b3a1956eb4dbd12e620965e6b98",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "7f3c9950ab3b51ff5eb4d7bf58aba22238e59eabbabf23c990a15514cd27b91d",
+    "summary_sha256": "31b2961077f62a173e15077f393fcb907b014b3a1956eb4dbd12e620965e6b98",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-ent-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-ent-ref-s42.kvt",
+   "trace_sha256": "5b3f36008b47ac91a7e047033d15e06dc4f2abe55791d18e209757d921a0cd20",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "cadf2a20549b821358108075f27e9447525acf04394f2e0ed07ce00ce336cdf7",
+    "summary_sha256": "4b2e15fca3622fa3902fc6a6fe7f3b1bd1142eb41b2edc9202bc4424e1b43780",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "cadf2a20549b821358108075f27e9447525acf04394f2e0ed07ce00ce336cdf7",
+    "summary_sha256": "4b2e15fca3622fa3902fc6a6fe7f3b1bd1142eb41b2edc9202bc4424e1b43780",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "cadf2a20549b821358108075f27e9447525acf04394f2e0ed07ce00ce336cdf7",
+    "summary_sha256": "4b2e15fca3622fa3902fc6a6fe7f3b1bd1142eb41b2edc9202bc4424e1b43780",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-ent-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-ent-ref-s1001.kvt",
+   "trace_sha256": "e6b649d736c2ccf3bc5d57c4071b61bb3d615e10bf3d400e68cde7e72dac8e3e",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "056a0f85760945183e45d360f758c2c76ecd02214941f08edc874330d386dee1",
+    "summary_sha256": "215e10416eb4d4fed16900fb2ef9085287c0a8ca0af22c59f25eec45203f270f",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "056a0f85760945183e45d360f758c2c76ecd02214941f08edc874330d386dee1",
+    "summary_sha256": "215e10416eb4d4fed16900fb2ef9085287c0a8ca0af22c59f25eec45203f270f",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "056a0f85760945183e45d360f758c2c76ecd02214941f08edc874330d386dee1",
+    "summary_sha256": "215e10416eb4d4fed16900fb2ef9085287c0a8ca0af22c59f25eec45203f270f",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-ent-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-ent-ref-s1002.kvt",
+   "trace_sha256": "824b729f6940d3705bcdeac74195d4432dcc55c9046353f608e69c87f2723b2d",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "c88ec2837133aaa080bc22bd8363da8f51b1914f7058aacbd052b56f34dff485",
+    "summary_sha256": "4638101c1fed9b6e790ac43f5a7a52bacf077e53476f2d5db98fc7a4909aa994",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "c88ec2837133aaa080bc22bd8363da8f51b1914f7058aacbd052b56f34dff485",
+    "summary_sha256": "4638101c1fed9b6e790ac43f5a7a52bacf077e53476f2d5db98fc7a4909aa994",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "c88ec2837133aaa080bc22bd8363da8f51b1914f7058aacbd052b56f34dff485",
+    "summary_sha256": "4638101c1fed9b6e790ac43f5a7a52bacf077e53476f2d5db98fc7a4909aa994",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-ent-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-ent-alt-s42.kvt",
+   "trace_sha256": "4fda579fc963dc13165242c4084ac02ed5909b3d4fcef11ee2b2513674cb4671",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "1dc8e06bd06e3783cde42b85d3e1a58e8319c003c9bd26e32850764d51f5caa2",
+    "summary_sha256": "9401d5ce0d7e2c2502637372ca2f612b46f7f0d905ebe4c7476069925fab31d2",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "1dc8e06bd06e3783cde42b85d3e1a58e8319c003c9bd26e32850764d51f5caa2",
+    "summary_sha256": "9401d5ce0d7e2c2502637372ca2f612b46f7f0d905ebe4c7476069925fab31d2",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "1dc8e06bd06e3783cde42b85d3e1a58e8319c003c9bd26e32850764d51f5caa2",
+    "summary_sha256": "9401d5ce0d7e2c2502637372ca2f612b46f7f0d905ebe4c7476069925fab31d2",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-ent-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-ent-alt-s1001.kvt",
+   "trace_sha256": "8dcb25910b595be087acad4fed199df6fefd1f30262d10507447e12176cafa29",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "9ce53e4f13f3b70ac73b325c36f3a845971e151db11f6fa7ebab7a6aef01c422",
+    "summary_sha256": "aabdd67ca2e0faf71f0c39195c0342aa79640884e0a6b57cf9b2c8bf0e3ceaa8",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "9ce53e4f13f3b70ac73b325c36f3a845971e151db11f6fa7ebab7a6aef01c422",
+    "summary_sha256": "aabdd67ca2e0faf71f0c39195c0342aa79640884e0a6b57cf9b2c8bf0e3ceaa8",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "9ce53e4f13f3b70ac73b325c36f3a845971e151db11f6fa7ebab7a6aef01c422",
+    "summary_sha256": "aabdd67ca2e0faf71f0c39195c0342aa79640884e0a6b57cf9b2c8bf0e3ceaa8",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-ent-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-ent-alt-s1002.kvt",
+   "trace_sha256": "1942fc0c3c481e36cb8643bbca1e804349de2f03e883c960f8a879f93267b870",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "b1a6b5b11043d3b21fedbb64e722b0ceba6f376c88730df38402b9c5a13c3645",
+    "summary_sha256": "bc806e93f95d51f6b7c6590a95a7d5ab2f2b069b5054c4049e649eb7061fb44b",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "b1a6b5b11043d3b21fedbb64e722b0ceba6f376c88730df38402b9c5a13c3645",
+    "summary_sha256": "bc806e93f95d51f6b7c6590a95a7d5ab2f2b069b5054c4049e649eb7061fb44b",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "b1a6b5b11043d3b21fedbb64e722b0ceba6f376c88730df38402b9c5a13c3645",
+    "summary_sha256": "bc806e93f95d51f6b7c6590a95a7d5ab2f2b069b5054c4049e649eb7061fb44b",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-ent-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-ent-small-s42.kvt",
+   "trace_sha256": "2e576582efe7ca9ad0c0ec4f3888717947e56ed9846aa07223eced3f11d51b31",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "be27aa777614b1d938f8e2c9a31f8c478d8cb739f9973410b7bf7b8fe20fc214",
+    "summary_sha256": "19f9b9a221c076913d42f3836a86e648eb4583a2fd6118964e40e78d16712c8e",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "be27aa777614b1d938f8e2c9a31f8c478d8cb739f9973410b7bf7b8fe20fc214",
+    "summary_sha256": "19f9b9a221c076913d42f3836a86e648eb4583a2fd6118964e40e78d16712c8e",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "be27aa777614b1d938f8e2c9a31f8c478d8cb739f9973410b7bf7b8fe20fc214",
+    "summary_sha256": "19f9b9a221c076913d42f3836a86e648eb4583a2fd6118964e40e78d16712c8e",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-ent-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-ent-small-s1001.kvt",
+   "trace_sha256": "81d62235c90ddd446b953154b4f93f8f847c252fa9d8f8586e0acddd7d23f59d",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "cde0ba304fa7774b54c67aebe0f07717482e984f88c8f7693f38dc520bf803c8",
+    "summary_sha256": "ad2ee05268f32ebb28694d22d30812bf5b6a84443b71f99a5ebb3c34b9c6ce99",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "cde0ba304fa7774b54c67aebe0f07717482e984f88c8f7693f38dc520bf803c8",
+    "summary_sha256": "ad2ee05268f32ebb28694d22d30812bf5b6a84443b71f99a5ebb3c34b9c6ce99",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "cde0ba304fa7774b54c67aebe0f07717482e984f88c8f7693f38dc520bf803c8",
+    "summary_sha256": "ad2ee05268f32ebb28694d22d30812bf5b6a84443b71f99a5ebb3c34b9c6ce99",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-ent-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-ent-small-s1002.kvt",
+   "trace_sha256": "b128b7b19629c452b7bfa22807ffd326f25f3dd238662b0bc2e23ffa9e6c0e57",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "f0a8e2f23b89bdbc463369f12bee979fddc993d2ade9c408e2333ad5a9fa512b",
+    "summary_sha256": "6f55af22f2b2485b0ec9538c5af2d36b7b455f439b8e534865b6ec30527a8f79",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "f0a8e2f23b89bdbc463369f12bee979fddc993d2ade9c408e2333ad5a9fa512b",
+    "summary_sha256": "6f55af22f2b2485b0ec9538c5af2d36b7b455f439b8e534865b6ec30527a8f79",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "f0a8e2f23b89bdbc463369f12bee979fddc993d2ade9c408e2333ad5a9fa512b",
+    "summary_sha256": "6f55af22f2b2485b0ec9538c5af2d36b7b455f439b8e534865b6ec30527a8f79",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-gm-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-gm-ref-s42.kvt",
+   "trace_sha256": "78cbb4cb575f8583e9aa6e74d8760d1accd12dfed5c0b9f8cf69a6b18a0f9851",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "5fc16734882f7f7369a6a8766a0a902c5ee2f7d87668ca002c301199067ac06a",
+    "summary_sha256": "3cb1e02ddc6adee019b5ac46e336357206bf25170330e3a1c3e7b4c32c244e30",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "5fc16734882f7f7369a6a8766a0a902c5ee2f7d87668ca002c301199067ac06a",
+    "summary_sha256": "3cb1e02ddc6adee019b5ac46e336357206bf25170330e3a1c3e7b4c32c244e30",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "5fc16734882f7f7369a6a8766a0a902c5ee2f7d87668ca002c301199067ac06a",
+    "summary_sha256": "3cb1e02ddc6adee019b5ac46e336357206bf25170330e3a1c3e7b4c32c244e30",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-gm-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-gm-ref-s1001.kvt",
+   "trace_sha256": "3fe3077f506899d3c4cc8b28a0b619d8e670669dd8d43a241b224497f4e85f1e",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "738992fa342d374bd188144b307885f92e7ebc64067ef5a36ff7764327fa4c14",
+    "summary_sha256": "ebd48632fbd1dcc4a24c967b34e4db48108f532ad881cf31f8f4c7b34a11e701",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "738992fa342d374bd188144b307885f92e7ebc64067ef5a36ff7764327fa4c14",
+    "summary_sha256": "ebd48632fbd1dcc4a24c967b34e4db48108f532ad881cf31f8f4c7b34a11e701",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "738992fa342d374bd188144b307885f92e7ebc64067ef5a36ff7764327fa4c14",
+    "summary_sha256": "ebd48632fbd1dcc4a24c967b34e4db48108f532ad881cf31f8f4c7b34a11e701",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-gm-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-gm-ref-s1002.kvt",
+   "trace_sha256": "3e088fa26480216b8f5295e922709bd4d2abee280f2056f305c8ae8a7b555128",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "6da2816b9d5a62cc15268ab3be429e55b33e3267ace22e0e83ab3b5aa7b525dc",
+    "summary_sha256": "028c83b12a42171e33a19221a0d49681a76485fdcf2b12e6a50fea4104029b9c",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "6da2816b9d5a62cc15268ab3be429e55b33e3267ace22e0e83ab3b5aa7b525dc",
+    "summary_sha256": "028c83b12a42171e33a19221a0d49681a76485fdcf2b12e6a50fea4104029b9c",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "6da2816b9d5a62cc15268ab3be429e55b33e3267ace22e0e83ab3b5aa7b525dc",
+    "summary_sha256": "028c83b12a42171e33a19221a0d49681a76485fdcf2b12e6a50fea4104029b9c",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-gm-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-gm-alt-s42.kvt",
+   "trace_sha256": "0a23f60418bfa0ed561a1691c6235d0c6e7dc3862d565bd29041b28940373e5b",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "f89b28eea1660bde25f9df3098cd1dc4cbe87007c2deedde733152602eeae7c9",
+    "summary_sha256": "cc98d3229a2a0778b1388ae53cea1781c8a6481aec91131280b8bb3ce322c68a",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "f89b28eea1660bde25f9df3098cd1dc4cbe87007c2deedde733152602eeae7c9",
+    "summary_sha256": "cc98d3229a2a0778b1388ae53cea1781c8a6481aec91131280b8bb3ce322c68a",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "f89b28eea1660bde25f9df3098cd1dc4cbe87007c2deedde733152602eeae7c9",
+    "summary_sha256": "cc98d3229a2a0778b1388ae53cea1781c8a6481aec91131280b8bb3ce322c68a",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-gm-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-gm-alt-s1001.kvt",
+   "trace_sha256": "9b45b68fb3711c64cf01a2b819db3c35bc987c16af1d6d3de4238b46083bf6e7",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "db3c1ac91b9d2c13b219ff3b74d9b24df851efaa7a4d2c31373c7f39e9db04ba",
+    "summary_sha256": "dd1db8e0248d3a738eb865ac890c98b70182126c922a230db6a30a21c47cdb63",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "db3c1ac91b9d2c13b219ff3b74d9b24df851efaa7a4d2c31373c7f39e9db04ba",
+    "summary_sha256": "dd1db8e0248d3a738eb865ac890c98b70182126c922a230db6a30a21c47cdb63",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "db3c1ac91b9d2c13b219ff3b74d9b24df851efaa7a4d2c31373c7f39e9db04ba",
+    "summary_sha256": "dd1db8e0248d3a738eb865ac890c98b70182126c922a230db6a30a21c47cdb63",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-gm-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-gm-alt-s1002.kvt",
+   "trace_sha256": "eb401379c5ccad3531d850106fccda85036e00fe00977ee1b354ad666caf3104",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "c7c49625607b7a4a377b44769b44eac86a2ec5451c20a923a162af79de41f7e3",
+    "summary_sha256": "fcaf82fc482b145d1db4a0a5808c8fd96cad9482de5966871942395513c7960f",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "c7c49625607b7a4a377b44769b44eac86a2ec5451c20a923a162af79de41f7e3",
+    "summary_sha256": "fcaf82fc482b145d1db4a0a5808c8fd96cad9482de5966871942395513c7960f",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "c7c49625607b7a4a377b44769b44eac86a2ec5451c20a923a162af79de41f7e3",
+    "summary_sha256": "fcaf82fc482b145d1db4a0a5808c8fd96cad9482de5966871942395513c7960f",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-gm-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-gm-small-s42.kvt",
+   "trace_sha256": "bbc5fabe3138f08b0f789409b97cb764215acd91f70298f3eb6c3e1ae5bcaef3",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "68c32ddea1f3aba534daed356e62819258932de93304f082887b945720aec80d",
+    "summary_sha256": "773ad3cb647cc76b16165ac92b451d09a979334c41b744820dc78f73f1d1e8a3",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "68c32ddea1f3aba534daed356e62819258932de93304f082887b945720aec80d",
+    "summary_sha256": "773ad3cb647cc76b16165ac92b451d09a979334c41b744820dc78f73f1d1e8a3",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "68c32ddea1f3aba534daed356e62819258932de93304f082887b945720aec80d",
+    "summary_sha256": "773ad3cb647cc76b16165ac92b451d09a979334c41b744820dc78f73f1d1e8a3",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-gm-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-gm-small-s1001.kvt",
+   "trace_sha256": "d278f3845960e054a165606954118acc0a9bf395eb6d263bc9d89fe60189cadc",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "dae0a55cff8473bfe6f71e1aded4d4958b40ddb58d826329c2ab55a22b205dc6",
+    "summary_sha256": "4ceb027c7cd779faa8f1781cd69d10a1626dd5578f670c95c60e6fc5a77ab6d1",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "dae0a55cff8473bfe6f71e1aded4d4958b40ddb58d826329c2ab55a22b205dc6",
+    "summary_sha256": "4ceb027c7cd779faa8f1781cd69d10a1626dd5578f670c95c60e6fc5a77ab6d1",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "dae0a55cff8473bfe6f71e1aded4d4958b40ddb58d826329c2ab55a22b205dc6",
+    "summary_sha256": "4ceb027c7cd779faa8f1781cd69d10a1626dd5578f670c95c60e6fc5a77ab6d1",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-gm-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-gm-small-s1002.kvt",
+   "trace_sha256": "74cd4357dadcfc6fbd301f9ad493cc0c8ab406573236ecd19fb46472d4afbd6d",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "b5afdace5996d72f37392fbf5608541c6c474f4e1484cfdf16cba2fad3b0c545",
+    "summary_sha256": "bd7eddd34e5cfa71abd47d43f7f78637c92a4ee0c07e33a5ea34cffcd532f29d",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "b5afdace5996d72f37392fbf5608541c6c474f4e1484cfdf16cba2fad3b0c545",
+    "summary_sha256": "bd7eddd34e5cfa71abd47d43f7f78637c92a4ee0c07e33a5ea34cffcd532f29d",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "b5afdace5996d72f37392fbf5608541c6c474f4e1484cfdf16cba2fad3b0c545",
+    "summary_sha256": "bd7eddd34e5cfa71abd47d43f7f78637c92a4ee0c07e33a5ea34cffcd532f29d",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-bs-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-bs-ref-s42.kvt",
+   "trace_sha256": "dad5cb779651f0520d0c9ff489a5178238e04dd33f1fe29a7f401100bda30d4c",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "62d0c67dd826c2e67238bcc8a9007a1c3455d41cbafd0581ee356a708c5a2bd2",
+    "summary_sha256": "5bd296de8c4a2a34bb74de181bd66ce7fdd168d481a90ce07d83cf2b37cc3e22",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "62d0c67dd826c2e67238bcc8a9007a1c3455d41cbafd0581ee356a708c5a2bd2",
+    "summary_sha256": "5bd296de8c4a2a34bb74de181bd66ce7fdd168d481a90ce07d83cf2b37cc3e22",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "62d0c67dd826c2e67238bcc8a9007a1c3455d41cbafd0581ee356a708c5a2bd2",
+    "summary_sha256": "5bd296de8c4a2a34bb74de181bd66ce7fdd168d481a90ce07d83cf2b37cc3e22",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-bs-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-bs-ref-s1001.kvt",
+   "trace_sha256": "1eef592274614e570aebc710eec271663cba962ad3f2d0e582419a4e98ef1a47",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "18813671a3cfd8b0c714df4e82d5221db83dddd92245bef25439b555e69c84df",
+    "summary_sha256": "33ba45df6af92edcdd160cfff58abb4e974c4cbef78b049c69bd1563ab7babe6",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "18813671a3cfd8b0c714df4e82d5221db83dddd92245bef25439b555e69c84df",
+    "summary_sha256": "33ba45df6af92edcdd160cfff58abb4e974c4cbef78b049c69bd1563ab7babe6",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "18813671a3cfd8b0c714df4e82d5221db83dddd92245bef25439b555e69c84df",
+    "summary_sha256": "33ba45df6af92edcdd160cfff58abb4e974c4cbef78b049c69bd1563ab7babe6",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-bs-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-bs-ref-s1002.kvt",
+   "trace_sha256": "7d070c8b1cd1597ae0b7d7ce6dc839ae368d7b1374e1ff291fe245f0300d7670",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "a4860c0e627f56b4b7f11c556d8e1a6ed439751a47d3fa93e8c5b1f94b5bb0b0",
+    "summary_sha256": "c63f99e1a1602af7bdd5e2cca7aebe25efd61068ee9f1941189b95b7db6eb51e",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "a4860c0e627f56b4b7f11c556d8e1a6ed439751a47d3fa93e8c5b1f94b5bb0b0",
+    "summary_sha256": "c63f99e1a1602af7bdd5e2cca7aebe25efd61068ee9f1941189b95b7db6eb51e",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "a4860c0e627f56b4b7f11c556d8e1a6ed439751a47d3fa93e8c5b1f94b5bb0b0",
+    "summary_sha256": "c63f99e1a1602af7bdd5e2cca7aebe25efd61068ee9f1941189b95b7db6eb51e",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-bs-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-bs-alt-s42.kvt",
+   "trace_sha256": "7a3bb40ebfad6f827f042c280d762ee43eecb599b658a92eb5651e15ddaf3315",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "9ddd202c7cea8d3b0210e6605796c4f9deee928a70b5272f50dd1d219b30411e",
+    "summary_sha256": "de44c09a3da894f17dd09cc053a08519f0339bb3122bc5753f1d0ace4bbc669d",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "9ddd202c7cea8d3b0210e6605796c4f9deee928a70b5272f50dd1d219b30411e",
+    "summary_sha256": "de44c09a3da894f17dd09cc053a08519f0339bb3122bc5753f1d0ace4bbc669d",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "9ddd202c7cea8d3b0210e6605796c4f9deee928a70b5272f50dd1d219b30411e",
+    "summary_sha256": "de44c09a3da894f17dd09cc053a08519f0339bb3122bc5753f1d0ace4bbc669d",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-bs-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-bs-alt-s1001.kvt",
+   "trace_sha256": "c5d2353857773ea47b4478690fd7f152d228345315801e3a5a528bd60d3756ab",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "e5a2456c00127a8dbb9f1b53aca17c7d333c41dc40f21a141748434bd4fe07fd",
+    "summary_sha256": "209c55989e42dfe68f8ff9e716b3dfb8fc19a1051492fb631d2797935fbe4e7b",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "e5a2456c00127a8dbb9f1b53aca17c7d333c41dc40f21a141748434bd4fe07fd",
+    "summary_sha256": "209c55989e42dfe68f8ff9e716b3dfb8fc19a1051492fb631d2797935fbe4e7b",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "e5a2456c00127a8dbb9f1b53aca17c7d333c41dc40f21a141748434bd4fe07fd",
+    "summary_sha256": "209c55989e42dfe68f8ff9e716b3dfb8fc19a1051492fb631d2797935fbe4e7b",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-bs-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-bs-alt-s1002.kvt",
+   "trace_sha256": "4cff557622ffcc5e20d8daf4498884cde605841d9d620c665f06cbe11d864d4a",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "0e6bc37952013bc8e22d5f1c2aea8e98beb706383e38947133a0c838a03306b8",
+    "summary_sha256": "354a70ba240e7212448bf57e54d4cd05d710b2d27c493445674ad5042214b4ae",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "0e6bc37952013bc8e22d5f1c2aea8e98beb706383e38947133a0c838a03306b8",
+    "summary_sha256": "354a70ba240e7212448bf57e54d4cd05d710b2d27c493445674ad5042214b4ae",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "0e6bc37952013bc8e22d5f1c2aea8e98beb706383e38947133a0c838a03306b8",
+    "summary_sha256": "354a70ba240e7212448bf57e54d4cd05d710b2d27c493445674ad5042214b4ae",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-bs-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-bs-small-s42.kvt",
+   "trace_sha256": "2f479ba02a4145576192276ae2fe1a5200ac85753f27c5a4f9a90d98d093ed1b",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "911f39a31fb7c019653ce55fe0092c64f27439198559b709d3096d642ce58f3d",
+    "summary_sha256": "ba263adeafecc079391a3312c5951280d944ac21251d926b81d5e3bb9c869ef5",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "911f39a31fb7c019653ce55fe0092c64f27439198559b709d3096d642ce58f3d",
+    "summary_sha256": "ba263adeafecc079391a3312c5951280d944ac21251d926b81d5e3bb9c869ef5",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "911f39a31fb7c019653ce55fe0092c64f27439198559b709d3096d642ce58f3d",
+    "summary_sha256": "ba263adeafecc079391a3312c5951280d944ac21251d926b81d5e3bb9c869ef5",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-bs-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-bs-small-s1001.kvt",
+   "trace_sha256": "714da982aff3de2dcec3afd21a6c5fe5bc9d4a674eedd42273e21c6c0f17c126",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "c118b11707e27e00381c7c95f89fea08fcfa13382348ce95196a22c211a2948d",
+    "summary_sha256": "c6f4b23c5bd213288343c710cae34702c19f12b7e256a2d89538f857f7aebeab",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "c118b11707e27e00381c7c95f89fea08fcfa13382348ce95196a22c211a2948d",
+    "summary_sha256": "c6f4b23c5bd213288343c710cae34702c19f12b7e256a2d89538f857f7aebeab",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "c118b11707e27e00381c7c95f89fea08fcfa13382348ce95196a22c211a2948d",
+    "summary_sha256": "c6f4b23c5bd213288343c710cae34702c19f12b7e256a2d89538f857f7aebeab",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-bs-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-bs-small-s1002.kvt",
+   "trace_sha256": "ef38a4220107cc82a26f31df940d26d617152dd722d3830b1a8e8a672e7e6b9e",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "29b4ec9ebdc37ca7a4dbd12117d7da153c5ea87a40edbb63899a9f0f0b364db7",
+    "summary_sha256": "68e920413512b1b5148cf491af78adaf0ba80aa73db8331554be7a5d101a2c96",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "29b4ec9ebdc37ca7a4dbd12117d7da153c5ea87a40edbb63899a9f0f0b364db7",
+    "summary_sha256": "68e920413512b1b5148cf491af78adaf0ba80aa73db8331554be7a5d101a2c96",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "29b4ec9ebdc37ca7a4dbd12117d7da153c5ea87a40edbb63899a9f0f0b364db7",
+    "summary_sha256": "68e920413512b1b5148cf491af78adaf0ba80aa73db8331554be7a5d101a2c96",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-sr-ref-s42",
+   "class": "A",
+   "trace": "corpus/A/A-sr-ref-s42.kvt",
+   "trace_sha256": "b072855634bdbb60f43913771a9acacfc26ce016ff511d4420d8bc0af43c478a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "9d787aed373bf795fe3427df1dd73c2b0e9a9257dcf4639cce8a4c59be2f87bd",
+    "summary_sha256": "ce38dcc0570923af3082a26c32b4d8986cbfd7a7d5a5b8b57b7b38b72641b97c",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "9d787aed373bf795fe3427df1dd73c2b0e9a9257dcf4639cce8a4c59be2f87bd",
+    "summary_sha256": "ce38dcc0570923af3082a26c32b4d8986cbfd7a7d5a5b8b57b7b38b72641b97c",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "9d787aed373bf795fe3427df1dd73c2b0e9a9257dcf4639cce8a4c59be2f87bd",
+    "summary_sha256": "ce38dcc0570923af3082a26c32b4d8986cbfd7a7d5a5b8b57b7b38b72641b97c",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-sr-ref-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-sr-ref-s1001.kvt",
+   "trace_sha256": "ff8c456828d66675a56509af956f8195067aa40fa89ba0a873aae504dacbba63",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "7211c8e71fa3de3620fc44f948b4b1c59991d26f2bfeca1bb535c3f707edc730",
+    "summary_sha256": "1f18d6aa0ca6bec3a44ffe23a24865e9922b5b73dd48f785abf4f68a1a6f7946",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "7211c8e71fa3de3620fc44f948b4b1c59991d26f2bfeca1bb535c3f707edc730",
+    "summary_sha256": "1f18d6aa0ca6bec3a44ffe23a24865e9922b5b73dd48f785abf4f68a1a6f7946",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "7211c8e71fa3de3620fc44f948b4b1c59991d26f2bfeca1bb535c3f707edc730",
+    "summary_sha256": "1f18d6aa0ca6bec3a44ffe23a24865e9922b5b73dd48f785abf4f68a1a6f7946",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-sr-ref-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-sr-ref-s1002.kvt",
+   "trace_sha256": "45876bc6242242894c93cfa2894183f88d0fae25c63cdf93df0a41e7af91b30f",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "3059ef7df4933ef4672c136ef3ac2694648504fb7fedf24887d5c9fcfa444c0e",
+    "summary_sha256": "8215e27c0359d71e346afa7a03be1165bdd8302eacadd04acf5016a1defd9116",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "3059ef7df4933ef4672c136ef3ac2694648504fb7fedf24887d5c9fcfa444c0e",
+    "summary_sha256": "8215e27c0359d71e346afa7a03be1165bdd8302eacadd04acf5016a1defd9116",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "3059ef7df4933ef4672c136ef3ac2694648504fb7fedf24887d5c9fcfa444c0e",
+    "summary_sha256": "8215e27c0359d71e346afa7a03be1165bdd8302eacadd04acf5016a1defd9116",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-sr-alt-s42",
+   "class": "A",
+   "trace": "corpus/A/A-sr-alt-s42.kvt",
+   "trace_sha256": "4013753560412c4db8ec7470086ac58d771c619f580f7dbea0a3ab873950f02b",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "ef83ff363eb6eae06bdb89bf429c7c0c012cb537ed77753ca51aee70f0636607",
+    "summary_sha256": "ec405cccb69e2dd898968181b862bb59d16865be7ff99e483381a70f3e434971",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "ef83ff363eb6eae06bdb89bf429c7c0c012cb537ed77753ca51aee70f0636607",
+    "summary_sha256": "ec405cccb69e2dd898968181b862bb59d16865be7ff99e483381a70f3e434971",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "ef83ff363eb6eae06bdb89bf429c7c0c012cb537ed77753ca51aee70f0636607",
+    "summary_sha256": "ec405cccb69e2dd898968181b862bb59d16865be7ff99e483381a70f3e434971",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-sr-alt-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-sr-alt-s1001.kvt",
+   "trace_sha256": "ece94184af31785cebb849c95bc210df1e31d1f577e746499ef6fe2be0ec2939",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "038a153fcbe87382b0c7e3d01e77a02c199fc37ac4c1cd6f4442697cc2f09672",
+    "summary_sha256": "84e3ea1671a07d581d41f39f0ec0e89e14a123d9ae434ee23efd59e950dcec6f",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "038a153fcbe87382b0c7e3d01e77a02c199fc37ac4c1cd6f4442697cc2f09672",
+    "summary_sha256": "84e3ea1671a07d581d41f39f0ec0e89e14a123d9ae434ee23efd59e950dcec6f",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "038a153fcbe87382b0c7e3d01e77a02c199fc37ac4c1cd6f4442697cc2f09672",
+    "summary_sha256": "84e3ea1671a07d581d41f39f0ec0e89e14a123d9ae434ee23efd59e950dcec6f",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-sr-alt-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-sr-alt-s1002.kvt",
+   "trace_sha256": "5f3b757abe90b6ef2878b620724b4f6808c5b2870ff572d0dd3485cef52c8402",
+   "settings": {
+    "area": "2000x1000",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "0383809a9b9c32c1e59b7ab8e10736c79c4f168ce821d5e2cdec5f88265c308c",
+    "summary_sha256": "db4de324cc3f822d3a6d1ba392818ffaaa362203cf14ed222035a4492f4ce12c",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "0383809a9b9c32c1e59b7ab8e10736c79c4f168ce821d5e2cdec5f88265c308c",
+    "summary_sha256": "db4de324cc3f822d3a6d1ba392818ffaaa362203cf14ed222035a4492f4ce12c",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "0383809a9b9c32c1e59b7ab8e10736c79c4f168ce821d5e2cdec5f88265c308c",
+    "summary_sha256": "db4de324cc3f822d3a6d1ba392818ffaaa362203cf14ed222035a4492f4ce12c",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-sr-small-s42",
+   "class": "A",
+   "trace": "corpus/A/A-sr-small-s42.kvt",
+   "trace_sha256": "e5b47fc82040fd277aa0f68fadc8e762223930424f916c0b19fae89abb48f919",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "0364008cf92eeaf557a6ddf6fbfb983a23b4f9491134f3582a0b017d4fe06988",
+    "summary_sha256": "4ae35688f661e6ddab5ef914f870137da37316107a45788b1e9280758e036818",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "0364008cf92eeaf557a6ddf6fbfb983a23b4f9491134f3582a0b017d4fe06988",
+    "summary_sha256": "4ae35688f661e6ddab5ef914f870137da37316107a45788b1e9280758e036818",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "0364008cf92eeaf557a6ddf6fbfb983a23b4f9491134f3582a0b017d4fe06988",
+    "summary_sha256": "4ae35688f661e6ddab5ef914f870137da37316107a45788b1e9280758e036818",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-sr-small-s1001",
+   "class": "A",
+   "trace": "corpus/A/A-sr-small-s1001.kvt",
+   "trace_sha256": "fbca37756955edc413774a75d969b422fe5a2c6e64887f55665b19b670267ad4",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "b2ec420ab6369c321697cfae0fa4177f5fa8a7ab1075dba9cb85bb317a0e311c",
+    "summary_sha256": "8df597f529bde3a869d708020c396eedb3549df367bee1470752bc24d9455288",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "b2ec420ab6369c321697cfae0fa4177f5fa8a7ab1075dba9cb85bb317a0e311c",
+    "summary_sha256": "8df597f529bde3a869d708020c396eedb3549df367bee1470752bc24d9455288",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "b2ec420ab6369c321697cfae0fa4177f5fa8a7ab1075dba9cb85bb317a0e311c",
+    "summary_sha256": "8df597f529bde3a869d708020c396eedb3549df367bee1470752bc24d9455288",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A-sr-small-s1002",
+   "class": "A",
+   "trace": "corpus/A/A-sr-small-s1002.kvt",
+   "trace_sha256": "67fe06d43db2b265a35905ee82e79d68d44917a3569cf53da0f975297d473a0c",
+   "settings": {
+    "area": "200x200",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "5edad9a4285d5706dd3a3c3be96286e679e732c800c3e5bdc3d9e71c179c218f",
+    "summary_sha256": "ad4ca11f65e4e7b215aa4f021733a090f4626d5de725d690a48dbb5ebfd96967",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "5edad9a4285d5706dd3a3c3be96286e679e732c800c3e5bdc3d9e71c179c218f",
+    "summary_sha256": "ad4ca11f65e4e7b215aa4f021733a090f4626d5de725d690a48dbb5ebfd96967",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "5edad9a4285d5706dd3a3c3be96286e679e732c800c3e5bdc3d9e71c179c218f",
+    "summary_sha256": "ad4ca11f65e4e7b215aa4f021733a090f4626d5de725d690a48dbb5ebfd96967",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A2-iktm-n1-s42",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n1-s42.kvt",
+   "trace_sha256": "63363e57510841f6047dc0842c3d39fe62aea7242b986a901c3e24b575c547a4",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "fe4d144e929127bf81036baf57a5600437103a67b2628477247bf3483356e80b",
+    "summary_sha256": "c90f973b7f369930ba03c888c532f24b0cf9195db400722a0e3d233f758b24f0",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "fe4d144e929127bf81036baf57a5600437103a67b2628477247bf3483356e80b",
+    "summary_sha256": "c90f973b7f369930ba03c888c532f24b0cf9195db400722a0e3d233f758b24f0",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "fe4d144e929127bf81036baf57a5600437103a67b2628477247bf3483356e80b",
+    "summary_sha256": "c90f973b7f369930ba03c888c532f24b0cf9195db400722a0e3d233f758b24f0",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A2-iktm-n1-s1001",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n1-s1001.kvt",
+   "trace_sha256": "eb09df4ab7931d2052636d4d47e1ece4d18e232c0d6f9dbf6ab5d55ea6e9082d",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "5eb4668cb14706b7376df2e014a419ba01743d5cd04cc706d546090994747579",
+    "summary_sha256": "3249fdaabaf6ae0de58d1a1e45673eceb54c6ef2c586ff550d7c0c2f08a92cd3",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "5eb4668cb14706b7376df2e014a419ba01743d5cd04cc706d546090994747579",
+    "summary_sha256": "3249fdaabaf6ae0de58d1a1e45673eceb54c6ef2c586ff550d7c0c2f08a92cd3",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "5eb4668cb14706b7376df2e014a419ba01743d5cd04cc706d546090994747579",
+    "summary_sha256": "3249fdaabaf6ae0de58d1a1e45673eceb54c6ef2c586ff550d7c0c2f08a92cd3",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A2-iktm-n1-s1002",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n1-s1002.kvt",
+   "trace_sha256": "142bde74065893beb9cd696b04877da951f7a8228a82998434ff121f3ad2063e",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "13e0ca7944ffb646c89e4b026ab2bc87ed6b1ffc40b017b8e8857a1045f0237d",
+    "summary_sha256": "9ce587e4ec7779acd796b3b170f8fae2ffa638448ed12400f85731d3687e77eb",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "13e0ca7944ffb646c89e4b026ab2bc87ed6b1ffc40b017b8e8857a1045f0237d",
+    "summary_sha256": "9ce587e4ec7779acd796b3b170f8fae2ffa638448ed12400f85731d3687e77eb",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "13e0ca7944ffb646c89e4b026ab2bc87ed6b1ffc40b017b8e8857a1045f0237d",
+    "summary_sha256": "9ce587e4ec7779acd796b3b170f8fae2ffa638448ed12400f85731d3687e77eb",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A2-iktm-n5-s42",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n5-s42.kvt",
+   "trace_sha256": "32e40649dd220c02088520130be46aa76275f98ede81aa4d1fd849f80ef6a0a6",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "984d4768403d35374a55b8b466c4c29e997778d5958ca86a86726ee4dc18cc0a",
+    "summary_sha256": "6d1dceea427662b3a5a85fab99c726d8abce79acbf8ab10a0228b07d50ff62c6",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "984d4768403d35374a55b8b466c4c29e997778d5958ca86a86726ee4dc18cc0a",
+    "summary_sha256": "6d1dceea427662b3a5a85fab99c726d8abce79acbf8ab10a0228b07d50ff62c6",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "984d4768403d35374a55b8b466c4c29e997778d5958ca86a86726ee4dc18cc0a",
+    "summary_sha256": "6d1dceea427662b3a5a85fab99c726d8abce79acbf8ab10a0228b07d50ff62c6",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A2-iktm-n5-s1001",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n5-s1001.kvt",
+   "trace_sha256": "8e2db740e6432545458e89556be1817b5d2a1e9ec44c0a8a1f900db6da7796d4",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "8499b118b6cdf45910c49ff069b388d26974c072aabcdad731fff65ffbb9bc10",
+    "summary_sha256": "4013094676913847e4aab42a94ffa44b384977ed86db62227b8cec3ab28199c4",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "8499b118b6cdf45910c49ff069b388d26974c072aabcdad731fff65ffbb9bc10",
+    "summary_sha256": "4013094676913847e4aab42a94ffa44b384977ed86db62227b8cec3ab28199c4",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "8499b118b6cdf45910c49ff069b388d26974c072aabcdad731fff65ffbb9bc10",
+    "summary_sha256": "4013094676913847e4aab42a94ffa44b384977ed86db62227b8cec3ab28199c4",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A2-iktm-n5-s1002",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-n5-s1002.kvt",
+   "trace_sha256": "aef1967c82856494600ab24a96964af40c849a60c22278eefb30c98bad097165",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "ca4849f4e895082c51abc626414cd52557e16262b6a4ea7de2bbd2b271bce061",
+    "summary_sha256": "a4f3d139e7f2dc2993cb97d78ae1773a4f2a19c9826bf5a894e5f6d724f5d19d",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "ca4849f4e895082c51abc626414cd52557e16262b6a4ea7de2bbd2b271bce061",
+    "summary_sha256": "a4f3d139e7f2dc2993cb97d78ae1773a4f2a19c9826bf5a894e5f6d724f5d19d",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "ca4849f4e895082c51abc626414cd52557e16262b6a4ea7de2bbd2b271bce061",
+    "summary_sha256": "a4f3d139e7f2dc2993cb97d78ae1773a4f2a19c9826bf5a894e5f6d724f5d19d",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A2-iktm-pool20k-n5-s42",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-pool20k-n5-s42.kvt",
+   "trace_sha256": "",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "kotlin": null,
+   "rattle": null,
+   "verdict": "skip",
+   "note": "needs the 20 000-trace pool, which is not in the repository"
+  },
+  {
+   "case": "A2-iktm-pool20k-n5-s1001",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-pool20k-n5-s1001.kvt",
+   "trace_sha256": "",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "kotlin": null,
+   "rattle": null,
+   "verdict": "skip",
+   "note": "needs the 20 000-trace pool, which is not in the repository"
+  },
+  {
+   "case": "A2-iktm-pool20k-n5-s1002",
+   "class": "A2",
+   "trace": "corpus/A2/A2-iktm-pool20k-n5-s1002.kvt",
+   "trace_sha256": "",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "kotlin": null,
+   "rattle": null,
+   "verdict": "skip",
+   "note": "needs the 20 000-trace pool, which is not in the repository"
+  },
+  {
+   "case": "A3-bm",
+   "class": "A3",
+   "trace": "corpus/A3/A3-bm.kvt",
+   "trace_sha256": "c80c76ae395819cc586bb3d42bbfab8651272fc35daf61d77aefaf6e451a2ba0",
+   "settings": {
+    "area": "500x500",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "845d6a9c5bde1dd34020b23266918e53ffe840fe03c061773b6844f185642723",
+    "summary_sha256": "2845d3a052bd6c498c4379b337b23be8472cb20e0528ebb1e3e0ac2e55898682",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "845d6a9c5bde1dd34020b23266918e53ffe840fe03c061773b6844f185642723",
+    "summary_sha256": "2845d3a052bd6c498c4379b337b23be8472cb20e0528ebb1e3e0ac2e55898682",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "845d6a9c5bde1dd34020b23266918e53ffe840fe03c061773b6844f185642723",
+    "summary_sha256": "2845d3a052bd6c498c4379b337b23be8472cb20e0528ebb1e3e0ac2e55898682",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A3-one",
+   "class": "A3",
+   "trace": "corpus/A3/A3-one.kvt",
+   "trace_sha256": "91423b8aae83d7d389a4afaeb6934c410ba8564e61edda9807818a53ee8dbc53",
+   "settings": {
+    "area": "500x500",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "2dd6e763c7c5c920ddfca1de127a0bf988ec553c5a5d38cab7554526bce2c75e",
+    "summary_sha256": "d98bb293e3e110f020569a19b054899c0785615481938d4ed6c62f8b5c55adb3",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "2dd6e763c7c5c920ddfca1de127a0bf988ec553c5a5d38cab7554526bce2c75e",
+    "summary_sha256": "d98bb293e3e110f020569a19b054899c0785615481938d4ed6c62f8b5c55adb3",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "2dd6e763c7c5c920ddfca1de127a0bf988ec553c5a5d38cab7554526bce2c75e",
+    "summary_sha256": "d98bb293e3e110f020569a19b054899c0785615481938d4ed6c62f8b5c55adb3",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A3-bm-one",
+   "class": "A3",
+   "trace": "corpus/A3/A3-bm-one.kvt",
+   "trace_sha256": "b00476ff130adfa695eb24afc7c53b2aa39f75db25601646816c9897224fe864",
+   "settings": {
+    "area": "500x500",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "85b6ee1a270e7af00b1b047bf59f4baf6532d31fb044628f2fe2334927e85c93",
+    "summary_sha256": "d766c34740f9f66f8698feedaf77a4a3fe1da2f56c0c8d3dfe285281db3a2648",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "85b6ee1a270e7af00b1b047bf59f4baf6532d31fb044628f2fe2334927e85c93",
+    "summary_sha256": "d766c34740f9f66f8698feedaf77a4a3fe1da2f56c0c8d3dfe285281db3a2648",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "85b6ee1a270e7af00b1b047bf59f4baf6532d31fb044628f2fe2334927e85c93",
+    "summary_sha256": "d766c34740f9f66f8698feedaf77a4a3fe1da2f56c0c8d3dfe285281db3a2648",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A3-bm-interp",
+   "class": "A3",
+   "trace": "corpus/A3/A3-bm-interp.kvt",
+   "trace_sha256": "1f868058ac0d67d76d51f7bb4caafd4582e4d9b0844962d9f15370b2f6c80737",
+   "settings": {
+    "area": "100x100",
+    "range": "disk",
+    "radius_m": 10,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "1750d9b99cd9cf0b97a52b42fef01b04a0d1d466f96a10c6768d88091ec5e71b",
+    "summary_sha256": "049e63192437673459b4ceb3bbb5a6b72b73d7cc7a444c4db4297c1a486aae3f",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "1750d9b99cd9cf0b97a52b42fef01b04a0d1d466f96a10c6768d88091ec5e71b",
+    "summary_sha256": "049e63192437673459b4ceb3bbb5a6b72b73d7cc7a444c4db4297c1a486aae3f",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "1750d9b99cd9cf0b97a52b42fef01b04a0d1d466f96a10c6768d88091ec5e71b",
+    "summary_sha256": "049e63192437673459b4ceb3bbb5a6b72b73d7cc7a444c4db4297c1a486aae3f",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A3-geolife-csv",
+   "class": "A3",
+   "trace": "corpus/A3/A3-geolife-csv.kvt",
+   "trace_sha256": "7e8b07318513348db5d152756860aa19f390e00192e68295e0d06e2c4f266c6f",
+   "settings": {
+    "area": "500x500",
+    "range": "disk",
+    "radius_m": 25,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "fdec7f977662ffe7ed2ed1d4841b01436e032e03e4e95890d9e26b4a1a823379",
+    "summary_sha256": "a6a918191ab79d2e0f976ae5db80ddfe701c1952b61950a3636d42e891edebc6",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "fdec7f977662ffe7ed2ed1d4841b01436e032e03e4e95890d9e26b4a1a823379",
+    "summary_sha256": "a6a918191ab79d2e0f976ae5db80ddfe701c1952b61950a3636d42e891edebc6",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "fdec7f977662ffe7ed2ed1d4841b01436e032e03e4e95890d9e26b4a1a823379",
+    "summary_sha256": "a6a918191ab79d2e0f976ae5db80ddfe701c1952b61950a3636d42e891edebc6",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "A3-koverage-log",
+   "class": "A3",
+   "trace": "corpus/A3/A3-koverage-log.kvt",
+   "trace_sha256": "9b912c54c7942ad23a10d2f30619390d4bb7f2b93471714551f56f82a38f69d8",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "6941ea4af073537d0a70c9ba90c8562ddcbe003e63204553b86b35f353dcba83",
+    "summary_sha256": "c33533f1d684887c02050d0957de5e5b7eaacc693afdbed50963e1e609dfc065",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "6941ea4af073537d0a70c9ba90c8562ddcbe003e63204553b86b35f353dcba83",
+    "summary_sha256": "c33533f1d684887c02050d0957de5e5b7eaacc693afdbed50963e1e609dfc065",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "6941ea4af073537d0a70c9ba90c8562ddcbe003e63204553b86b35f353dcba83",
+    "summary_sha256": "c33533f1d684887c02050d0957de5e5b7eaacc693afdbed50963e1e609dfc065",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "B-empty-n0-t0",
+   "class": "B",
+   "trace": "corpus/B/b-empty.kvt",
+   "trace_sha256": "b92680746151a7a1573077eb8e1e5170930b9afded5b0a108dcfb09dc34672af",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "c742e388f00ae9a75ccdff125e7ac8d3474a3ca75e58e68d7ed45ba5b902aa01",
+    "summary_sha256": "29640eeff5cc33f45f2ea668fce1b2906538b0f647d560103745102fbfe4bae8",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "c742e388f00ae9a75ccdff125e7ac8d3474a3ca75e58e68d7ed45ba5b902aa01",
+    "summary_sha256": "29640eeff5cc33f45f2ea668fce1b2906538b0f647d560103745102fbfe4bae8",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "c742e388f00ae9a75ccdff125e7ac8d3474a3ca75e58e68d7ed45ba5b902aa01",
+    "summary_sha256": "29640eeff5cc33f45f2ea668fce1b2906538b0f647d560103745102fbfe4bae8",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-n0-t3",
+   "class": "B",
+   "trace": "corpus/B/b-n0-t3.kvt",
+   "trace_sha256": "8eff3d81ab0aa2c06db003c5d406970d5ff32da6dc378b62b08f5a6be32a9e71",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "8dd353a6773b19579457a9e7e8d2bed487b9a71d1dc842d0f44da1add7fc1809",
+    "summary_sha256": "760b8c59b061002777f1b7bdc77ebd420c1ee0865794b59172dfc13eb47f2d89",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "8dd353a6773b19579457a9e7e8d2bed487b9a71d1dc842d0f44da1add7fc1809",
+    "summary_sha256": "760b8c59b061002777f1b7bdc77ebd420c1ee0865794b59172dfc13eb47f2d89",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "8dd353a6773b19579457a9e7e8d2bed487b9a71d1dc842d0f44da1add7fc1809",
+    "summary_sha256": "760b8c59b061002777f1b7bdc77ebd420c1ee0865794b59172dfc13eb47f2d89",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-n1-t0",
+   "class": "B",
+   "trace": "corpus/B/b-n1-t0.kvt",
+   "trace_sha256": "1cf5d5b5fb4566d2d24964a186e1926abfeee12b76acdb8216f8cb1618a09b22",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "f77f66c5bab1610d29e2716e5e9208149cb296e7a2c19a4de393f40003198021",
+    "summary_sha256": "94e46b9167f0355bcb5b53ecbde3e80bee67e3c8ea34dfe798735103a229fc5e",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "f77f66c5bab1610d29e2716e5e9208149cb296e7a2c19a4de393f40003198021",
+    "summary_sha256": "94e46b9167f0355bcb5b53ecbde3e80bee67e3c8ea34dfe798735103a229fc5e",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "f77f66c5bab1610d29e2716e5e9208149cb296e7a2c19a4de393f40003198021",
+    "summary_sha256": "94e46b9167f0355bcb5b53ecbde3e80bee67e3c8ea34dfe798735103a229fc5e",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-n1-t1",
+   "class": "B",
+   "trace": "corpus/B/b-n1-t1.kvt",
+   "trace_sha256": "57b92e85f999200181d73a5554144cc1bc7ac0d1b19c6e9a7e6dcc1e0af6abb4",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "54d384b3a5c1c31c9e643760184e96db228276c0f5c270fc329a495400bdfa2f",
+    "summary_sha256": "329ea35a8a0fc897fd3a74847498177b787ba1c41790b956ad24acdba4ce7049",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "54d384b3a5c1c31c9e643760184e96db228276c0f5c270fc329a495400bdfa2f",
+    "summary_sha256": "329ea35a8a0fc897fd3a74847498177b787ba1c41790b956ad24acdba4ce7049",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "54d384b3a5c1c31c9e643760184e96db228276c0f5c270fc329a495400bdfa2f",
+    "summary_sha256": "329ea35a8a0fc897fd3a74847498177b787ba1c41790b956ad24acdba4ce7049",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-line-r0",
+   "class": "B",
+   "trace": "corpus/B/b-line.kvt",
+   "trace_sha256": "ba09715e36f89798b13a9372a4031aebac1a54c832c1ef81ca007798b7204841",
+   "settings": {
+    "area": "100x100",
+    "range": "disk",
+    "radius_m": 0,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "979f9628bd1d60f3c66dc58c1b1940aed36e1931ee8bdd9899eeececd246bf20",
+    "summary_sha256": "dd2e8f60489ff984d5b3f626ed44c94893227e4e12b7d74d3a1163db79aede1c",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "979f9628bd1d60f3c66dc58c1b1940aed36e1931ee8bdd9899eeececd246bf20",
+    "summary_sha256": "dd2e8f60489ff984d5b3f626ed44c94893227e4e12b7d74d3a1163db79aede1c",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "979f9628bd1d60f3c66dc58c1b1940aed36e1931ee8bdd9899eeececd246bf20",
+    "summary_sha256": "dd2e8f60489ff984d5b3f626ed44c94893227e4e12b7d74d3a1163db79aede1c",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "B-line-r1",
+   "class": "B",
+   "trace": "corpus/B/b-line.kvt",
+   "trace_sha256": "ba09715e36f89798b13a9372a4031aebac1a54c832c1ef81ca007798b7204841",
+   "settings": {
+    "area": "100x100",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "77a382830ec1cb45924e38b13b9fc0fa4ac580ad7387cef53e08e7925742757f",
+    "summary_sha256": "7cdf7456e4b5f702f31586be1df18dc61646a758895bff5b18a18f72bdb42bc8",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "77a382830ec1cb45924e38b13b9fc0fa4ac580ad7387cef53e08e7925742757f",
+    "summary_sha256": "7cdf7456e4b5f702f31586be1df18dc61646a758895bff5b18a18f72bdb42bc8",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "77a382830ec1cb45924e38b13b9fc0fa4ac580ad7387cef53e08e7925742757f",
+    "summary_sha256": "7cdf7456e4b5f702f31586be1df18dc61646a758895bff5b18a18f72bdb42bc8",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "B-line-r50",
+   "class": "B",
+   "trace": "corpus/B/b-line.kvt",
+   "trace_sha256": "ba09715e36f89798b13a9372a4031aebac1a54c832c1ef81ca007798b7204841",
+   "settings": {
+    "area": "100x100",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "29b9eb23e053f617713a0d42cf4bf24f89111b20e93df74c02527f3a8f59ea2d",
+    "summary_sha256": "0e90825208d43fc6fc3b874b77634e1adfba0eb379fae27714fcfa4b77f117b3",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "29b9eb23e053f617713a0d42cf4bf24f89111b20e93df74c02527f3a8f59ea2d",
+    "summary_sha256": "0e90825208d43fc6fc3b874b77634e1adfba0eb379fae27714fcfa4b77f117b3",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "29b9eb23e053f617713a0d42cf4bf24f89111b20e93df74c02527f3a8f59ea2d",
+    "summary_sha256": "0e90825208d43fc6fc3b874b77634e1adfba0eb379fae27714fcfa4b77f117b3",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "B-boundary-49",
+   "class": "B",
+   "trace": "corpus/B/b-boundary-49.kvt",
+   "trace_sha256": "65ac99ff74ad0ea23aea339e80708c06800f56ded3218d1df57b42022f707c1b",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "6fbefa014ef3ed9c7722fe75833b07e6e601ac094ff0a8ede8f5e70f1b2e933c",
+    "summary_sha256": "4bd2e5f60cc4722851e610390568b5e0cbf80459a265ba847cf3405d1474e852",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "6fbefa014ef3ed9c7722fe75833b07e6e601ac094ff0a8ede8f5e70f1b2e933c",
+    "summary_sha256": "4bd2e5f60cc4722851e610390568b5e0cbf80459a265ba847cf3405d1474e852",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "6fbefa014ef3ed9c7722fe75833b07e6e601ac094ff0a8ede8f5e70f1b2e933c",
+    "summary_sha256": "4bd2e5f60cc4722851e610390568b5e0cbf80459a265ba847cf3405d1474e852",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-coincident-3",
+   "class": "B",
+   "trace": "corpus/B/b-coincident-3.kvt",
+   "trace_sha256": "45627596733bf6ab40c5e427308fb84af3a0f6783d84015078c19119a7d90cb1",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "3765c06ca061c83cb8950b0ad8c8c358d2a7687b672bcd5825080f4416538e0c",
+    "summary_sha256": "073337137811c199f2497bb9a2b756ab959e518ec58c860912b63c8d791b270c",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "3765c06ca061c83cb8950b0ad8c8c358d2a7687b672bcd5825080f4416538e0c",
+    "summary_sha256": "073337137811c199f2497bb9a2b756ab959e518ec58c860912b63c8d791b270c",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "3765c06ca061c83cb8950b0ad8c8c358d2a7687b672bcd5825080f4416538e0c",
+    "summary_sha256": "073337137811c199f2497bb9a2b756ab959e518ec58c860912b63c8d791b270c",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-swapped-ids",
+   "class": "B",
+   "trace": "corpus/B/b-swapped-ids.kvt",
+   "trace_sha256": "2c37d6f7195359c9b0f0ae7a745b582bba536b2b611621916664f2f7a7b48613",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "42d0d6447b8a5c2bfa7ac7ca183dad5d5e1db4b1c58e36c59299475794016141",
+    "summary_sha256": "fdd20f7222d5d09721c68f7920c5b23950ffe666b8fd94c91b60799d905fa2ed",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "42d0d6447b8a5c2bfa7ac7ca183dad5d5e1db4b1c58e36c59299475794016141",
+    "summary_sha256": "fdd20f7222d5d09721c68f7920c5b23950ffe666b8fd94c91b60799d905fa2ed",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "42d0d6447b8a5c2bfa7ac7ca183dad5d5e1db4b1c58e36c59299475794016141",
+    "summary_sha256": "fdd20f7222d5d09721c68f7920c5b23950ffe666b8fd94c91b60799d905fa2ed",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-t2-k2",
+   "class": "B",
+   "trace": "corpus/B/b-t2-k2.kvt",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "e4df362925a824f2a91260864def51fa775260b3ea01e64ccc39c1962081dbb3",
+    "summary_sha256": "83ffa67ae7e0eadc948963188d117126f1ec5418c070b68bb8b0efb74d032786",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "e4df362925a824f2a91260864def51fa775260b3ea01e64ccc39c1962081dbb3",
+    "summary_sha256": "83ffa67ae7e0eadc948963188d117126f1ec5418c070b68bb8b0efb74d032786",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "e4df362925a824f2a91260864def51fa775260b3ea01e64ccc39c1962081dbb3",
+    "summary_sha256": "83ffa67ae7e0eadc948963188d117126f1ec5418c070b68bb8b0efb74d032786",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-strip-5x1",
+   "class": "B",
+   "trace": "corpus/B/b-strip-5x1.kvt",
+   "trace_sha256": "d54dd62d47dce485b149df2a564983c90e38345855fabc63e2398a5c241e51f2",
+   "settings": {
+    "area": "5x1",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "8062e5dba2dbae0394b2035309e09635dc5097c855925bf529432cac7a7a981f",
+    "summary_sha256": "7f064eea07b0de791678cfa304d9a5062aa0422d199f02e0d5511f7139884d3f",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "8062e5dba2dbae0394b2035309e09635dc5097c855925bf529432cac7a7a981f",
+    "summary_sha256": "7f064eea07b0de791678cfa304d9a5062aa0422d199f02e0d5511f7139884d3f",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "8062e5dba2dbae0394b2035309e09635dc5097c855925bf529432cac7a7a981f",
+    "summary_sha256": "7f064eea07b0de791678cfa304d9a5062aa0422d199f02e0d5511f7139884d3f",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-strip-1x5000",
+   "class": "B",
+   "trace": "corpus/B/b-strip-1x5000.kvt",
+   "trace_sha256": "47ea6d4ffe75b9c7d55ecc4cc4273dd79b6949d96b3544d34a3fdd39d4264c2f",
+   "settings": {
+    "area": "1x5000",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "5f141545310f6a0eebac32327942d41f7fea2d32ab57fb80fbea33429f4ee303",
+    "summary_sha256": "643c0f1900f6d79c6e54487e0ecccb9a751d684c88b59158e8ec8849d861af71",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "5f141545310f6a0eebac32327942d41f7fea2d32ab57fb80fbea33429f4ee303",
+    "summary_sha256": "643c0f1900f6d79c6e54487e0ecccb9a751d684c88b59158e8ec8849d861af71",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "5f141545310f6a0eebac32327942d41f7fea2d32ab57fb80fbea33429f4ee303",
+    "summary_sha256": "643c0f1900f6d79c6e54487e0ecccb9a751d684c88b59158e8ec8849d861af71",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "B-radius-0",
+   "class": "B",
+   "trace": "corpus/B/b-anchor-pair.kvt",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 0,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "426718a0e1d3dcfecc38941664bc77a958d2a6738d0485b7d588ff63e2000115",
+    "summary_sha256": "ff868eee7637cbf782bd128c8a5aed466345162d653fc8e133ce2f1446faec3b",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "426718a0e1d3dcfecc38941664bc77a958d2a6738d0485b7d588ff63e2000115",
+    "summary_sha256": "ff868eee7637cbf782bd128c8a5aed466345162d653fc8e133ce2f1446faec3b",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "426718a0e1d3dcfecc38941664bc77a958d2a6738d0485b7d588ff63e2000115",
+    "summary_sha256": "ff868eee7637cbf782bd128c8a5aed466345162d653fc8e133ce2f1446faec3b",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-radius-1",
+   "class": "B",
+   "trace": "corpus/B/b-anchor-pair.kvt",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "fb7e5453626c9427f4f8eb49b45d96d72caabf0f0e45f364b1cae60ca2b757ee",
+    "summary_sha256": "82f56b2a55bcf53a42905995f3c504259e022a1f90d55553b0fe508c0e8d2d1f",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "fb7e5453626c9427f4f8eb49b45d96d72caabf0f0e45f364b1cae60ca2b757ee",
+    "summary_sha256": "82f56b2a55bcf53a42905995f3c504259e022a1f90d55553b0fe508c0e8d2d1f",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "fb7e5453626c9427f4f8eb49b45d96d72caabf0f0e45f364b1cae60ca2b757ee",
+    "summary_sha256": "82f56b2a55bcf53a42905995f3c504259e022a1f90d55553b0fe508c0e8d2d1f",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-radius-w-eq-l",
+   "class": "B",
+   "trace": "corpus/B/b-anchor-pair.kvt",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 10,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "3c764f2373e8d527829b53de656728872ffaf79b6872500c3e10994601b52f98",
+    "summary_sha256": "78619da0d5b6a7c4507d30615f633e2359fb98379e0c3ca84cffb75f71f99980",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "3c764f2373e8d527829b53de656728872ffaf79b6872500c3e10994601b52f98",
+    "summary_sha256": "78619da0d5b6a7c4507d30615f633e2359fb98379e0c3ca84cffb75f71f99980",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "3c764f2373e8d527829b53de656728872ffaf79b6872500c3e10994601b52f98",
+    "summary_sha256": "78619da0d5b6a7c4507d30615f633e2359fb98379e0c3ca84cffb75f71f99980",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-far-edge",
+   "class": "B",
+   "trace": "corpus/B/b-far-edge.kvt",
+   "trace_sha256": "a3529a3946dcff5e630511d822a3090cceed4671e8097763da51d9602a1fdd5f",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "63c63e5327205489cbb0f762465f6ff2cad881350a36bdff3ce77a4edd78dc5f",
+    "summary_sha256": "643e77882b74f621341af2e84ece4e85ad7acaf8f471c3e9c9436634d5031b6a",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "63c63e5327205489cbb0f762465f6ff2cad881350a36bdff3ce77a4edd78dc5f",
+    "summary_sha256": "643e77882b74f621341af2e84ece4e85ad7acaf8f471c3e9c9436634d5031b6a",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "63c63e5327205489cbb0f762465f6ff2cad881350a36bdff3ce77a4edd78dc5f",
+    "summary_sha256": "643e77882b74f621341af2e84ece4e85ad7acaf8f471c3e9c9436634d5031b6a",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-corner",
+   "class": "B",
+   "trace": "corpus/B/b-corner.kvt",
+   "trace_sha256": "49408a550dd03d62a78a19fcefbf199a7cd8b11883363e55d3559b84eaa59b23",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "4af95a5892641cca31625ce65c633a62309a116fde773bb53fc14c9fff25057c",
+    "summary_sha256": "cdfa00969d352546a0cd342b4776d457a43d7a6b30f76eac7161f633bbfcf220",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "4af95a5892641cca31625ce65c633a62309a116fde773bb53fc14c9fff25057c",
+    "summary_sha256": "cdfa00969d352546a0cd342b4776d457a43d7a6b30f76eac7161f633bbfcf220",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "4af95a5892641cca31625ce65c633a62309a116fde773bb53fc14c9fff25057c",
+    "summary_sha256": "cdfa00969d352546a0cd342b4776d457a43d7a6b30f76eac7161f633bbfcf220",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-window-k2",
+   "class": "B",
+   "trace": "corpus/B/b-one-cell-per-step.kvt",
+   "trace_sha256": "102471f60eb015442303dfa31ee128dd49ea3972aa8e4c1112188b558db124de",
+   "settings": {
+    "area": "20x1",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "cbc0ea082b9d0868bcd8c43a53152ce74b5c49e82992010e463d15e2e66e57b1",
+    "summary_sha256": "ca3853418a23a61b36ece16d681a1fd7908b97e87166c45af23e9c40453b61fb",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "cbc0ea082b9d0868bcd8c43a53152ce74b5c49e82992010e463d15e2e66e57b1",
+    "summary_sha256": "ca3853418a23a61b36ece16d681a1fd7908b97e87166c45af23e9c40453b61fb",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "cbc0ea082b9d0868bcd8c43a53152ce74b5c49e82992010e463d15e2e66e57b1",
+    "summary_sha256": "ca3853418a23a61b36ece16d681a1fd7908b97e87166c45af23e9c40453b61fb",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-window-k5",
+   "class": "B",
+   "trace": "corpus/B/b-one-cell-per-step.kvt",
+   "trace_sha256": "102471f60eb015442303dfa31ee128dd49ea3972aa8e4c1112188b558db124de",
+   "settings": {
+    "area": "20x1",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 5
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "245e5fc34aeb221f95a70468e67919488503e36ebe91822a06f4ed2f1910e7ae",
+    "summary_sha256": "d6e8b355915627e5b3b918d387d772fa20c8360b86676768badab8af4015c78e",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "245e5fc34aeb221f95a70468e67919488503e36ebe91822a06f4ed2f1910e7ae",
+    "summary_sha256": "d6e8b355915627e5b3b918d387d772fa20c8360b86676768badab8af4015c78e",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "245e5fc34aeb221f95a70468e67919488503e36ebe91822a06f4ed2f1910e7ae",
+    "summary_sha256": "d6e8b355915627e5b3b918d387d772fa20c8360b86676768badab8af4015c78e",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-diagonal",
+   "class": "B",
+   "trace": "corpus/B/b-diagonal.kvt",
+   "trace_sha256": "a34f943e9e989b0e254ed57fcc7a59b3d10ddd34e22b061f37604fa16843b13c",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "7fbe0009284fbf591fac9839377b1d784ad4336b7463a51236e92a536c171990",
+    "summary_sha256": "8b19aa5118723a3ce1a4743ab8e0b9534c60288edc9063a713751b74e6a77f9a",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "7fbe0009284fbf591fac9839377b1d784ad4336b7463a51236e92a536c171990",
+    "summary_sha256": "8b19aa5118723a3ce1a4743ab8e0b9534c60288edc9063a713751b74e6a77f9a",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "7fbe0009284fbf591fac9839377b1d784ad4336b7463a51236e92a536c171990",
+    "summary_sha256": "8b19aa5118723a3ce1a4743ab8e0b9534c60288edc9063a713751b74e6a77f9a",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-coincident-split",
+   "class": "B",
+   "trace": "corpus/B/b-coincident-split.kvt",
+   "trace_sha256": "3dd40c195b904399e142b94ee81d30f9e08c4283f69a52a5052865c9ffdbba20",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "01d24c9c6a9533be9e72acd5ca043d1a67d7a71a3a97e74bdb064c2317566faa",
+    "summary_sha256": "182831c0d661fb4e06e1c274cc9f64c41c28870ae05da9a9ae45492bc81779ea",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "01d24c9c6a9533be9e72acd5ca043d1a67d7a71a3a97e74bdb064c2317566faa",
+    "summary_sha256": "182831c0d661fb4e06e1c274cc9f64c41c28870ae05da9a9ae45492bc81779ea",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "01d24c9c6a9533be9e72acd5ca043d1a67d7a71a3a97e74bdb064c2317566faa",
+    "summary_sha256": "182831c0d661fb4e06e1c274cc9f64c41c28870ae05da9a9ae45492bc81779ea",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-t3-k3",
+   "class": "B",
+   "trace": "corpus/B/b-t3-k3.kvt",
+   "trace_sha256": "a2ba4f4852264a20c219d3975f0a5a735cae50297b08ab20f02d2159442eaa89",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 3
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "255e020f42c93b36575b2736970f8e3a6ce89d9e6a31542f5ee25fbe554fde0d",
+    "summary_sha256": "a6c17779c29e86429eedf3dd5a4d4b34da2a49a686311002c3503c52b11e18fc",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "255e020f42c93b36575b2736970f8e3a6ce89d9e6a31542f5ee25fbe554fde0d",
+    "summary_sha256": "a6c17779c29e86429eedf3dd5a4d4b34da2a49a686311002c3503c52b11e18fc",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "255e020f42c93b36575b2736970f8e3a6ce89d9e6a31542f5ee25fbe554fde0d",
+    "summary_sha256": "a6c17779c29e86429eedf3dd5a4d4b34da2a49a686311002c3503c52b11e18fc",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-anchor-far-y",
+   "class": "B",
+   "trace": "corpus/B/b-far-y.kvt",
+   "trace_sha256": "7813a9c180951778e8715295bfcdfbd5dbf53cfd1d9772a44370492c4094c9fc",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 2,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "8fb55eb4051d1ed39ca517270162b0cab3a1f483a530a31b9748b454224e2c5d",
+    "summary_sha256": "af1df03beaf99479c25a7c80846522361de8108aeaee86dfb62ce58b20493390",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "8fb55eb4051d1ed39ca517270162b0cab3a1f483a530a31b9748b454224e2c5d",
+    "summary_sha256": "af1df03beaf99479c25a7c80846522361de8108aeaee86dfb62ce58b20493390",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "8fb55eb4051d1ed39ca517270162b0cab3a1f483a530a31b9748b454224e2c5d",
+    "summary_sha256": "af1df03beaf99479c25a7c80846522361de8108aeaee86dfb62ce58b20493390",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "B-radius-gt-min-wl",
+   "class": "B",
+   "trace": "corpus/B/b-anchor-pair.kvt",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 20,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "3b913734b95097b86e1be0b6dcca315c4e11ea0bf246dc7fad04b43df1b917dc",
+    "summary_sha256": "a3479c2ff359e2b32203f969fb34a1bbe092f5d138c4a7439adec9476a93e520",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "3b913734b95097b86e1be0b6dcca315c4e11ea0bf246dc7fad04b43df1b917dc",
+    "summary_sha256": "a3479c2ff359e2b32203f969fb34a1bbe092f5d138c4a7439adec9476a93e520",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "3b913734b95097b86e1be0b6dcca315c4e11ea0bf246dc7fad04b43df1b917dc",
+    "summary_sha256": "a3479c2ff359e2b32203f969fb34a1bbe092f5d138c4a7439adec9476a93e520",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "C-k--1000",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1000
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "91c8df2ccec495b435ec2da738fcf4d3706ad38ed18cafd472facf7bc9c8976c",
+    "summary_sha256": "cf3360b8ae54c11d970d5045b5a0336ed30645cfcdccc5292d581a7e690dfea2",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "91c8df2ccec495b435ec2da738fcf4d3706ad38ed18cafd472facf7bc9c8976c",
+    "summary_sha256": "cf3360b8ae54c11d970d5045b5a0336ed30645cfcdccc5292d581a7e690dfea2",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "91c8df2ccec495b435ec2da738fcf4d3706ad38ed18cafd472facf7bc9c8976c",
+    "summary_sha256": "cf3360b8ae54c11d970d5045b5a0336ed30645cfcdccc5292d581a7e690dfea2",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-k--1",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "fecd0716c8973b5b8a3a1ee6bec7dd1c7af0a64bbbec65a3b98302da81245404",
+    "summary_sha256": "7d468def464be77ed89c5eae1e270a0ba65bff0c0528c78f2f037aa31321f228",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "fecd0716c8973b5b8a3a1ee6bec7dd1c7af0a64bbbec65a3b98302da81245404",
+    "summary_sha256": "7d468def464be77ed89c5eae1e270a0ba65bff0c0528c78f2f037aa31321f228",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "fecd0716c8973b5b8a3a1ee6bec7dd1c7af0a64bbbec65a3b98302da81245404",
+    "summary_sha256": "7d468def464be77ed89c5eae1e270a0ba65bff0c0528c78f2f037aa31321f228",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-k-0",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "6bb98d82b8ec42dd56616a4dffa13a601ad11eff1b3b71563d79153d899a1bbd",
+    "summary_sha256": "e77a42a1aef26e7fd8e27401834996da158deafb2a51797b1f914b8818e237d1",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "6bb98d82b8ec42dd56616a4dffa13a601ad11eff1b3b71563d79153d899a1bbd",
+    "summary_sha256": "e77a42a1aef26e7fd8e27401834996da158deafb2a51797b1f914b8818e237d1",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "6bb98d82b8ec42dd56616a4dffa13a601ad11eff1b3b71563d79153d899a1bbd",
+    "summary_sha256": "e77a42a1aef26e7fd8e27401834996da158deafb2a51797b1f914b8818e237d1",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-k-1",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "1d13fa3e58210eb6233b4c2be2f64e6d538194c36e62ae782d3176d07e313502",
+    "summary_sha256": "0dab747948ce5dd216bb3d3957cc6e06a305838f9fbe8dec0bc671fa9f73a7b2",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "1d13fa3e58210eb6233b4c2be2f64e6d538194c36e62ae782d3176d07e313502",
+    "summary_sha256": "0dab747948ce5dd216bb3d3957cc6e06a305838f9fbe8dec0bc671fa9f73a7b2",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "1d13fa3e58210eb6233b4c2be2f64e6d538194c36e62ae782d3176d07e313502",
+    "summary_sha256": "0dab747948ce5dd216bb3d3957cc6e06a305838f9fbe8dec0bc671fa9f73a7b2",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-k-2",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "4a9f433510a5f13c667d4d08093c866fe064237b45ee33f312c3306807c27025",
+    "summary_sha256": "1ff2888d87c19ed398263a5597d036b4965b624c2e09c3b9eb723133a07753b7",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "4a9f433510a5f13c667d4d08093c866fe064237b45ee33f312c3306807c27025",
+    "summary_sha256": "1ff2888d87c19ed398263a5597d036b4965b624c2e09c3b9eb723133a07753b7",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "4a9f433510a5f13c667d4d08093c866fe064237b45ee33f312c3306807c27025",
+    "summary_sha256": "1ff2888d87c19ed398263a5597d036b4965b624c2e09c3b9eb723133a07753b7",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-k-3",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 3
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "6c0a3277cff5b44d6ffcaedcfc82b39667ede36597d4c76b0c8eb82ebd889564",
+    "summary_sha256": "61a265f8a00e774e928f9bc588cafc73c770e1802a9f94805324a3669d456ec7",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "6c0a3277cff5b44d6ffcaedcfc82b39667ede36597d4c76b0c8eb82ebd889564",
+    "summary_sha256": "61a265f8a00e774e928f9bc588cafc73c770e1802a9f94805324a3669d456ec7",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "6c0a3277cff5b44d6ffcaedcfc82b39667ede36597d4c76b0c8eb82ebd889564",
+    "summary_sha256": "61a265f8a00e774e928f9bc588cafc73c770e1802a9f94805324a3669d456ec7",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-k-599",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 599
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "89b61ee34c788f62f6b06a495b2af270f45327fe0952e3aaf0d91c623e05e869",
+    "summary_sha256": "cebb06f5456eb152ec8140f8e4c80026efbe429e55e9d8df742b04c24ef75ed7",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "89b61ee34c788f62f6b06a495b2af270f45327fe0952e3aaf0d91c623e05e869",
+    "summary_sha256": "cebb06f5456eb152ec8140f8e4c80026efbe429e55e9d8df742b04c24ef75ed7",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "89b61ee34c788f62f6b06a495b2af270f45327fe0952e3aaf0d91c623e05e869",
+    "summary_sha256": "cebb06f5456eb152ec8140f8e4c80026efbe429e55e9d8df742b04c24ef75ed7",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-k-600",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 600
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "1b5ca382d9c79ea01d50fb547a3e7365afaddc31f04a6fef3ea3e1c3cbb0516f",
+    "summary_sha256": "82bbd88a0e3083bb36224cdc76cadabc659b685403e5779cf280c802199790ba",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "1b5ca382d9c79ea01d50fb547a3e7365afaddc31f04a6fef3ea3e1c3cbb0516f",
+    "summary_sha256": "82bbd88a0e3083bb36224cdc76cadabc659b685403e5779cf280c802199790ba",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "1b5ca382d9c79ea01d50fb547a3e7365afaddc31f04a6fef3ea3e1c3cbb0516f",
+    "summary_sha256": "82bbd88a0e3083bb36224cdc76cadabc659b685403e5779cf280c802199790ba",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-k-601",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 601
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E22"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "core: E22: history 601 exceeds duration 600"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "core: E22: invalid run settings"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-r-0",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 0,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "cb69732fbe77ed7797fcd79f9529efebf3cbaff19baf90de83cff442ce6cc883",
+    "summary_sha256": "2d24c588a80aa5c5e5f6067ee3e625172240c103dd1f4741bda5f3817053fad8",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "cb69732fbe77ed7797fcd79f9529efebf3cbaff19baf90de83cff442ce6cc883",
+    "summary_sha256": "2d24c588a80aa5c5e5f6067ee3e625172240c103dd1f4741bda5f3817053fad8",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "cb69732fbe77ed7797fcd79f9529efebf3cbaff19baf90de83cff442ce6cc883",
+    "summary_sha256": "2d24c588a80aa5c5e5f6067ee3e625172240c103dd1f4741bda5f3817053fad8",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-r-1",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "0eadd41379bfbbb46a9c40b7188199511d10c0bdce0ab83f78a076221ab0a0fb",
+    "summary_sha256": "06d8eaba03be6d5185bb126fb11dcd8e436e2b2a730c66cbf9e84b0de0304025",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "0eadd41379bfbbb46a9c40b7188199511d10c0bdce0ab83f78a076221ab0a0fb",
+    "summary_sha256": "06d8eaba03be6d5185bb126fb11dcd8e436e2b2a730c66cbf9e84b0de0304025",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "0eadd41379bfbbb46a9c40b7188199511d10c0bdce0ab83f78a076221ab0a0fb",
+    "summary_sha256": "06d8eaba03be6d5185bb126fb11dcd8e436e2b2a730c66cbf9e84b0de0304025",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-r-5",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 5,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "05d1846f66853ebbdb79241b4cb26bfd02ec49304276ddb6258adf6896fcf7d2",
+    "summary_sha256": "4c9be072a5bf50f599fc245e90cd59a63b7fc9a829d9e51c3e6b103b316c563d",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "05d1846f66853ebbdb79241b4cb26bfd02ec49304276ddb6258adf6896fcf7d2",
+    "summary_sha256": "4c9be072a5bf50f599fc245e90cd59a63b7fc9a829d9e51c3e6b103b316c563d",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "05d1846f66853ebbdb79241b4cb26bfd02ec49304276ddb6258adf6896fcf7d2",
+    "summary_sha256": "4c9be072a5bf50f599fc245e90cd59a63b7fc9a829d9e51c3e6b103b316c563d",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-r-50",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "fecd0716c8973b5b8a3a1ee6bec7dd1c7af0a64bbbec65a3b98302da81245404",
+    "summary_sha256": "7d468def464be77ed89c5eae1e270a0ba65bff0c0528c78f2f037aa31321f228",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "fecd0716c8973b5b8a3a1ee6bec7dd1c7af0a64bbbec65a3b98302da81245404",
+    "summary_sha256": "7d468def464be77ed89c5eae1e270a0ba65bff0c0528c78f2f037aa31321f228",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "fecd0716c8973b5b8a3a1ee6bec7dd1c7af0a64bbbec65a3b98302da81245404",
+    "summary_sha256": "7d468def464be77ed89c5eae1e270a0ba65bff0c0528c78f2f037aa31321f228",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-r-200",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 200,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "51fecdb299d15a2fbc3458f3efc25f37740a210b61e1ab561cd8833cac7344cd",
+    "summary_sha256": "9cc5c263aae344c5364d451dbbfb9a118729de9514b37d3f905fd2a0c88fc804",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "51fecdb299d15a2fbc3458f3efc25f37740a210b61e1ab561cd8833cac7344cd",
+    "summary_sha256": "9cc5c263aae344c5364d451dbbfb9a118729de9514b37d3f905fd2a0c88fc804",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "51fecdb299d15a2fbc3458f3efc25f37740a210b61e1ab561cd8833cac7344cd",
+    "summary_sha256": "9cc5c263aae344c5364d451dbbfb9a118729de9514b37d3f905fd2a0c88fc804",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "C-area-mismatch",
+   "class": "C",
+   "trace": "corpus/A/A-rwp-ref-s42.kvt",
+   "trace_sha256": "0d7a9c87ceec3016562bd929779632b73858b8258bb1b89597c97beaa0781f9a",
+   "settings": {
+    "area": "10x11",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E20"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "core: E20: area 10x11 does not match the trace area 5000x5000"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "core: E20: invalid run settings"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "D-rwp-4000x300",
+   "class": "D",
+   "trace": "corpus/D/D-rwp-4000x300.kvt",
+   "trace_sha256": "fb92ae3d342fbfb4a357182f5cbfbcff2e3e4274aa557c3f16487b4ebe4cbb32",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "6493fe9604c36cafaded1f50b0a06f0b582a58dd594a10833a829f32fb6b83b0",
+    "summary_sha256": "a644da69fd441e07954b65c365b6946baa54784bc5e3649f6bd916fda0b2612c",
+    "files": false
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "6493fe9604c36cafaded1f50b0a06f0b582a58dd594a10833a829f32fb6b83b0",
+    "summary_sha256": "a644da69fd441e07954b65c365b6946baa54784bc5e3649f6bd916fda0b2612c",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "6493fe9604c36cafaded1f50b0a06f0b582a58dd594a10833a829f32fb6b83b0",
+    "summary_sha256": "a644da69fd441e07954b65c365b6946baa54784bc5e3649f6bd916fda0b2612c",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "D-grid10000",
+   "class": "D",
+   "trace": "corpus/D/D-grid10000.kvt",
+   "trace_sha256": "84b75dec530728d7a5d8585f2be815712a14eac07f7c3c1bd0186960c5f9c439",
+   "settings": {
+    "area": "10000x10000",
+    "range": "disk",
+    "radius_m": 2000,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "66dd73538efb5a309d770035bee163ec01a4661278ade092bd58ddd24a2fda96",
+    "summary_sha256": "c60056b3c5b5185f31d0c2cc8e6bd1b29d6014c598814ce6589d2ff50bfe7787",
+    "files": false
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "66dd73538efb5a309d770035bee163ec01a4661278ade092bd58ddd24a2fda96",
+    "summary_sha256": "c60056b3c5b5185f31d0c2cc8e6bd1b29d6014c598814ce6589d2ff50bfe7787",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "66dd73538efb5a309d770035bee163ec01a4661278ade092bd58ddd24a2fda96",
+    "summary_sha256": "c60056b3c5b5185f31d0c2cc8e6bd1b29d6014c598814ce6589d2ff50bfe7787",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "D-n2000-t1",
+   "class": "D",
+   "trace": "corpus/D/D-n2000-t1.kvt",
+   "trace_sha256": "11087d94e5c67888103784cc3a82be2c90ea1eb2a147a0e66d84984d1a8b793a",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "58d48885a209793ffc55cdca96472d3cadfab742866bf2989655f6c6301c3978",
+    "summary_sha256": "9b4dd93a40f858c4f587e5ea6deee69035677e85934b63c05de84e1100cba29a",
+    "files": false
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "58d48885a209793ffc55cdca96472d3cadfab742866bf2989655f6c6301c3978",
+    "summary_sha256": "9b4dd93a40f858c4f587e5ea6deee69035677e85934b63c05de84e1100cba29a",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "58d48885a209793ffc55cdca96472d3cadfab742866bf2989655f6c6301c3978",
+    "summary_sha256": "9b4dd93a40f858c4f587e5ea6deee69035677e85934b63c05de84e1100cba29a",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "D-t5000-k100",
+   "class": "D",
+   "trace": "corpus/D/D-t5000-k100.kvt",
+   "trace_sha256": "c601ea11a75a9d1968bb8426310c72054c49662a18df68aca8d1478df4749a78",
+   "settings": {
+    "area": "5000x5000",
+    "range": "disk",
+    "radius_m": 50,
+    "history": 100
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "9859fce8ba8669e197e949cebee06a963c5c081bc2227e9fed84d32f81d7decc",
+    "summary_sha256": "a130bd995d8e6d60a94fe3ff26770d322b07971c710075b2d88b09f8137b24e9",
+    "files": false
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "9859fce8ba8669e197e949cebee06a963c5c081bc2227e9fed84d32f81d7decc",
+    "summary_sha256": "a130bd995d8e6d60a94fe3ff26770d322b07971c710075b2d88b09f8137b24e9",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "9859fce8ba8669e197e949cebee06a963c5c081bc2227e9fed84d32f81d7decc",
+    "summary_sha256": "a130bd995d8e6d60a94fe3ff26770d322b07971c710075b2d88b09f8137b24e9",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e01-crlf-line4",
+   "class": "E",
+   "trace": "corpus/E/e01-crlf-line4.kvt",
+   "trace_sha256": "38ff7379578701ca77055260175b84a6629869cf0fea3fa75921f6af28bd740e",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E01"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E01 line 4: CR (0x0D)"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E01 line 4: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e02-kvtrace-3",
+   "class": "E",
+   "trace": "corpus/E/e02-kvtrace-3.kvt",
+   "trace_sha256": "6e650e7266ccf12a06994c45ddb20acfa679c9e9ca34d8fcd16720bcbf4545af",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E02"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E02 line 1: line 1 must be 'kvtrace 1' or 'kvtrace 2', was 'kvtrace 3'"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E02 line 1: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e03-unknown-key",
+   "class": "E",
+   "trace": "corpus/E/e03-unknown-key.kvt",
+   "trace_sha256": "5ed067afa7ce70e0f2c7ecfb1ed7617a757b66eb061e53098d7fbb2be5b44a09",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E03"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E03 line 11: metadata key 'zzz' is not allowed in kvtrace 1"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E03 line 11: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e03-out-of-order",
+   "class": "E",
+   "trace": "corpus/E/e03-out-of-order.kvt",
+   "trace_sha256": "0bdf2c5d8c155cb55acc9bcc1e13e2bc4cb14e2f043f6c37f7a72de362653808",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E03"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E03 line 6: metadata key 'dt' is not in ASCII-ascending order"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E03 line 6: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e04-missing-seed",
+   "class": "E",
+   "trace": "corpus/E/e04-missing-seed.kvt",
+   "trace_sha256": "2cd6e082ac30abf837a3d8083093a1a5788e71e864b215864f65b15472e91a32",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E04"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E04 line 10: missing required metadata key 'seed'"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E04 line 10: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e05-dt-2",
+   "class": "E",
+   "trace": "corpus/E/e05-dt-2.kvt",
+   "trace_sha256": "9d460992ffa48f8b5363295e3e578b1a8deb0290513e2134ca89ef53daee56ef",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E05"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E05 line 5: dt must be 1, was '2'"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E05 line 5: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e06-header-names",
+   "class": "E",
+   "trace": "corpus/E/e06-header-names.kvt",
+   "trace_sha256": "7428a80b9f6d8892919d61e0559bf00d3ea774a59414e81f030ab118db845f3f",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E06"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E06 line 11: column header must be 't,id,x_cm,y_cm', was 't,id,x,y'"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E06 line 11: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e07-leading-zero",
+   "class": "E",
+   "trace": "corpus/E/e07-leading-zero.kvt",
+   "trace_sha256": "27e3707a93207bc3842201147b13a3d4649a73d6ab9c523358f4a364d8cd6cfc",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E07"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E07 line 12: not a canonical decimal integer: '0250'"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E07 line 12: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e07-non-digit",
+   "class": "E",
+   "trace": "corpus/E/e07-non-digit.kvt",
+   "trace_sha256": "f2648ce91c5783472ecda3c5a59129c0340e4431561b221fb6d6996cbccab06a",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E07"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E07 line 12: not a canonical decimal integer: '5a0'"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E07 line 12: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e08-duplicate-row",
+   "class": "E",
+   "trace": "corpus/E/e08-duplicate-row.kvt",
+   "trace_sha256": "29b38e28cad8843bf48c73b0fabe5687c7132a648eccad5b482724d13b25d8f7",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E08"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E08 line 13: rows are not in ascending (t, id) order: (1,0) then (1,0)"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E08 line 13: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e08-t-too-big",
+   "class": "E",
+   "trace": "corpus/E/e08-t-too-big.kvt",
+   "trace_sha256": "dc60654192550eeca19105bd10da27772aa990285ece7e47e4a6a3321a9864cc",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E08"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E08 line 13: t=5 is outside 1..3"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E08 line 13: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e09-missing-id-at-time-change",
+   "class": "E",
+   "trace": "corpus/E/e09-missing-id-at-time-change.kvt",
+   "trace_sha256": "5814f6f8fb41b4335269443863696da7d56ca7e49e846254480be82224eb3831",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E09"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E09 line 13: missing row: expected (t=1, id=1), found (t=2, id=0)"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E09 line 13: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e09-skip-id",
+   "class": "E",
+   "trace": "corpus/E/e09-skip-id.kvt",
+   "trace_sha256": "13636e409919e430d9200bef056c95a599bcc05f2d017fdf8c59ef2acd2f5c26",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E09"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E09 line 13: missing row: expected (t=1, id=1), found (t=1, id=2)"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E09 line 13: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e10-id-eq-devices",
+   "class": "E",
+   "trace": "corpus/E/e10-id-eq-devices.kvt",
+   "trace_sha256": "f9f01743aae0be7e797111dc09eefa4d066c2205bff76c2aee08beaab012964e",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E10"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E10 line 15: id 2 >= devices 2"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E10 line 15: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e10-id-huge",
+   "class": "E",
+   "trace": "corpus/E/e10-id-huge.kvt",
+   "trace_sha256": "2ba89df67c013b361ece15b8ad5ad0279a8257dcaff872b84badd5f3b8a7dc52",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E10"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E10 line 12: id 9223372036854775807 >= devices 1"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E10 line 12: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e11-x-too-big",
+   "class": "E",
+   "trace": "corpus/E/e11-x-too-big.kvt",
+   "trace_sha256": "19329b0e53fa4d8afd2f85d2e05412b17f8512fedb9d420223ba6c5f5471c0ff",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E11"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E11 line 12: x_cm=1001, y_cm=550 outside the area (1000 x 1000 cm)"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E11 line 12: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e11-y-too-big",
+   "class": "E",
+   "trace": "corpus/E/e11-y-too-big.kvt",
+   "trace_sha256": "01141e8025aa59dd8e996f23207370cc0d1a9c5b1babe4f9d3a2930b8a69515c",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E11"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E11 line 13: x_cm=300, y_cm=1001 outside the area (1000 x 1000 cm)"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E11 line 13: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "E-e12-extra-row",
+   "class": "E",
+   "trace": "corpus/E/e12-extra-row.kvt",
+   "trace_sha256": "e802f4d746166d31c6e568692d159716e5f673a88485dd704fc131d7bf3b6eee",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E12"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E12 line 14: data continues after the expected last row"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E12 line 14: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "F-example",
+   "class": "F",
+   "trace": "corpus/F/F-example.kvt",
+   "trace_sha256": "f19bb2ff7347e12ad068ce834c76183990acc3db86d1e533dda298453eb1f8f3",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "377f7f6c7f6b7eb01e2f5a0bf15c0aff4a3a6949f87def50b75123bcdf9dd1eb",
+    "summary_sha256": "c71459b5991c30abe8675acfdff24a5f940e32cdb3225db65bfabca120305466",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "377f7f6c7f6b7eb01e2f5a0bf15c0aff4a3a6949f87def50b75123bcdf9dd1eb",
+    "summary_sha256": "c71459b5991c30abe8675acfdff24a5f940e32cdb3225db65bfabca120305466",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 1,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "core: the reach model is not implemented in this build"
+   },
+   "verdict": "notcovered",
+   "note": "not covered by the second engine: core: the reach model is not implemented in this build"
+  },
+  {
+   "case": "F-golden-reach100",
+   "class": "F",
+   "trace": "corpus/F/F-golden-reach100.kvt",
+   "trace_sha256": "73a72d0838e61d2b66ba29edd75c0d86a55c75973a4d61bdbd2f3aab6c835e2a",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "9c703aadbbe7508117d3bafa6fefb27fc5bbd457213264cc98812a30c83e92c6",
+    "summary_sha256": "922a755990c748078155bcb4455921ebb043a3ea650a75c0f18996933b9a4c57",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "9c703aadbbe7508117d3bafa6fefb27fc5bbd457213264cc98812a30c83e92c6",
+    "summary_sha256": "922a755990c748078155bcb4455921ebb043a3ea650a75c0f18996933b9a4c57",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 1,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "core: the reach model is not implemented in this build"
+   },
+   "verdict": "notcovered",
+   "note": "not covered by the second engine: core: the reach model is not implemented in this build"
+  },
+  {
+   "case": "F-reach-150",
+   "class": "F",
+   "trace": "corpus/F/F-reach-150.kvt",
+   "trace_sha256": "9275119db5ad4dd6bb7faea41ece347d183595a6eccab5dfbb8bfb8a89a9aba5",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "8a2534028a68104f78397dca2f0f9645b04417df26bd2e016e65f84f798751a9",
+    "summary_sha256": "b3ad850703fee5cacb899dd67306573095aee67ca88110ab09212ba1f5dca184",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "8a2534028a68104f78397dca2f0f9645b04417df26bd2e016e65f84f798751a9",
+    "summary_sha256": "b3ad850703fee5cacb899dd67306573095aee67ca88110ab09212ba1f5dca184",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 1,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "core: the reach model is not implemented in this build"
+   },
+   "verdict": "notcovered",
+   "note": "not covered by the second engine: core: the reach model is not implemented in this build"
+  },
+  {
+   "case": "F-reach-0",
+   "class": "F",
+   "trace": "corpus/F/F-reach-0.kvt",
+   "trace_sha256": "22a8a81fca934dd61e1334c7fbc0b53124ec36d1e9b62e5eb6e3afa20bd1d911",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "ddaf5c0e9fd2251a6efda897cb27d2a5a90bd9c36869a30b965cb5d07b18a823",
+    "summary_sha256": "6f47b17effa059245c544ee9342ffea3a2b45ac6bf629da0408214b468e4c348",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "ddaf5c0e9fd2251a6efda897cb27d2a5a90bd9c36869a30b965cb5d07b18a823",
+    "summary_sha256": "6f47b17effa059245c544ee9342ffea3a2b45ac6bf629da0408214b468e4c348",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 1,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "core: the reach model is not implemented in this build"
+   },
+   "verdict": "notcovered",
+   "note": "not covered by the second engine: core: the reach model is not implemented in this build"
+  },
+  {
+   "case": "F-example-k1",
+   "class": "F",
+   "trace": "corpus/F/F-example.kvt",
+   "trace_sha256": "f19bb2ff7347e12ad068ce834c76183990acc3db86d1e533dda298453eb1f8f3",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "7245f53d70034b20f5bc4e802bc1a83c757f45c4a217fdf6425afc75d665459a",
+    "summary_sha256": "e56d6ecb74cf2d761f8beedee41f61413ffb9834f889b649ade7769198ec1e43",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "7245f53d70034b20f5bc4e802bc1a83c757f45c4a217fdf6425afc75d665459a",
+    "summary_sha256": "e56d6ecb74cf2d761f8beedee41f61413ffb9834f889b649ade7769198ec1e43",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 1,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "core: the reach model is not implemented in this build"
+   },
+   "verdict": "notcovered",
+   "note": "not covered by the second engine: core: the reach model is not implemented in this build"
+  },
+  {
+   "case": "F-example-k2",
+   "class": "F",
+   "trace": "corpus/F/F-example.kvt",
+   "trace_sha256": "f19bb2ff7347e12ad068ce834c76183990acc3db86d1e533dda298453eb1f8f3",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "f413c4781911f9acec55e702bcce3ba83e529aaa350777135c5e8173ce34b305",
+    "summary_sha256": "01b54f13c81bb24b8324134b6251e39012a7f98c586bc2734b66c3153798a8ef",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "f413c4781911f9acec55e702bcce3ba83e529aaa350777135c5e8173ce34b305",
+    "summary_sha256": "01b54f13c81bb24b8324134b6251e39012a7f98c586bc2734b66c3153798a8ef",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 1,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "core: the reach model is not implemented in this build"
+   },
+   "verdict": "notcovered",
+   "note": "not covered by the second engine: core: the reach model is not implemented in this build"
+  },
+  {
+   "case": "F-reach-e13",
+   "class": "F",
+   "trace": "corpus/F/F-reach-e13.kvt",
+   "trace_sha256": "b60f95ee045841d6850903d855d1ccc244585e8c0865f170607a768316f9e71e",
+   "settings": {
+    "area": "10x10",
+    "range": "reach",
+    "history": -1
+   },
+   "expected": {
+    "kind": "error",
+    "exit": 2,
+    "code": "E13"
+   },
+   "kotlin": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E13 line 13: reach_cm=100000001 > 100000000"
+   },
+   "rattle": {
+    "exit": 2,
+    "series_sha256": "",
+    "summary_sha256": "",
+    "error": "kvtrace: E13 line 13: malformed trace"
+   },
+   "verdict": "agree",
+   "oracle": ""
+  },
+  {
+   "case": "G-golden-k-1",
+   "class": "G",
+   "trace": "golden/trace.kvt",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "fb7e5453626c9427f4f8eb49b45d96d72caabf0f0e45f364b1cae60ca2b757ee",
+    "summary_sha256": "82f56b2a55bcf53a42905995f3c504259e022a1f90d55553b0fe508c0e8d2d1f",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "fb7e5453626c9427f4f8eb49b45d96d72caabf0f0e45f364b1cae60ca2b757ee",
+    "summary_sha256": "82f56b2a55bcf53a42905995f3c504259e022a1f90d55553b0fe508c0e8d2d1f",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "fb7e5453626c9427f4f8eb49b45d96d72caabf0f0e45f364b1cae60ca2b757ee",
+    "summary_sha256": "82f56b2a55bcf53a42905995f3c504259e022a1f90d55553b0fe508c0e8d2d1f",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "G-golden-k1",
+   "class": "G",
+   "trace": "golden/trace.kvt",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "ca7b2280a6087b9ff9f23ca7f4e1f3a9a8bf71299996018475d71e06aed0b0a3",
+    "summary_sha256": "5b171e0d6e2ee7c7d2244087ac0a2f0da8be76d44686fe411d822301051f22de",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "ca7b2280a6087b9ff9f23ca7f4e1f3a9a8bf71299996018475d71e06aed0b0a3",
+    "summary_sha256": "5b171e0d6e2ee7c7d2244087ac0a2f0da8be76d44686fe411d822301051f22de",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "ca7b2280a6087b9ff9f23ca7f4e1f3a9a8bf71299996018475d71e06aed0b0a3",
+    "summary_sha256": "5b171e0d6e2ee7c7d2244087ac0a2f0da8be76d44686fe411d822301051f22de",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "G-golden-k2",
+   "class": "G",
+   "trace": "golden/trace.kvt",
+   "trace_sha256": "508412c019fc9c5af646842c7e18f47bad046f892e505324265979808282f4d9",
+   "settings": {
+    "area": "10x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "e4df362925a824f2a91260864def51fa775260b3ea01e64ccc39c1962081dbb3",
+    "summary_sha256": "83ffa67ae7e0eadc948963188d117126f1ec5418c070b68bb8b0efb74d032786",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "e4df362925a824f2a91260864def51fa775260b3ea01e64ccc39c1962081dbb3",
+    "summary_sha256": "83ffa67ae7e0eadc948963188d117126f1ec5418c070b68bb8b0efb74d032786",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "e4df362925a824f2a91260864def51fa775260b3ea01e64ccc39c1962081dbb3",
+    "summary_sha256": "83ffa67ae7e0eadc948963188d117126f1ec5418c070b68bb8b0efb74d032786",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260101",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260101.kvt",
+   "trace_sha256": "2a7dfa7cb7ef9d26257a4660a7be4231ee90ea917d20927904b619af3f83ea72",
+   "settings": {
+    "area": "1x1",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "3fc9b86e2cf8acd61dd203bdc069a9673f7a7d4322d232dd6742a60d902e213e",
+    "summary_sha256": "96a67558ba3dff8f37c3ad7214b45690f4c8eada434f2cf5b1c42f9f3e7c8321",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "3fc9b86e2cf8acd61dd203bdc069a9673f7a7d4322d232dd6742a60d902e213e",
+    "summary_sha256": "96a67558ba3dff8f37c3ad7214b45690f4c8eada434f2cf5b1c42f9f3e7c8321",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "3fc9b86e2cf8acd61dd203bdc069a9673f7a7d4322d232dd6742a60d902e213e",
+    "summary_sha256": "96a67558ba3dff8f37c3ad7214b45690f4c8eada434f2cf5b1c42f9f3e7c8321",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260102",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260102.kvt",
+   "trace_sha256": "596c031d68839b7e10e42dc6c0e933fa42859ee7dfc7e59adbe33d0dfe608d43",
+   "settings": {
+    "area": "12x10",
+    "range": "disk",
+    "radius_m": 10,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "bd7766eb55aa699b0f10a9ab07dba77c768c54996f1c804905cf4000c697b0e8",
+    "summary_sha256": "c34670bf7aa431f3a3747a13f931bd50a3660344a1de22f27093d8256d4fccfe",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "bd7766eb55aa699b0f10a9ab07dba77c768c54996f1c804905cf4000c697b0e8",
+    "summary_sha256": "c34670bf7aa431f3a3747a13f931bd50a3660344a1de22f27093d8256d4fccfe",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "bd7766eb55aa699b0f10a9ab07dba77c768c54996f1c804905cf4000c697b0e8",
+    "summary_sha256": "c34670bf7aa431f3a3747a13f931bd50a3660344a1de22f27093d8256d4fccfe",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260103",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260103.kvt",
+   "trace_sha256": "4ae6cd42db683dc2cf7c99bbc16fe2d42fb0057ced7a8b3817d26b1bb735bfe2",
+   "settings": {
+    "area": "5x12",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 6
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "2ca9d1fa24013b64746a3d643b893eb5ed067bf9480587ce35e80cd453d005bc",
+    "summary_sha256": "5df35762500acfd2314ab165e1cad245bdf3b76e7b85c9d13a7e711c14f855c3",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "2ca9d1fa24013b64746a3d643b893eb5ed067bf9480587ce35e80cd453d005bc",
+    "summary_sha256": "5df35762500acfd2314ab165e1cad245bdf3b76e7b85c9d13a7e711c14f855c3",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "2ca9d1fa24013b64746a3d643b893eb5ed067bf9480587ce35e80cd453d005bc",
+    "summary_sha256": "5df35762500acfd2314ab165e1cad245bdf3b76e7b85c9d13a7e711c14f855c3",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260104",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260104.kvt",
+   "trace_sha256": "ea9d82592853986a59129a2e21be2756f6da20c1ffa038f24cceddff854ed46b",
+   "settings": {
+    "area": "8x12",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "7821fb68e2f887937897f7597e4a15cab09859adb239b56f0ada3b5365fb53ba",
+    "summary_sha256": "959b6ddbeae6ec63fc8b460147e6db4fc55604595d8b4c9fde405e1252c912f2",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "7821fb68e2f887937897f7597e4a15cab09859adb239b56f0ada3b5365fb53ba",
+    "summary_sha256": "959b6ddbeae6ec63fc8b460147e6db4fc55604595d8b4c9fde405e1252c912f2",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "7821fb68e2f887937897f7597e4a15cab09859adb239b56f0ada3b5365fb53ba",
+    "summary_sha256": "959b6ddbeae6ec63fc8b460147e6db4fc55604595d8b4c9fde405e1252c912f2",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260105",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260105.kvt",
+   "trace_sha256": "7cbed7b824a0e46c5e57ab525b997b3c8e34aadeed01c3d0bbe91dacaadf75d7",
+   "settings": {
+    "area": "12x12",
+    "range": "disk",
+    "radius_m": 14,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "912d0d47c623418f1c21a791fbc2a76f62794a70cedd0c5c30038485ced08c46",
+    "summary_sha256": "aaa2c521cae2b72c0a86dbb7c5c4d94af234bde82f3fa0674d668648e2640657",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "912d0d47c623418f1c21a791fbc2a76f62794a70cedd0c5c30038485ced08c46",
+    "summary_sha256": "aaa2c521cae2b72c0a86dbb7c5c4d94af234bde82f3fa0674d668648e2640657",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "912d0d47c623418f1c21a791fbc2a76f62794a70cedd0c5c30038485ced08c46",
+    "summary_sha256": "aaa2c521cae2b72c0a86dbb7c5c4d94af234bde82f3fa0674d668648e2640657",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260106",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260106.kvt",
+   "trace_sha256": "9d119998fef218a3d91380f7cb9e0115a2de47457115bef75e05a6ea1cb5673d",
+   "settings": {
+    "area": "5x8",
+    "range": "disk",
+    "radius_m": 6,
+    "history": 8
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "543b96fdc9048179d6ddb86f860d72272855dc94a71f14209da610da3fa9d5f7",
+    "summary_sha256": "fc122c0af0b5ccc6f07012a86b11adc508c461a76373a219c063f74bda90c86b",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "543b96fdc9048179d6ddb86f860d72272855dc94a71f14209da610da3fa9d5f7",
+    "summary_sha256": "fc122c0af0b5ccc6f07012a86b11adc508c461a76373a219c063f74bda90c86b",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "543b96fdc9048179d6ddb86f860d72272855dc94a71f14209da610da3fa9d5f7",
+    "summary_sha256": "fc122c0af0b5ccc6f07012a86b11adc508c461a76373a219c063f74bda90c86b",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260107",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260107.kvt",
+   "trace_sha256": "a2ea29672453ee001afbd5aa9a62c4e1e8ddbca15925bba6c005a490148e36e2",
+   "settings": {
+    "area": "10x12",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "4524b56ec479bd296d22db9ed66694056811b5c568e0f9f7abd75e43ed6ad1b4",
+    "summary_sha256": "3562b52c88d939d7d9cd0ba351a4a50ba408aa2b450af53fd3134dabda4a2d40",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "4524b56ec479bd296d22db9ed66694056811b5c568e0f9f7abd75e43ed6ad1b4",
+    "summary_sha256": "3562b52c88d939d7d9cd0ba351a4a50ba408aa2b450af53fd3134dabda4a2d40",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "4524b56ec479bd296d22db9ed66694056811b5c568e0f9f7abd75e43ed6ad1b4",
+    "summary_sha256": "3562b52c88d939d7d9cd0ba351a4a50ba408aa2b450af53fd3134dabda4a2d40",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260108",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260108.kvt",
+   "trace_sha256": "a98e29ea5e501a72a0adb70a29b8b57caf8a137d2b9be645b6b9adc129492014",
+   "settings": {
+    "area": "12x5",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 3
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "51810018af2cdadf583afbbc11712e1aa5124f699a81a7aa8da2098c372bb21b",
+    "summary_sha256": "fa6c7a0042dca732735fb81c6e5cceede8f0a13861214abe3cd1b3806573a2bf",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "51810018af2cdadf583afbbc11712e1aa5124f699a81a7aa8da2098c372bb21b",
+    "summary_sha256": "fa6c7a0042dca732735fb81c6e5cceede8f0a13861214abe3cd1b3806573a2bf",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "51810018af2cdadf583afbbc11712e1aa5124f699a81a7aa8da2098c372bb21b",
+    "summary_sha256": "fa6c7a0042dca732735fb81c6e5cceede8f0a13861214abe3cd1b3806573a2bf",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260109",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260109.kvt",
+   "trace_sha256": "51406ff5687a4e97e943f0b2ad972dc8bb595170b388c5f9d57abe26fe92992a",
+   "settings": {
+    "area": "2x2",
+    "range": "disk",
+    "radius_m": 4,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "b78308aa9b73c164dedcf66f35b7e8b534ff38e2c90924d729891c5d8d9e0509",
+    "summary_sha256": "1a542432d7a141adf07a76f3d8bdb863bdf66093431cf051bf5641380f829941",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "b78308aa9b73c164dedcf66f35b7e8b534ff38e2c90924d729891c5d8d9e0509",
+    "summary_sha256": "1a542432d7a141adf07a76f3d8bdb863bdf66093431cf051bf5641380f829941",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "b78308aa9b73c164dedcf66f35b7e8b534ff38e2c90924d729891c5d8d9e0509",
+    "summary_sha256": "1a542432d7a141adf07a76f3d8bdb863bdf66093431cf051bf5641380f829941",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260110",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260110.kvt",
+   "trace_sha256": "d7d4b255a243d504f6cc22b53ae9277ceec26dd0b5221ce7725795323050971d",
+   "settings": {
+    "area": "1x5",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "6d60c4bcb5185bb742e82034a2c1bafe12c6df13e9b21e6e2f165922925a0fff",
+    "summary_sha256": "0282f0460d68c9e7dbfbdfd85298725ba27a84e13b368dd9d3ef47cd416da5d8",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "6d60c4bcb5185bb742e82034a2c1bafe12c6df13e9b21e6e2f165922925a0fff",
+    "summary_sha256": "0282f0460d68c9e7dbfbdfd85298725ba27a84e13b368dd9d3ef47cd416da5d8",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "6d60c4bcb5185bb742e82034a2c1bafe12c6df13e9b21e6e2f165922925a0fff",
+    "summary_sha256": "0282f0460d68c9e7dbfbdfd85298725ba27a84e13b368dd9d3ef47cd416da5d8",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260111",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260111.kvt",
+   "trace_sha256": "c54212cf9d45c09cfe9c84d261427ae0c85d6b338048c2fb4bfd2dca8dda8d50",
+   "settings": {
+    "area": "5x5",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "0f9f7d41b2a41f702f71d8cbe342d07ddf67aa1e149c5e11530403a755e0b86d",
+    "summary_sha256": "ec47aecf7565ab1db51509e65f3c2d9d178f754e42485721c94253482f3d0c3c",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "0f9f7d41b2a41f702f71d8cbe342d07ddf67aa1e149c5e11530403a755e0b86d",
+    "summary_sha256": "ec47aecf7565ab1db51509e65f3c2d9d178f754e42485721c94253482f3d0c3c",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "0f9f7d41b2a41f702f71d8cbe342d07ddf67aa1e149c5e11530403a755e0b86d",
+    "summary_sha256": "ec47aecf7565ab1db51509e65f3c2d9d178f754e42485721c94253482f3d0c3c",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260112",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260112.kvt",
+   "trace_sha256": "7102a7f4d59ffa67890d3a545ca6dfe15a90758e88b84769a76d11f637b371a3",
+   "settings": {
+    "area": "5x2",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "7054166e9fcbadde45e79a3caff94ec881b328049e676118962de7a846eeaa27",
+    "summary_sha256": "06342f2801303c9ed443c5f7cfa67359b996805d2f9ad874dd239ff265bc3aa7",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "7054166e9fcbadde45e79a3caff94ec881b328049e676118962de7a846eeaa27",
+    "summary_sha256": "06342f2801303c9ed443c5f7cfa67359b996805d2f9ad874dd239ff265bc3aa7",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "7054166e9fcbadde45e79a3caff94ec881b328049e676118962de7a846eeaa27",
+    "summary_sha256": "06342f2801303c9ed443c5f7cfa67359b996805d2f9ad874dd239ff265bc3aa7",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260113",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260113.kvt",
+   "trace_sha256": "bf4b1af92d8226136f4048ae198bdc72e788e1f79e5de50763619784b4a1645d",
+   "settings": {
+    "area": "3x12",
+    "range": "disk",
+    "radius_m": 14,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "2e62bf24cd9d837d674cf96def8b227bb7bcfeda79a7ebb3967d08bc6e4ed0f3",
+    "summary_sha256": "bad4bebb695aa577de74c9e5b013eaa21008527b647e3ef76864ed6f0abcf974",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "2e62bf24cd9d837d674cf96def8b227bb7bcfeda79a7ebb3967d08bc6e4ed0f3",
+    "summary_sha256": "bad4bebb695aa577de74c9e5b013eaa21008527b647e3ef76864ed6f0abcf974",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "2e62bf24cd9d837d674cf96def8b227bb7bcfeda79a7ebb3967d08bc6e4ed0f3",
+    "summary_sha256": "bad4bebb695aa577de74c9e5b013eaa21008527b647e3ef76864ed6f0abcf974",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260114",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260114.kvt",
+   "trace_sha256": "4b49fa325bb6b54ee98fcb233ab7c35833f09ee77afdd485641fec9bdb3c3c8f",
+   "settings": {
+    "area": "8x1",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "84e27b384b4c321f30ffb6e05f42cb33e5e9662d88ecf7bc6f801e55f63f036f",
+    "summary_sha256": "9c160e39c637d09fecb4a15cd577b9b671aac8e6b9e9a68df108cc988d895c2d",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "84e27b384b4c321f30ffb6e05f42cb33e5e9662d88ecf7bc6f801e55f63f036f",
+    "summary_sha256": "9c160e39c637d09fecb4a15cd577b9b671aac8e6b9e9a68df108cc988d895c2d",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "84e27b384b4c321f30ffb6e05f42cb33e5e9662d88ecf7bc6f801e55f63f036f",
+    "summary_sha256": "9c160e39c637d09fecb4a15cd577b9b671aac8e6b9e9a68df108cc988d895c2d",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260115",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260115.kvt",
+   "trace_sha256": "614201185741c36c73855d5fded343d8c41dfa92618fca01db0006242e83f01d",
+   "settings": {
+    "area": "12x2",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 3
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "d35183bfc2d5f6aa74b4069b8e37ed25851e318c09b59c5c49fb99687f0b727a",
+    "summary_sha256": "05a734cf99367575d4343d72ebe542904f9f6a7b45e2f54368393d429adbec5d",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "d35183bfc2d5f6aa74b4069b8e37ed25851e318c09b59c5c49fb99687f0b727a",
+    "summary_sha256": "05a734cf99367575d4343d72ebe542904f9f6a7b45e2f54368393d429adbec5d",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "d35183bfc2d5f6aa74b4069b8e37ed25851e318c09b59c5c49fb99687f0b727a",
+    "summary_sha256": "05a734cf99367575d4343d72ebe542904f9f6a7b45e2f54368393d429adbec5d",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260116",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260116.kvt",
+   "trace_sha256": "61250907042fa11c7cbd06dc9165983af2327e7f8d2817ee8cd921fe550833e1",
+   "settings": {
+    "area": "2x5",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "3bf7354ab5e275e413488e5cf4a3df28ab02da95cf56b2fb95dc30a1aa0aced6",
+    "summary_sha256": "43f98a157da404526537fe4590460d74005b2f60292d3dba1f35611bee5ca5c4",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "3bf7354ab5e275e413488e5cf4a3df28ab02da95cf56b2fb95dc30a1aa0aced6",
+    "summary_sha256": "43f98a157da404526537fe4590460d74005b2f60292d3dba1f35611bee5ca5c4",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "3bf7354ab5e275e413488e5cf4a3df28ab02da95cf56b2fb95dc30a1aa0aced6",
+    "summary_sha256": "43f98a157da404526537fe4590460d74005b2f60292d3dba1f35611bee5ca5c4",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260117",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260117.kvt",
+   "trace_sha256": "46e2a10028b80475d2d89eda48c76979244d78627bbb69b134470e80e4698022",
+   "settings": {
+    "area": "8x12",
+    "range": "disk",
+    "radius_m": 14,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "5232dc76f1d75afa4d7202b8af4724334bcf9a747d8c5c1f797ae81e98c44f9a",
+    "summary_sha256": "f34a22ee9bb2052d785deebdc27a8adb03bc0020c57149afaf0b2c910aea7dfd",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "5232dc76f1d75afa4d7202b8af4724334bcf9a747d8c5c1f797ae81e98c44f9a",
+    "summary_sha256": "f34a22ee9bb2052d785deebdc27a8adb03bc0020c57149afaf0b2c910aea7dfd",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "5232dc76f1d75afa4d7202b8af4724334bcf9a747d8c5c1f797ae81e98c44f9a",
+    "summary_sha256": "f34a22ee9bb2052d785deebdc27a8adb03bc0020c57149afaf0b2c910aea7dfd",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260118",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260118.kvt",
+   "trace_sha256": "cd1127a7bb282c213803a4e0bc5f7450af29c4ca0708535e0bbf90ae4209ee53",
+   "settings": {
+    "area": "5x2",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "2f36ea62aa94604eb92cccba975a82c53a2e8397615b1dc4a565694768cf6c5e",
+    "summary_sha256": "dfb45a7fb71b1fc9597b2f02e86e01afe15315556c19e15999e9bbd629c9365a",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "2f36ea62aa94604eb92cccba975a82c53a2e8397615b1dc4a565694768cf6c5e",
+    "summary_sha256": "dfb45a7fb71b1fc9597b2f02e86e01afe15315556c19e15999e9bbd629c9365a",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "2f36ea62aa94604eb92cccba975a82c53a2e8397615b1dc4a565694768cf6c5e",
+    "summary_sha256": "dfb45a7fb71b1fc9597b2f02e86e01afe15315556c19e15999e9bbd629c9365a",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260119",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260119.kvt",
+   "trace_sha256": "c0d5b2cdd0b8e2e722ade120677e508b942341e8d4441ed8934d8a903ac5b200",
+   "settings": {
+    "area": "5x8",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "7a13116ebabd862e1b6627887180b30e6f0ba9a0fadb5f286cb8d444a31d46e7",
+    "summary_sha256": "9cce99c443437d67d2332d13c465bbe1bdb9dd915d2a0bc7876d1a27beb1482a",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "7a13116ebabd862e1b6627887180b30e6f0ba9a0fadb5f286cb8d444a31d46e7",
+    "summary_sha256": "9cce99c443437d67d2332d13c465bbe1bdb9dd915d2a0bc7876d1a27beb1482a",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "7a13116ebabd862e1b6627887180b30e6f0ba9a0fadb5f286cb8d444a31d46e7",
+    "summary_sha256": "9cce99c443437d67d2332d13c465bbe1bdb9dd915d2a0bc7876d1a27beb1482a",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260120",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260120.kvt",
+   "trace_sha256": "23a99ce3e6a28f454d394820a98c32797abe1b2a2aec44e4b79645b5de33ca38",
+   "settings": {
+    "area": "5x1",
+    "range": "disk",
+    "radius_m": 7,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "2142208caf1670118929b88ca8ba886bc4be3291d6d5fca45d78934df99c1a5b",
+    "summary_sha256": "d896cc6f59c647e9cec6800004c843ce84260c46f5a8e425b857bfc6ae132795",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "2142208caf1670118929b88ca8ba886bc4be3291d6d5fca45d78934df99c1a5b",
+    "summary_sha256": "d896cc6f59c647e9cec6800004c843ce84260c46f5a8e425b857bfc6ae132795",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "2142208caf1670118929b88ca8ba886bc4be3291d6d5fca45d78934df99c1a5b",
+    "summary_sha256": "d896cc6f59c647e9cec6800004c843ce84260c46f5a8e425b857bfc6ae132795",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260121",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260121.kvt",
+   "trace_sha256": "a7da3736ea0b226a14154bcecb9c696a4345e53c2afdc324e14e9a0ea2e3c58e",
+   "settings": {
+    "area": "1x3",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "530eadda919adbb88f6e1e10057226e0f13f0d369022e030a1f3ed3d3b93b025",
+    "summary_sha256": "4134431cb3e6bf55e9c5889a19811b68cabd7a66bc5f49f00c231a0bb55254dc",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "530eadda919adbb88f6e1e10057226e0f13f0d369022e030a1f3ed3d3b93b025",
+    "summary_sha256": "4134431cb3e6bf55e9c5889a19811b68cabd7a66bc5f49f00c231a0bb55254dc",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "530eadda919adbb88f6e1e10057226e0f13f0d369022e030a1f3ed3d3b93b025",
+    "summary_sha256": "4134431cb3e6bf55e9c5889a19811b68cabd7a66bc5f49f00c231a0bb55254dc",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260122",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260122.kvt",
+   "trace_sha256": "ff7ee5386a82e17a0afecd820236aaf51ea6677ceb1d1cfbb462aed3387c3d70",
+   "settings": {
+    "area": "5x12",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "0548492602a374a4c23ae626391706ee64789080d762d07f6ce7ae4ab89c66b5",
+    "summary_sha256": "a9fc4a5647ed1dcc972b53717f28ca13d293cd3df95ecb00da1e3f28f1862d87",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "0548492602a374a4c23ae626391706ee64789080d762d07f6ce7ae4ab89c66b5",
+    "summary_sha256": "a9fc4a5647ed1dcc972b53717f28ca13d293cd3df95ecb00da1e3f28f1862d87",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "0548492602a374a4c23ae626391706ee64789080d762d07f6ce7ae4ab89c66b5",
+    "summary_sha256": "a9fc4a5647ed1dcc972b53717f28ca13d293cd3df95ecb00da1e3f28f1862d87",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260123",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260123.kvt",
+   "trace_sha256": "45e093de37ab887bc8b294d0a45be084c7eaf1d6cd571f9e76191c89c9ab83e4",
+   "settings": {
+    "area": "5x10",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 3
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "2cc1bd1a64650b61b7cc7628e87145684dbcc07a8f3fa39afe769b59da5b921c",
+    "summary_sha256": "de8b18e905f090889791c9821b3b4f264a68c0cab8f611f0949560a0230d0f49",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "2cc1bd1a64650b61b7cc7628e87145684dbcc07a8f3fa39afe769b59da5b921c",
+    "summary_sha256": "de8b18e905f090889791c9821b3b4f264a68c0cab8f611f0949560a0230d0f49",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "2cc1bd1a64650b61b7cc7628e87145684dbcc07a8f3fa39afe769b59da5b921c",
+    "summary_sha256": "de8b18e905f090889791c9821b3b4f264a68c0cab8f611f0949560a0230d0f49",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260124",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260124.kvt",
+   "trace_sha256": "2c9bb794b280e2d57a23b09a9fef65d9faf118c6165cb9d34634621d9a6b58dd",
+   "settings": {
+    "area": "5x8",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "cbe72161194241349b703db59306c39a72995b97f2ea4ac00e8549c7f6de1717",
+    "summary_sha256": "c9b1b5ddadfbf00aa75758548508a229fb9b841a52cdf59a9f2201a9087d6123",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "cbe72161194241349b703db59306c39a72995b97f2ea4ac00e8549c7f6de1717",
+    "summary_sha256": "c9b1b5ddadfbf00aa75758548508a229fb9b841a52cdf59a9f2201a9087d6123",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "cbe72161194241349b703db59306c39a72995b97f2ea4ac00e8549c7f6de1717",
+    "summary_sha256": "c9b1b5ddadfbf00aa75758548508a229fb9b841a52cdf59a9f2201a9087d6123",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260125",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260125.kvt",
+   "trace_sha256": "784207f124b214735d4bb911dc299aa73af48bbd74511d6bb4c7f41b532c5ef6",
+   "settings": {
+    "area": "5x12",
+    "range": "disk",
+    "radius_m": 3,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "4e222b38caa8d717aeca2662e7087d933b2a74621fb71bc9459633d4714d5c66",
+    "summary_sha256": "2c0ec02c44aa00614c8d1360129b3dfae29762132e4bb62b04a4ded07bf10554",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "4e222b38caa8d717aeca2662e7087d933b2a74621fb71bc9459633d4714d5c66",
+    "summary_sha256": "2c0ec02c44aa00614c8d1360129b3dfae29762132e4bb62b04a4ded07bf10554",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "4e222b38caa8d717aeca2662e7087d933b2a74621fb71bc9459633d4714d5c66",
+    "summary_sha256": "2c0ec02c44aa00614c8d1360129b3dfae29762132e4bb62b04a4ded07bf10554",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260126",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260126.kvt",
+   "trace_sha256": "f4b78e1dd03dc0212587b03f0c47a47ca7ea3e1c53ce3cb6fb8a031e4e49f79d",
+   "settings": {
+    "area": "2x10",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 3
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "63cb8d1ef77c58cc27aa3f69b7febe1e9135b8c9ac7c7c4189021514a2ee623c",
+    "summary_sha256": "9bc83782144bea06a89b0b59424c65f5e777668a9086bb2db9dbfd7ffd1d3534",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "63cb8d1ef77c58cc27aa3f69b7febe1e9135b8c9ac7c7c4189021514a2ee623c",
+    "summary_sha256": "9bc83782144bea06a89b0b59424c65f5e777668a9086bb2db9dbfd7ffd1d3534",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "63cb8d1ef77c58cc27aa3f69b7febe1e9135b8c9ac7c7c4189021514a2ee623c",
+    "summary_sha256": "9bc83782144bea06a89b0b59424c65f5e777668a9086bb2db9dbfd7ffd1d3534",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260127",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260127.kvt",
+   "trace_sha256": "7f99e4f1e167a00b0ece84b93abec6d2b9d7d1a024fe892795534822b50d4009",
+   "settings": {
+    "area": "12x5",
+    "range": "disk",
+    "radius_m": 14,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "d0123161176440f0cd1700663a908509816ad4c15be78d994340f450df284f1a",
+    "summary_sha256": "c76b89090f5c0ad5eb33b45ea1ba7d7d2c3dcb4e3beb569b23e986a55bfaf187",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "d0123161176440f0cd1700663a908509816ad4c15be78d994340f450df284f1a",
+    "summary_sha256": "c76b89090f5c0ad5eb33b45ea1ba7d7d2c3dcb4e3beb569b23e986a55bfaf187",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "d0123161176440f0cd1700663a908509816ad4c15be78d994340f450df284f1a",
+    "summary_sha256": "c76b89090f5c0ad5eb33b45ea1ba7d7d2c3dcb4e3beb569b23e986a55bfaf187",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260128",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260128.kvt",
+   "trace_sha256": "3b225cd241ea03751db374e21a353dac53ec132ac4887dc47c56b8730ad90bee",
+   "settings": {
+    "area": "10x5",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "75012281620e1cfa8319f34dbb796d9cbfec9092d55c99aeb2894d8e80209d14",
+    "summary_sha256": "5a56e6a91bf5ab624656b160ad1ea5c63af6b76a758a276120021b2856b6b589",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "75012281620e1cfa8319f34dbb796d9cbfec9092d55c99aeb2894d8e80209d14",
+    "summary_sha256": "5a56e6a91bf5ab624656b160ad1ea5c63af6b76a758a276120021b2856b6b589",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "75012281620e1cfa8319f34dbb796d9cbfec9092d55c99aeb2894d8e80209d14",
+    "summary_sha256": "5a56e6a91bf5ab624656b160ad1ea5c63af6b76a758a276120021b2856b6b589",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260129",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260129.kvt",
+   "trace_sha256": "3affd9d02ccd74e0e20176312db1bd3286e2c41ffb4df11f0460fcc920caa3cf",
+   "settings": {
+    "area": "5x8",
+    "range": "disk",
+    "radius_m": 10,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "b1dd7bdc84df1744a2c01329fafcbd4c9102434e7a802e5411bee5a2bcbdf018",
+    "summary_sha256": "b26332cb065d9bb856d53ea581bdb7b7d1d4188de3ee746d930d9fb7a74de6b8",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "b1dd7bdc84df1744a2c01329fafcbd4c9102434e7a802e5411bee5a2bcbdf018",
+    "summary_sha256": "b26332cb065d9bb856d53ea581bdb7b7d1d4188de3ee746d930d9fb7a74de6b8",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "b1dd7bdc84df1744a2c01329fafcbd4c9102434e7a802e5411bee5a2bcbdf018",
+    "summary_sha256": "b26332cb065d9bb856d53ea581bdb7b7d1d4188de3ee746d930d9fb7a74de6b8",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260130",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260130.kvt",
+   "trace_sha256": "dbeae32aca98ad89e1139eb04c14f687fbd22467b76c20e68fe6b93c3b2e4a0a",
+   "settings": {
+    "area": "10x8",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 4
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "afb4d3ec5847b87e578dfda12ab93233802016326f1cafde6f06c5c2bd59dfdf",
+    "summary_sha256": "7499a231c15ad17e9c0c2cd59103f567c3fc577723a487a7c5567c65893e285d",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "afb4d3ec5847b87e578dfda12ab93233802016326f1cafde6f06c5c2bd59dfdf",
+    "summary_sha256": "7499a231c15ad17e9c0c2cd59103f567c3fc577723a487a7c5567c65893e285d",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "afb4d3ec5847b87e578dfda12ab93233802016326f1cafde6f06c5c2bd59dfdf",
+    "summary_sha256": "7499a231c15ad17e9c0c2cd59103f567c3fc577723a487a7c5567c65893e285d",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260131",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260131.kvt",
+   "trace_sha256": "01684697d523960846211eab0c588b09141a9b237bd40e944e109e6dbbf1bbfa",
+   "settings": {
+    "area": "5x10",
+    "range": "disk",
+    "radius_m": 12,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "9ecbec324a295ae5830c2bdf8db55e778efa3667e11871934f44565d0d1d719e",
+    "summary_sha256": "65fa5808605612201aa499da8a1d9b286d76815f801ea121a6c7b13ed29d1200",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "9ecbec324a295ae5830c2bdf8db55e778efa3667e11871934f44565d0d1d719e",
+    "summary_sha256": "65fa5808605612201aa499da8a1d9b286d76815f801ea121a6c7b13ed29d1200",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "9ecbec324a295ae5830c2bdf8db55e778efa3667e11871934f44565d0d1d719e",
+    "summary_sha256": "65fa5808605612201aa499da8a1d9b286d76815f801ea121a6c7b13ed29d1200",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260132",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260132.kvt",
+   "trace_sha256": "3edfa7f56e7d0096127c7e0d2fabaae6a2d708deb6eec376fa0ff993faa4edef",
+   "settings": {
+    "area": "10x2",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 8
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "908e4df0d601d978f480aa035ae74c00ea6b64a2a37e8b3709af954ce2b2e9da",
+    "summary_sha256": "1558a2a2a2f0d7afde4fa82ac256b8a0a25c0bc1ca000eff984d87d55633dbd7",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "908e4df0d601d978f480aa035ae74c00ea6b64a2a37e8b3709af954ce2b2e9da",
+    "summary_sha256": "1558a2a2a2f0d7afde4fa82ac256b8a0a25c0bc1ca000eff984d87d55633dbd7",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "908e4df0d601d978f480aa035ae74c00ea6b64a2a37e8b3709af954ce2b2e9da",
+    "summary_sha256": "1558a2a2a2f0d7afde4fa82ac256b8a0a25c0bc1ca000eff984d87d55633dbd7",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260133",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260133.kvt",
+   "trace_sha256": "c0b4bb351dcdfb609b6ce46c250087824816838e540440c282990d357f62830d",
+   "settings": {
+    "area": "2x8",
+    "range": "disk",
+    "radius_m": 1,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "11c7783a133447e8c8e9bc19ce1e17027682353be42e01ed76788c7b03e66f27",
+    "summary_sha256": "aab5733b2965db68d7c0b855c3d213c6cc123cf8ae7642f405551b7ab0b6fb3f",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "11c7783a133447e8c8e9bc19ce1e17027682353be42e01ed76788c7b03e66f27",
+    "summary_sha256": "aab5733b2965db68d7c0b855c3d213c6cc123cf8ae7642f405551b7ab0b6fb3f",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "11c7783a133447e8c8e9bc19ce1e17027682353be42e01ed76788c7b03e66f27",
+    "summary_sha256": "aab5733b2965db68d7c0b855c3d213c6cc123cf8ae7642f405551b7ab0b6fb3f",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260134",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260134.kvt",
+   "trace_sha256": "4030a71cd1a95c762d408e489de689a1b24a8ca3fd3b6b6fe9052c8bee2a7859",
+   "settings": {
+    "area": "3x8",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "51f615508b5a6c97acc483e99122a15769c10ba9cf364b57e28a18f43089280d",
+    "summary_sha256": "ac4eab8efa65dc7eca2bb119ccde929633e5a20de9d8eeca6ca6202fe157fdcb",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "51f615508b5a6c97acc483e99122a15769c10ba9cf364b57e28a18f43089280d",
+    "summary_sha256": "ac4eab8efa65dc7eca2bb119ccde929633e5a20de9d8eeca6ca6202fe157fdcb",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "51f615508b5a6c97acc483e99122a15769c10ba9cf364b57e28a18f43089280d",
+    "summary_sha256": "ac4eab8efa65dc7eca2bb119ccde929633e5a20de9d8eeca6ca6202fe157fdcb",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260135",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260135.kvt",
+   "trace_sha256": "6914b8ea595eda228139de7acd87e7efadbc4da53ad46c79ce9c28f4a38c418b",
+   "settings": {
+    "area": "3x3",
+    "range": "disk",
+    "radius_m": 4,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "5a7544d502f8e54b748beeaa8326671e59c6c8c8356a0425c4bd9c9428382f4b",
+    "summary_sha256": "5c49c95fd96eee2f73fc393c15fe9d398661b9e5836f4d0cbc79ff7e9c7cd3fb",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "5a7544d502f8e54b748beeaa8326671e59c6c8c8356a0425c4bd9c9428382f4b",
+    "summary_sha256": "5c49c95fd96eee2f73fc393c15fe9d398661b9e5836f4d0cbc79ff7e9c7cd3fb",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "5a7544d502f8e54b748beeaa8326671e59c6c8c8356a0425c4bd9c9428382f4b",
+    "summary_sha256": "5c49c95fd96eee2f73fc393c15fe9d398661b9e5836f4d0cbc79ff7e9c7cd3fb",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260136",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260136.kvt",
+   "trace_sha256": "eb5b5ecf43af8653ff1fd03f688a356c2b456e336fbaa639abf734159df040f3",
+   "settings": {
+    "area": "10x3",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "338de8ea9a66365a392df9c7602057cadd9d2a3d2842d718537163f802a31f1c",
+    "summary_sha256": "d46b2f7f57c4968cdd1461156f65269f339efb7bb2f87ce915e3807da49a7e49",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "338de8ea9a66365a392df9c7602057cadd9d2a3d2842d718537163f802a31f1c",
+    "summary_sha256": "d46b2f7f57c4968cdd1461156f65269f339efb7bb2f87ce915e3807da49a7e49",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "338de8ea9a66365a392df9c7602057cadd9d2a3d2842d718537163f802a31f1c",
+    "summary_sha256": "d46b2f7f57c4968cdd1461156f65269f339efb7bb2f87ce915e3807da49a7e49",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260137",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260137.kvt",
+   "trace_sha256": "4c8fe17862d05092f1d584fd28383a204bf4be69e39fea77a64a1669b9cc7c69",
+   "settings": {
+    "area": "1x3",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "4c453bcf8b51e3846a0ad7a4fd29a92f6aebc5f4933396ffc6481c5b536356d0",
+    "summary_sha256": "8293c85dab641dc6a05b14f70c6663d9b5e114fe86698c4a2dff31255f868f19",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "4c453bcf8b51e3846a0ad7a4fd29a92f6aebc5f4933396ffc6481c5b536356d0",
+    "summary_sha256": "8293c85dab641dc6a05b14f70c6663d9b5e114fe86698c4a2dff31255f868f19",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "4c453bcf8b51e3846a0ad7a4fd29a92f6aebc5f4933396ffc6481c5b536356d0",
+    "summary_sha256": "8293c85dab641dc6a05b14f70c6663d9b5e114fe86698c4a2dff31255f868f19",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260138",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260138.kvt",
+   "trace_sha256": "2de60226d848bd38247f1beab1dafae4854b21e840629a1c64a8f6737cb3663b",
+   "settings": {
+    "area": "12x2",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "e8a7fd58f647fca8854db0b9b359b304b471256f189de3ce961f86a92eca6db5",
+    "summary_sha256": "8b9ec0a4e2d5c61f44a83669ab29412ebd60108650cf83ced3868bd885b73de5",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "e8a7fd58f647fca8854db0b9b359b304b471256f189de3ce961f86a92eca6db5",
+    "summary_sha256": "8b9ec0a4e2d5c61f44a83669ab29412ebd60108650cf83ced3868bd885b73de5",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "e8a7fd58f647fca8854db0b9b359b304b471256f189de3ce961f86a92eca6db5",
+    "summary_sha256": "8b9ec0a4e2d5c61f44a83669ab29412ebd60108650cf83ced3868bd885b73de5",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260139",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260139.kvt",
+   "trace_sha256": "d5ece9dcb657144786ab1b080a22fccb61cd4c38e4dc164b861abe83733c75b9",
+   "settings": {
+    "area": "1x3",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "20f3e24f3b6a1462afbb287b730383e796f663cf7218c1b174369832ebf82b9c",
+    "summary_sha256": "2ba802828bc7b2e90229f97edb597049ce7bfc2c2b9363ae1eacc94ecee46da9",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "20f3e24f3b6a1462afbb287b730383e796f663cf7218c1b174369832ebf82b9c",
+    "summary_sha256": "2ba802828bc7b2e90229f97edb597049ce7bfc2c2b9363ae1eacc94ecee46da9",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "20f3e24f3b6a1462afbb287b730383e796f663cf7218c1b174369832ebf82b9c",
+    "summary_sha256": "2ba802828bc7b2e90229f97edb597049ce7bfc2c2b9363ae1eacc94ecee46da9",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260140",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260140.kvt",
+   "trace_sha256": "132b85aaecb3a36ee2cef2d6c5b2633b43f769661c698e794864076cd777ccc9",
+   "settings": {
+    "area": "3x3",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "187687a7d4792f294d0635b3716714bff3c3c52866fc2f8e00eedd4aaf044390",
+    "summary_sha256": "405dc3e761cd5ba7199d49f42b28c5502457a1265bf61eecf25381ff4a32bc43",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "187687a7d4792f294d0635b3716714bff3c3c52866fc2f8e00eedd4aaf044390",
+    "summary_sha256": "405dc3e761cd5ba7199d49f42b28c5502457a1265bf61eecf25381ff4a32bc43",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "187687a7d4792f294d0635b3716714bff3c3c52866fc2f8e00eedd4aaf044390",
+    "summary_sha256": "405dc3e761cd5ba7199d49f42b28c5502457a1265bf61eecf25381ff4a32bc43",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260141",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260141.kvt",
+   "trace_sha256": "f69b6f3fcc4e096688497d770b1c9687df51b8f634e75fecc50ea7b6ace06bb2",
+   "settings": {
+    "area": "2x12",
+    "range": "disk",
+    "radius_m": 5,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "37bf9ce423fb28996f054605e58b97e020212c65d511b6314a8b378448f5e10f",
+    "summary_sha256": "4a0e10fc3f50efc593ad580e1be7e20760e97ac9f3495da3de985b7aee1aa511",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "37bf9ce423fb28996f054605e58b97e020212c65d511b6314a8b378448f5e10f",
+    "summary_sha256": "4a0e10fc3f50efc593ad580e1be7e20760e97ac9f3495da3de985b7aee1aa511",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "37bf9ce423fb28996f054605e58b97e020212c65d511b6314a8b378448f5e10f",
+    "summary_sha256": "4a0e10fc3f50efc593ad580e1be7e20760e97ac9f3495da3de985b7aee1aa511",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260142",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260142.kvt",
+   "trace_sha256": "79ee05a6be24518e7eb41ae345d34aab2731ba7906ad8ba7e609823e3b55590b",
+   "settings": {
+    "area": "10x1",
+    "range": "disk",
+    "radius_m": 12,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "0e3cf333057b276072898f66aa2b010097651d8d2c7451b40b93abf0cbdad34c",
+    "summary_sha256": "b8b96bba63d0bb34f9243ac5bdb3bf81e5636b0750f193b04da7192e12230e21",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "0e3cf333057b276072898f66aa2b010097651d8d2c7451b40b93abf0cbdad34c",
+    "summary_sha256": "b8b96bba63d0bb34f9243ac5bdb3bf81e5636b0750f193b04da7192e12230e21",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "0e3cf333057b276072898f66aa2b010097651d8d2c7451b40b93abf0cbdad34c",
+    "summary_sha256": "b8b96bba63d0bb34f9243ac5bdb3bf81e5636b0750f193b04da7192e12230e21",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260143",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260143.kvt",
+   "trace_sha256": "b7050736f857777c87239271c38ab22ec0552e51f095be35039de82ad04e3214",
+   "settings": {
+    "area": "5x10",
+    "range": "disk",
+    "radius_m": 0,
+    "history": 5
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "46f4f5791b03b4d5240aa2012f6b97d3492827b396e48875b17f78bae65b0497",
+    "summary_sha256": "48d4346eb9468b4b82e56f4060e71050d7e5a6cb6517590dd3f903c37cad084f",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "46f4f5791b03b4d5240aa2012f6b97d3492827b396e48875b17f78bae65b0497",
+    "summary_sha256": "48d4346eb9468b4b82e56f4060e71050d7e5a6cb6517590dd3f903c37cad084f",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "46f4f5791b03b4d5240aa2012f6b97d3492827b396e48875b17f78bae65b0497",
+    "summary_sha256": "48d4346eb9468b4b82e56f4060e71050d7e5a6cb6517590dd3f903c37cad084f",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260144",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260144.kvt",
+   "trace_sha256": "bb60c8a83475a518d37703e123f27ec80eae7970301e492cb937355b9336a385",
+   "settings": {
+    "area": "8x12",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 3
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "b19ff0d458406d4e53b59e0133a84990e8427602934c04683ac534b4fbac1a02",
+    "summary_sha256": "d7c9c29a0e702a24c260063f82b54227b7a7318326cebe78dccbd2a5a2326671",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "b19ff0d458406d4e53b59e0133a84990e8427602934c04683ac534b4fbac1a02",
+    "summary_sha256": "d7c9c29a0e702a24c260063f82b54227b7a7318326cebe78dccbd2a5a2326671",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "b19ff0d458406d4e53b59e0133a84990e8427602934c04683ac534b4fbac1a02",
+    "summary_sha256": "d7c9c29a0e702a24c260063f82b54227b7a7318326cebe78dccbd2a5a2326671",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260145",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260145.kvt",
+   "trace_sha256": "d5e91b55b4e19d1b77585468d574841a5df4789f67239fa4443b86be18c84433",
+   "settings": {
+    "area": "10x1",
+    "range": "disk",
+    "radius_m": 12,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "86e5a150350d40d1aa10920d0ca4d20127f86748dfee0906bdc39daca3f364af",
+    "summary_sha256": "b0d6321a99db2f5ea81379a03207fd16d49e20979387802ca520a5ee075e36b1",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "86e5a150350d40d1aa10920d0ca4d20127f86748dfee0906bdc39daca3f364af",
+    "summary_sha256": "b0d6321a99db2f5ea81379a03207fd16d49e20979387802ca520a5ee075e36b1",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "86e5a150350d40d1aa10920d0ca4d20127f86748dfee0906bdc39daca3f364af",
+    "summary_sha256": "b0d6321a99db2f5ea81379a03207fd16d49e20979387802ca520a5ee075e36b1",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260146",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260146.kvt",
+   "trace_sha256": "2ffdfd63d2f8a98aef02a00835e6d9c93a2922bfb24ca75d3e0d501ca6154f7c",
+   "settings": {
+    "area": "2x1",
+    "range": "disk",
+    "radius_m": 2,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "03c9bddf8b11418f890021976a1a22c4a488cde72a15dfe4e8bac00d390f9a9d",
+    "summary_sha256": "01382ec25de5bc3c96f1b319d5e934cf957741881d1d00f8a7f8ed788a1f2600",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "03c9bddf8b11418f890021976a1a22c4a488cde72a15dfe4e8bac00d390f9a9d",
+    "summary_sha256": "01382ec25de5bc3c96f1b319d5e934cf957741881d1d00f8a7f8ed788a1f2600",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "03c9bddf8b11418f890021976a1a22c4a488cde72a15dfe4e8bac00d390f9a9d",
+    "summary_sha256": "01382ec25de5bc3c96f1b319d5e934cf957741881d1d00f8a7f8ed788a1f2600",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260147",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260147.kvt",
+   "trace_sha256": "7187a39f3899c729fc66343b1db3ce4995995377117650c0f22d2280ff1a3c17",
+   "settings": {
+    "area": "3x5",
+    "range": "disk",
+    "radius_m": 3,
+    "history": 2
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "0a41487c2fe6e2f0392f126ca512f69f89c89f1ac20ec3605302559beec86c66",
+    "summary_sha256": "e6f2b5717aad964518df147d07d7e9542c7407b3a0de3cc2b7d223a7c448110c",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "0a41487c2fe6e2f0392f126ca512f69f89c89f1ac20ec3605302559beec86c66",
+    "summary_sha256": "e6f2b5717aad964518df147d07d7e9542c7407b3a0de3cc2b7d223a7c448110c",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "0a41487c2fe6e2f0392f126ca512f69f89c89f1ac20ec3605302559beec86c66",
+    "summary_sha256": "e6f2b5717aad964518df147d07d7e9542c7407b3a0de3cc2b7d223a7c448110c",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260148",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260148.kvt",
+   "trace_sha256": "ac8ae2686d4c53f4e110ee475a00cad763f496b27a056eb41db143b2cc94569c",
+   "settings": {
+    "area": "8x5",
+    "range": "disk",
+    "radius_m": 1,
+    "history": 1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "1efdc4c1cd1c9e276f7dc54c38fcd697d6e2f95957dbe545d87e2aff8757d567",
+    "summary_sha256": "1e49c0bfa061c92465ef2cdd826e673f3c3db0cf063096aabf60e239632b2dba",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "1efdc4c1cd1c9e276f7dc54c38fcd697d6e2f95957dbe545d87e2aff8757d567",
+    "summary_sha256": "1e49c0bfa061c92465ef2cdd826e673f3c3db0cf063096aabf60e239632b2dba",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "1efdc4c1cd1c9e276f7dc54c38fcd697d6e2f95957dbe545d87e2aff8757d567",
+    "summary_sha256": "1e49c0bfa061c92465ef2cdd826e673f3c3db0cf063096aabf60e239632b2dba",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260149",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260149.kvt",
+   "trace_sha256": "74e06c099d45796eff4fae069a84348037180570a6fcc467bb9fd1b9869e476d",
+   "settings": {
+    "area": "1x5",
+    "range": "disk",
+    "radius_m": 7,
+    "history": 0
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "b08f6cfd7c8089a407407726130c078eefae077f0ebad9cd584949a4a979afa9",
+    "summary_sha256": "7a949f4c3a3da2c22b211d413f15b98ed2a49dd296448b30dae3a49cc1bde52e",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "b08f6cfd7c8089a407407726130c078eefae077f0ebad9cd584949a4a979afa9",
+    "summary_sha256": "7a949f4c3a3da2c22b211d413f15b98ed2a49dd296448b30dae3a49cc1bde52e",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "b08f6cfd7c8089a407407726130c078eefae077f0ebad9cd584949a4a979afa9",
+    "summary_sha256": "7a949f4c3a3da2c22b211d413f15b98ed2a49dd296448b30dae3a49cc1bde52e",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  },
+  {
+   "case": "R-uniform-s20260150",
+   "class": "R",
+   "trace": "corpus/R/R-uniform-s20260150.kvt",
+   "trace_sha256": "691bfd664a4a1a02b5ddf266dbc56978ba2dc646504b3826944a6a3c072be384",
+   "settings": {
+    "area": "5x1",
+    "range": "disk",
+    "radius_m": 0,
+    "history": -1
+   },
+   "expected": {
+    "kind": "ok",
+    "series_sha256": "3563ef4f1609911510b104eb8e5dc346021504bf396235551d72995ed0639c86",
+    "summary_sha256": "d8cd05d84fe81988b2a3b05da0495ea19ff868076e6cdfc79cc31e62e4d8bfc0",
+    "files": true
+   },
+   "kotlin": {
+    "exit": 0,
+    "series_sha256": "3563ef4f1609911510b104eb8e5dc346021504bf396235551d72995ed0639c86",
+    "summary_sha256": "d8cd05d84fe81988b2a3b05da0495ea19ff868076e6cdfc79cc31e62e4d8bfc0",
+    "error": ""
+   },
+   "rattle": {
+    "exit": 0,
+    "series_sha256": "3563ef4f1609911510b104eb8e5dc346021504bf396235551d72995ed0639c86",
+    "summary_sha256": "d8cd05d84fe81988b2a3b05da0495ea19ff868076e6cdfc79cc31e62e4d8bfc0",
+    "error": ""
+   },
+   "verdict": "agree",
+   "oracle": "agree"
+  }
+ ]
+}

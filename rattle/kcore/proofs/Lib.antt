@@ -1,0 +1,843 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub mod History
+pub mod Metrics
+pub mod Parse
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.List use elements
+from Rattle.core.specs.Lemmas.Numbers.Decimal use last_digit
+from Rattle.core.specs.Numbers.Decimal use of_natural, digit
+from Rattle.kcore.crate.needs use emit-dec-returns-goal, emit-areaLine-returns-goal,
+    emit-emitSeries-loop-i-init-goal, emit-emitSeries-loop-i-preserved-goal, emit-emitSeries-returns-goal,
+    emit-emitSummary-returns-goal, emit-emitSummary-returns-clause-unnamed-2-goal
+from std.List use append_assoc, append-nil
+from Rattle.kcore.specs.Emit use putRows, putRow, seriesPrefix, summaryPrefix, putArea, renderSummary, unionName, windowMeanName
+from Rattle.kcore.specs.ParseLemmas use posbnd-nil, posbnd-push, blk-set, blk-set-ne,
+    blk-append-nil, blk-append-nil-end, blk-append-end, blk-of-elem, mul-sub-one
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, leb, ltb, true, [], ℕ, refl, inl, inr, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌,
+    ◌++◌, ◌↔◌, ◌⊎◌, ◌&&◌, ◌||◌, ◌≢◌, ◌/◌, ◌%◌, eqb, not, length, take, drop
+from std.Path use ap, sym, subst, ◌∙◌
+from std.Option use some, none, some-injective
+from std.Logic use inl, inr
+from native.List use get_elem?, set, length-set, get_or, get_elem?-eq-get_or, take_of_length-le, take-suc
+from native.Nat use mul-le-mul, mul-le-mul_right
+from std.List use Mem
+from Rattle.kcore.specs.Lemmas use div100-le, countG-zero, sumf-zeros, covPre-lo, covPre-succ-no,
+    covPre-succ-at, covPre-succ-ne, covPre-succ-at-diag, covPre-succ-already, countG-rem-cell,
+    countG-add-cell, at-set-inv, or-true, rem-agree-ne, boxhi-left, boxhi-right, covPre-step,
+    covPre-hi
+from native.Nat use le_refl, le_trans
+from native.Bool use eqb-eq-true_iff, ltb-eq-true_iff, ltb-eq-false_iff, leb-eq-true_iff, eqb-eq-false_iff
+from std.Bool use and-eq-true_iff, or-eq-true_iff
+use Rattle.kcore.specs as specs
+from Rattle.kcore.specs.Lemmas use
+    sumf-cong, sumf-split, sumf-ge, sumf-one, cnt-cong, cnt-alltrue, cnt-zero, cnt-le, cnt-pos,
+    cnt-add-one, countG-cong, countG-pos, countG-add, countG-rem, eta, bool-false, bool-cases,
+    bool-ext, or-assoc, ltb-suc, inPre-succ, covPre-succ, df-of-lt, df-of-ge, sq-le, sq-lt2,
+    sq-le-inv, scan-bound, inDisk-box, anyPos-append, anyPos-sing, anyPos-snoc, at-set-ne,
+    at-set-same, bt-set-same, bt-set-ne, index-inj, or-elim, or-true-left, inPre-lo, inPre-hi,
+    inPre-step, covK-succ, covK-all, at-of-get_elem, bt-of-get_elem, cond-eq-true, idx-lt, cond-le, inPre-diag, or-false, cond-ne-t, countG-le, mem-at, sumf-le, ltb-self, eqb-self
+from std.Option use some-injective
+from Rattle.kcore.crate.needs use mark_time-in_bounds-value-3-goal, mark_time-loop-k-init-goal, mark_time-overflow_sub-deref_mut-goal,
+    mark_time-in_bounds-value-4-goal, mark_time-overflow_add-deref_mut-goal, mark_time-ind-requires-goal,
+    mark_time-loop-i-init-goal, mark_time-loop-j-init-goal, mark_time-loop-j-preserved-goal,
+    mark_time-loop-i-preserved-goal, mark_time-loop-k-preserved-goal, mark_time-returns-goal
+
+pub ruleset default_tactic = (auto, elements, posbnd-nil, posbnd-push, blk-set, blk-set-ne,
+    blk-append-nil, blk-append-nil-end, blk-append-end, blk-of-elem, mul-sub-one, last_digit)
+
+-- the rows after one more
+pub putRows-append-one : (rows : List (ℕ × ℕ × ℕ)) (row : ℕ × ℕ × ℕ)
+    → putRows (rows ++ [ row ]) ≡ putRows rows ++ putRow row
+putRows-append-one [] row = grind only (append-nil)
+putRows-append-one (a ∷ rest) row = grind only (append_assoc, putRows-append-one rest row)
+
+pub emit-emitSeries-loop-i-preserved {𝓁} : emit-emitSeries-loop-i-preserved-goal {𝓁}
+emit-emitSeries-loop-i-preserved known =
+  let s : List (ℕ × ℕ × ℕ) = known.args.o.now.series in
+  let i : ℕ = known.loop-i.i in
+  let row : ℕ × ℕ × ℕ = known.element-value.value in
+  let pre : List ℕ = seriesPrefix known.args.o.now.areaW known.args.o.now.areaL
+      known.args.o.now.radiusM known.args.o.now.history known.args.sha.now in
+  let h : i < length s = omega only (known.loop-i-test.is, known.len.ensures.value) in
+  let ds : known.deref-row.result.now ≡ s = known.deref-row.ensures.value in
+  let e : get_elem? s i ≡ some row =
+      subst (λ x. get_elem? x i ≡ some row) ds known.element-value.is in
+  let g : get_or s i row ≡ row =
+      sym (some-injective row (get_or s i row) ((sym e) ∙ get_elem?-eq-get_or s row h)) in
+  let ts : take (suc i) s ≡ take i s ++ [ row ] = rw (sym g) (take-suc s i row h) in
+  let step : putRows (take (suc i) s) ≡ putRows (take i s) ++ putRow row =
+      rw ts (putRows-append-one (take i s) row) in
+  let d2 : known.deref-2.result.now ≡ of_natural row.0 =
+      known.deref-2.ensures.value ∙ known.dec.ensures.value in
+  let d3 : known.deref-3.result.now ≡ of_natural row.1 =
+      known.deref-3.ensures.value ∙ known.dec-2.ensures.value in
+  let d4 : known.deref-4.result.now ≡ of_natural row.2 =
+      known.deref-4.ensures.value ∙ known.dec-3.ensures.value in
+  let c1 : known.borrow-extend_from_bytes.new ≡ known.loop-i.out ++ known.deref-2.result.now =
+      known.extend_from_bytes.ensures.value in
+  let c2 : known.borrow-put-3.new ≡ (known.loop-i.out ++ known.deref-2.result.now) ++ [ 44 ] =
+      known.put-3.ensures.value ∙ ap (λ x. x ++ [ 44 ]) c1 in
+  let c3 : known.borrow-extend_from_bytes-2.new
+      ≡ ((known.loop-i.out ++ known.deref-2.result.now) ++ [ 44 ]) ++ known.deref-3.result.now =
+      known.extend_from_bytes-2.ensures.value ∙ ap (λ x. x ++ known.deref-3.result.now) c2 in
+  let c4 : known.borrow-put-4.new
+      ≡ (((known.loop-i.out ++ known.deref-2.result.now) ++ [ 44 ])
+            ++ known.deref-3.result.now) ++ [ 44 ] =
+      known.put-4.ensures.value ∙ ap (λ x. x ++ [ 44 ]) c3 in
+  let c5 : known.borrow-extend_from_bytes-3.new
+      ≡ ((((known.loop-i.out ++ known.deref-2.result.now) ++ [ 44 ])
+            ++ known.deref-3.result.now) ++ [ 44 ]) ++ known.deref-4.result.now =
+      known.extend_from_bytes-3.ensures.value ∙ ap (λ x. x ++ known.deref-4.result.now) c4 in
+  let c6 : known.borrow-put-5.new
+      ≡ (((((known.loop-i.out ++ known.deref-2.result.now) ++ [ 44 ])
+            ++ known.deref-3.result.now) ++ [ 44 ]) ++ known.deref-4.result.now) ++ [ 10 ] =
+      known.put-5.ensures.value ∙ ap (λ x. x ++ [ 10 ]) c5 in
+  let body : known.borrow-put-5.new ≡ known.loop-i.out ++ putRow row =
+      c6 ∙ grind only (append_assoc, append-nil, d2, d3, d4) in
+  let inv : known.borrow-put-5.new ≡ (pre ++ putRows (take i s)) ++ putRow row =
+      subst (λ x. known.borrow-put-5.new ≡ x ++ putRow row) known.loop-i.invariant body in
+  let asso : (pre ++ putRows (take i s)) ++ putRow row
+      ≡ pre ++ (putRows (take i s) ++ putRow row) =
+      append_assoc pre (putRows (take i s)) (putRow row) in
+  let fin : known.borrow-put-5.new ≡ pre ++ putRows (take (suc i) s) =
+      inv ∙ asso ∙ ap (λ q. pre ++ q) (sym step) in
+  let turn : known.i.result ≡ suc i = omega only known.i.is in
+  subst (λ k. known.borrow-put-5.new ≡ pre ++ putRows (take k s)) (sym turn) fin
+
+pub emit-emitSeries-loop-i-init {𝓁} : emit-emitSeries-loop-i-init-goal {𝓁}
+emit-emitSeries-loop-i-init known = grind (append_assoc, append-nil)
+
+pub emit-emitSummary-returns {𝓁} : emit-emitSummary-returns-goal {𝓁}
+emit-emitSummary-returns known =
+  elim known.match-mode.branch [
+    | inl way ↦ λ premise.
+        let pre : List ℕ = summaryPrefix known.args.o.now.areaW known.args.o.now.areaL
+            known.args.o.now.radiusM known.args.o.now.history known.args.o.now.duration
+            known.args.o.now.totalCells known.args.sha.now in
+        let mid : known.borrow-line-3.new ≡ pre = grind (append_assoc, append-nil) steps 12000000 in
+        let all : known.borrow-line-8.new ≡ renderSummary known.args.o.now.areaW known.args.o.now.areaL
+            known.args.o.now.radiusM known.args.o.now.history known.args.o.now.duration
+            known.args.o.now.totalCells known.args.o.now.windowSum known.args.o.now.windowCount
+            known.args.o.now.finalUnion known.args.o.now.percentNum known.args.o.now.percentDen
+            unionName known.args.sha.now =
+            grind (mid, append_assoc, append-nil) steps 12000000 in
+        all
+    | inr way ↦ λ premise. absurd cc
+  ]
+
+pub emit-emitSummary-returns-clause-unnamed-2 {𝓁} : emit-emitSummary-returns-clause-unnamed-2-goal {𝓁}
+emit-emitSummary-returns-clause-unnamed-2 known =
+  elim known.match-mode.branch [
+    | inl way ↦ λ premise. absurd cc
+    | inr way ↦ λ premise.
+        let pre : List ℕ = summaryPrefix known.args.o.now.areaW known.args.o.now.areaL
+            known.args.o.now.radiusM known.args.o.now.history known.args.o.now.duration
+            known.args.o.now.totalCells known.args.sha.now in
+        let mid : known.borrow-line-3.new ≡ pre = grind (append_assoc, append-nil) steps 12000000 in
+        let all : known.borrow-line-8.new ≡ renderSummary known.args.o.now.areaW known.args.o.now.areaL
+            known.args.o.now.radiusM known.args.o.now.history known.args.o.now.duration
+            known.args.o.now.totalCells known.args.o.now.windowSum known.args.o.now.windowCount
+            known.args.o.now.finalUnion known.args.o.now.percentNum known.args.o.now.percentDen
+            windowMeanName known.args.sha.now =
+            grind (mid, append_assoc, append-nil) steps 12000000 in
+        all
+  ]
+
+pub emit-emitSeries-returns {𝓁} : emit-emitSeries-returns-goal {𝓁}
+emit-emitSeries-returns known =
+  let s : List (ℕ × ℕ × ℕ) = known.args.o.now.series in
+  let i : ℕ = known.loop-i.i in
+  let h : length s ≤ i = omega only (known.loop-i-test.is, known.len.ensures.value) in
+  let same : take i s ≡ s = take_of_length-le s h in
+  known.loop-i.invariant ∙ ap (λ q. seriesPrefix known.args.o.now.areaW known.args.o.now.areaL
+      known.args.o.now.radiusM known.args.o.now.history known.args.sha.now ++ putRows q) same
+
+pub emit-areaLine-returns {𝓁} : emit-areaLine-returns-goal {𝓁}
+emit-areaLine-returns known = grind (append_assoc, append-nil)
+
+pub emit-dec-returns {𝓁} : emit-dec-returns-goal {𝓁}
+emit-dec-returns known =
+  elim known.if-n-lt10.branch [
+    | inl way ↦
+        grind (way.value-is, way.push.ensures.value, way.new-out.ensures.value, last_digit known.args.n)
+    | inr way ↦
+        grind (way.value-is, way.push-else-n-lt10.ensures.value,
+          way.dec-out.ensures.value, last_digit known.args.n)
+  ]
+
+pub mark_time-in_bounds-value-3 {𝓁} : mark_time-in_bounds-value-3-goal {𝓁}
+mark_time-in_bounds-value-3 known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let inv = known.loop-j.invariant in
+  let i : ℕ = known.loop-i.i in
+  let j : ℕ = known.loop-j.j in
+  let hi : i < W = omega (inv.5, inv.6) in
+  let hj : j < L = omega (known.loop-j-test.is, inv.7) in
+  let hg : specs.inG W L (i, j) = (hi, hj) in
+  let e_old : known.deref-old.result.now ≡ known.loop-j.last = known.deref-old.ensures.value in
+  let e_bk : known.deref-then-deref-t.result.now ≡ known.loop-j.bucket =
+    known.deref-then-deref-t.ensures.value in
+  let hge : get_elem? known.loop-j.last (i * L + j) ≡ some known.element-value-2.value =
+    sym (ap (λ xs. get_elem? xs (i * L + j)) e_old)
+      ∙ ap (λ n. get_elem? known.deref-old.result.now n) (sym known.c.is)
+      ∙ known.element-value-2.is in
+  let hlen : length known.loop-j.last ≡ W * L = inv.3 in
+  let hbd : i * L + j < length known.loop-j.last =
+    rw hlen (idx-lt W L i j known.requires.0 hi hj) in
+  let hv : known.element-value-2.value ≡ specs.at L known.loop-j.last (i, j) =
+    sym (at-of-get_elem L known.loop-j.last i j known.element-value-2.value hbd hge) in
+  let hval : specs.at L known.loop-j.last (i, j)
+      ≡ cond (specs.covPre known.args.r known.args.ps.now known.loop-k.k known.element-ps.value i j (i, j))
+          known.args.t (specs.at L known.args.last.old (i, j)) = inv.0 (i, j) hg in
+  let hlt : specs.at L known.args.last.old (i, j) < known.args.t = known.requires.10 (i, j) hg in
+  let hle : specs.at L known.loop-j.last (i, j) ≤ known.args.t =
+    rw hval (cond-le _ known.args.t (specs.at L known.args.last.old (i, j)) (omega hlt)) in
+  let hbk : known.args.t < length known.loop-j.bucket = rw inv.4 known.requires.9 in
+  rw hv (rw (ap length e_bk) (omega (hle, hbk)))
+
+
+pub mark_time-overflow_sub-deref_mut {𝓁} : mark_time-overflow_sub-deref_mut-goal {𝓁}
+mark_time-overflow_sub-deref_mut known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let r : ℕ = known.args.r in
+  let t : ℕ = known.args.t in
+  let ps : List (ℕ × ℕ) = known.args.ps.now in
+  let la : List ℕ = known.args.last.old in
+  let inv = known.loop-j.invariant in
+  let i : ℕ = known.loop-i.i in
+  let j : ℕ = known.loop-j.j in
+  let k : ℕ = known.loop-k.k in
+  let q : ℕ × ℕ = known.element-ps.value in
+  let hi : i < W = omega (inv.5, inv.6) in
+  let hj : j < L = omega (known.loop-j-test.is, inv.7) in
+  let hg : specs.inG W L (i, j) = (hi, hj) in
+  let hne : known.element-value.value ≢ t = known.if-deref-t.is in
+  let e_old : known.deref-old.result.now ≡ known.loop-j.last = known.deref-old.ensures.value in
+  let hbd : i * L + j < length known.loop-j.last = rw inv.3 (idx-lt W L i j known.requires.0 hi hj) in
+  let hge : get_elem? known.loop-j.last (i * L + j) ≡ some known.element-value-2.value =
+    sym (ap (λ xs. get_elem? xs (i * L + j)) e_old)
+      ∙ ap (λ n. get_elem? known.deref-old.result.now n) (sym known.c.is)
+      ∙ known.element-value-2.is in
+  let hv2 : known.element-value-2.value ≡ specs.at L known.loop-j.last (i, j) =
+    sym (at-of-get_elem L known.loop-j.last i j known.element-value-2.value hbd hge) in
+  let hcov : specs.covPre r ps k q i j (i, j) ≡ specs.covK r ps k (i, j) =
+    rw (inPre-diag r q i j) (or-false (specs.anyPos r (take k ps) (i, j))) in
+  let hval : specs.at L known.loop-j.last (i, j)
+      ≡ cond (specs.covPre r ps k q i j (i, j)) t (specs.at L la (i, j)) = inv.0 (i, j) hg in
+  let hvalc : specs.at L known.loop-j.last (i, j)
+      ≡ cond (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) = rw (sym hcov) hval in
+  let hge1 : get_elem? known.loop-j.last (i * L + j) ≡ some known.element-value.value =
+    sym (ap (λ xs. get_elem? xs (i * L + j)) known.deref.ensures.value)
+      ∙ ap (λ n. get_elem? known.deref.result.now n) (sym known.c.is)
+      ∙ known.element-value.is in
+  let hev : known.element-value.value ≡ specs.at L known.loop-j.last (i, j) =
+    sym (at-of-get_elem L known.loop-j.last i j known.element-value.value hbd hge1) in
+  let hne2 : cond (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) ≢ t =
+    λ (e : cond (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) ≡ t). hne (hev ∙ hvalc ∙ e) in
+  let hcovf : specs.covK r ps k (i, j) ≡ false = cond-ne-t (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) hne2 in
+  let hvalf : specs.at L known.loop-j.last (i, j) ≡ specs.at L la (i, j) = rw hcovf at hvalc in
+  let hold : known.element-value-2.value ≡ specs.at L la (i, j) = hv2 ∙ hvalf in
+  let hltv : known.element-value-2.value < t = rw hold (known.requires.10 (i, j) hg) in
+  let hbase : specs.at L la (i, j) ≡ known.element-value-2.value = sym hold in
+  let p : ℕ × ℕ → Bool =
+    λ c. not (specs.covPre r ps k q i j c) && eqb (specs.at L la c) known.element-value-2.value in
+  let hpred : p (i, j) ≡ true =
+    (and-eq-true_iff (not (specs.covPre r ps k q i j (i, j)))
+      (eqb (specs.at L la (i, j)) known.element-value-2.value)).1
+      (rw (hcov ∙ hcovf) refl,
+       (eqb-eq-true_iff (specs.at L la (i, j)) known.element-value-2.value).1 hbase) in
+  let hpos : 1 ≤ specs.countG W L p = countG-pos W L p (i, j) hg hpred in
+  let hhist : specs.bt known.loop-j.bucket known.element-value-2.value
+      ≡ specs.countG W L p = inv.1 known.element-value-2.value hltv in
+  let hlen : known.element-value-2.value < length known.loop-j.bucket =
+    rw inv.4 (omega (hltv, known.requires.9)) in
+  let e_bk : known.deref-then-deref-t.result.now ≡ known.loop-j.bucket =
+    known.deref-then-deref-t.ensures.value in
+  let hge3 : get_elem? known.loop-j.bucket known.element-value-2.value ≡ some known.element-value-3.value =
+    sym (ap (λ xs. get_elem? xs known.element-value-2.value) e_bk) ∙ known.element-value-3.is in
+  let hv3 : known.element-value-3.value ≡ specs.bt known.loop-j.bucket known.element-value-2.value =
+    sym (bt-of-get_elem known.loop-j.bucket known.element-value-2.value known.element-value-3.value hlen hge3) in
+  rw hv3 (rw hhist hpos)
+
+pub mark_time-in_bounds-value-4 {𝓁} : mark_time-in_bounds-value-4-goal {𝓁}
+mark_time-in_bounds-value-4 known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let inv = known.loop-j.invariant in
+  let i : ℕ = known.loop-i.i in
+  let j : ℕ = known.loop-j.j in
+  let hi : i < W = omega (inv.5, inv.6) in
+  let hj : j < L = omega (known.loop-j-test.is, inv.7) in
+  let hg : specs.inG W L (i, j) = (hi, hj) in
+  let e_old : known.deref-old.result.now ≡ known.loop-j.last = known.deref-old.ensures.value in
+  let hbd : i * L + j < length known.loop-j.last = rw inv.3 (idx-lt W L i j known.requires.0 hi hj) in
+  let hge : get_elem? known.loop-j.last (i * L + j) ≡ some known.element-value-2.value =
+    sym (ap (λ xs. get_elem? xs (i * L + j)) e_old)
+      ∙ ap (λ n. get_elem? known.deref-old.result.now n) (sym known.c.is)
+      ∙ known.element-value-2.is in
+  let hv : known.element-value-2.value ≡ specs.at L known.loop-j.last (i, j) =
+    sym (at-of-get_elem L known.loop-j.last i j known.element-value-2.value hbd hge) in
+  let hval : specs.at L known.loop-j.last (i, j)
+      ≡ cond (specs.covPre known.args.r known.args.ps.now known.loop-k.k known.element-ps.value i j (i, j))
+          known.args.t (specs.at L known.args.last.old (i, j)) = inv.0 (i, j) hg in
+  let hlt : specs.at L known.args.last.old (i, j) < known.args.t = known.requires.10 (i, j) hg in
+  let hle : specs.at L known.loop-j.last (i, j) ≤ known.args.t =
+    rw hval (cond-le _ known.args.t (specs.at L known.args.last.old (i, j)) (omega hlt)) in
+  let hbk : known.args.t < length known.loop-j.bucket = rw inv.4 known.requires.9 in
+  let e_mut : known.deref_mut.result.old ≡ known.loop-j.bucket = known.deref_mut.ensures.before in
+  rw hv (rw (ap length e_mut) (omega (hle, hbk)))
+
+pub mark_time-overflow_add-deref_mut {𝓁} : mark_time-overflow_add-deref_mut-goal {𝓁}
+mark_time-overflow_add-deref_mut known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let r : ℕ = known.args.r in
+  let t : ℕ = known.args.t in
+  let ps : List (ℕ × ℕ) = known.args.ps.now in
+  let la : List ℕ = known.args.last.old in
+  let inv = known.loop-j.invariant in
+  let i : ℕ = known.loop-i.i in
+  let j : ℕ = known.loop-j.j in
+  let k : ℕ = known.loop-k.k in
+  let q : ℕ × ℕ = known.element-ps.value in
+  let hi : i < W = omega (inv.5, inv.6) in
+  let hj : j < L = omega (known.loop-j-test.is, inv.7) in
+  let hg : specs.inG W L (i, j) = (hi, hj) in
+  let hne : known.element-value.value ≢ t = known.if-deref-t.is in
+  let e_old : known.deref-old.result.now ≡ known.loop-j.last = known.deref-old.ensures.value in
+  let hbd : i * L + j < length known.loop-j.last = rw inv.3 (idx-lt W L i j known.requires.0 hi hj) in
+  let hge : get_elem? known.loop-j.last (i * L + j) ≡ some known.element-value-2.value =
+    sym (ap (λ xs. get_elem? xs (i * L + j)) e_old)
+      ∙ ap (λ n. get_elem? known.deref-old.result.now n) (sym known.c.is)
+      ∙ known.element-value-2.is in
+  let hv2 : known.element-value-2.value ≡ specs.at L known.loop-j.last (i, j) =
+    sym (at-of-get_elem L known.loop-j.last i j known.element-value-2.value hbd hge) in
+  let hcov : specs.covPre r ps k q i j (i, j) ≡ specs.covK r ps k (i, j) =
+    rw (inPre-diag r q i j) (or-false (specs.anyPos r (take k ps) (i, j))) in
+  let hval : specs.at L known.loop-j.last (i, j)
+      ≡ cond (specs.covPre r ps k q i j (i, j)) t (specs.at L la (i, j)) = inv.0 (i, j) hg in
+  let hvalc : specs.at L known.loop-j.last (i, j)
+      ≡ cond (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) = rw (sym hcov) hval in
+  let hge1 : get_elem? known.loop-j.last (i * L + j) ≡ some known.element-value.value =
+    sym (ap (λ xs. get_elem? xs (i * L + j)) known.deref.ensures.value)
+      ∙ ap (λ n. get_elem? known.deref.result.now n) (sym known.c.is)
+      ∙ known.element-value.is in
+  let hev : known.element-value.value ≡ specs.at L known.loop-j.last (i, j) =
+    sym (at-of-get_elem L known.loop-j.last i j known.element-value.value hbd hge1) in
+  let hne2 : cond (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) ≢ t =
+    λ (e : cond (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) ≡ t). hne (hev ∙ hvalc ∙ e) in
+  let hcovf : specs.covK r ps k (i, j) ≡ false = cond-ne-t (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) hne2 in
+  let hvalf : specs.at L known.loop-j.last (i, j) ≡ specs.at L la (i, j) = rw hcovf at hvalc in
+  let hold : known.element-value-2.value ≡ specs.at L la (i, j) = hv2 ∙ hvalf in
+  let hne_t : t ≢ known.element-value-2.value =
+    λ (e : t ≡ known.element-value-2.value).
+      let hh : known.element-value-2.value < t = rw hold (known.requires.10 (i, j) hg) in
+      absurd (omega (hh, e)) in
+  let e_new : known.deref-then-deref-t-2.result.now ≡ known.deref_mut.result.new =
+    known.deref-then-deref-t-2.ensures.value ∙ sym known.deref_mut.ensures.after in
+  let e_end : known.deref_mut.result.new
+      ≡ set known.deref_mut.result.old known.element-value-2.value (known.element-value-3.value - 1) =
+    known.end-value in
+  let e_mut : known.deref_mut.result.old ≡ known.loop-j.bucket = known.deref_mut.ensures.before in
+  let e_all : known.deref-then-deref-t-2.result.now
+      ≡ set known.loop-j.bucket known.element-value-2.value (known.element-value-3.value - 1) =
+    e_new ∙ e_end ∙ ap (λ xs. set xs known.element-value-2.value (known.element-value-3.value - 1)) e_mut in
+  let hb6 : get_elem? (set known.loop-j.bucket known.element-value-2.value (known.element-value-3.value - 1)) t
+      ≡ some known.element-value-6.value =
+    sym (ap (λ xs. get_elem? xs t) e_all) ∙ known.element-value-6.is in
+  let hlen : t < length (set known.loop-j.bucket known.element-value-2.value (known.element-value-3.value - 1)) =
+    rw (length-set known.loop-j.bucket known.element-value-2.value (known.element-value-3.value - 1))
+      (rw inv.4 known.requires.9) in
+  let hbt6 : specs.bt (set known.loop-j.bucket known.element-value-2.value (known.element-value-3.value - 1)) t
+      ≡ known.element-value-6.value =
+    bt-of-get_elem (set known.loop-j.bucket known.element-value-2.value (known.element-value-3.value - 1)) t known.element-value-6.value hlen hb6 in
+  let hbt = bt-set-ne known.loop-j.bucket known.element-value-2.value t (known.element-value-3.value - 1) hne_t in
+  let hcount : specs.bt known.loop-j.bucket t ≡ specs.countG W L (λ c. specs.covPre r ps k q i j c) = inv.2 in
+  let hle : specs.countG W L (λ c. specs.covPre r ps k q i j c) ≤ W * L =
+    countG-le W L (λ c. specs.covPre r ps k q i j c) in
+  let hWL : W * L ≤ 21474836 * 21474836 = mul-le-mul known.requires.2 known.requires.3 in
+  rw (sym hbt6) (rw (hbt) (omega (hle, hWL)))
+
+pub mark_time-ind-requires {𝓁} : mark_time-ind-requires-goal {𝓁}
+mark_time-ind-requires known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let inv = known.loop-j.invariant in
+  let i : ℕ = known.loop-i.i in
+  let j : ℕ = known.loop-j.j in
+  let q : ℕ × ℕ = known.element-ps.value in
+  let hk : known.loop-k.k < length known.args.ps.now =
+    rw known.len.ensures.value at known.loop-k-test.is in
+  let hm : Mem q known.args.ps.now =
+    mem-at known.args.ps.now known.loop-k.k q (zero, zero) hk known.element-ps.is in
+  let hb = known.requires.7 q hm in
+  let hax1 : known.ax.result ≤ W = rw known.ax.is (div100-le q.0 W hb.0) in
+  let hax : known.ax.result ≤ 21474836 = omega (hax1, known.requires.2) in
+  let hay1 : known.ay.result ≤ L = rw known.ay.is (div100-le q.1 L hb.1) in
+  let hay : known.ay.result ≤ 21474836 = omega (hay1, known.requires.3) in
+  ( omega (inv.5, inv.6, known.requires.2)
+  , omega (known.loop-j-test.is, inv.7, known.requires.3)
+  , hax, hay, known.requires.4 )
+
+pub mark_time-loop-k-init {𝓁} : mark_time-loop-k-init-goal {𝓁}
+mark_time-loop-k-init known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let t : ℕ = known.args.t in
+  let la : List ℕ = known.args.last.old in
+  ( (λ c hg. refl)
+  , (λ v hv. known.requires.11 v hv
+      ∙ sym (countG-cong W L (λ c. eqb (specs.at L la c) v)
+              (λ c. not (specs.covK known.args.r known.args.ps.now 0 c)
+                && eqb (specs.at L la c) v) (λ c hc. refl)))
+  , (known.requires.12
+      ∙ sym (countG-zero W L (λ c. specs.covK known.args.r known.args.ps.now 0 c)
+              (λ c hc. refl)))
+  , known.requires.8
+  , refl
+  , omega
+  , (λ v hv. refl) )
+
+pub mark_time-loop-i-init {𝓁} : mark_time-loop-i-init-goal {𝓁}
+mark_time-loop-i-init known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let r : ℕ = known.args.r in
+  let ps : List (ℕ × ℕ) = known.args.ps.now in
+  let la : List ℕ = known.args.last.old in
+  let q : ℕ × ℕ = known.element-ps.value in
+  let k : ℕ = known.loop-k.k in
+  let invk = known.loop-k.invariant in
+  let i0 : ℕ = known.saturating_sub-i0.result in
+  let j0 : ℕ = known.saturating_sub-j0.result in
+  let i1 : ℕ = known.if-hi-W.i1 in
+  let j1 : ℕ = known.if-hj-L.j1 in
+  let hi0 : i0 ≡ specs.boxLo (specs.anchor q).0 r =
+    known.saturating_sub-i0.ensures.value ∙ ap (λ a. a - r) known.ax.is in
+  let hj0 : j0 ≡ specs.boxLo (specs.anchor q).1 r =
+    known.saturating_sub-j0.ensures.value ∙ ap (λ a. a - r) known.ay.is in
+  let hcov : (c : ℕ × ℕ) → specs.inG W L c → specs.covPre r ps k q i0 j0 c ≡ specs.covK r ps k c =
+    λ c hc. covPre-lo W L r ps k q i0 j0 (rw hi0 (le_refl _)) (rw hj0 (le_refl _)) c hc in
+  let hk : k < length ps = rw known.len.ensures.value at known.loop-k-test.is in
+  let hm : Mem q ps = mem-at ps k q (zero, zero) hk known.element-ps.is in
+  let hb = known.requires.7 q hm in
+  let hax : known.ax.result ≤ W = rw known.ax.is (div100-le q.0 W hb.0) in
+  ( (λ (c : ℕ × ℕ) (hc : specs.inG W L c). rw (hcov c hc) (invk.0 c hc))
+  , (λ (v : ℕ) (hv : v < known.args.t).
+      invk.1 v hv ∙ sym (countG-cong W L
+        (λ c. not (specs.covK r ps k c) && eqb (specs.at L la c) v)
+        (λ c. not (specs.covPre r ps k q i0 j0 c) && eqb (specs.at L la c) v)
+        (λ c hc. ap (λ b. not b && eqb (specs.at L la c) v) (hcov c hc))))
+  , (invk.2 ∙ sym (countG-cong W L
+        (λ c. specs.covK r ps k c) (λ c. specs.covPre r ps k q i0 j0 c)
+        (λ c hc. hcov c hc)))
+  , invk.3
+  , invk.4
+  , elim known.if-hi-W.branch
+      [ inl way ↦ omega (way.if-hi-W.is, way.i1-is, hi0, le_refl (specs.boxLo (specs.anchor q).0 r))
+      | inr way ↦ omega (way.if-hi-W.is, way.i1-is, hi0, hax) ]
+  , elim known.if-hi-W.branch
+      [ inl way ↦ omega (way.if-hi-W.is, way.i1-is)
+      | inr way ↦ omega (known.requires.0, way.i1-is) ]
+  , elim known.if-hj-L.branch
+      [ inl way ↦ omega (way.if-hj-L.is, way.j1-is)
+      | inr way ↦ omega (known.requires.1, way.j1-is) ]
+  , (λ v hv. invk.6 v hv) )
+
+pub mark_time-loop-j-init {𝓁} : mark_time-loop-j-init-goal {𝓁}
+mark_time-loop-j-init known =
+  let invi = known.loop-i.invariant in
+  let L : ℕ = known.args.L in
+  let r : ℕ = known.args.r in
+  let q : ℕ × ℕ = known.element-ps.value in
+  let j0 : ℕ = known.saturating_sub-j0.result in
+  let j1 : ℕ = known.if-hj-L.j1 in
+  let hj0 : j0 ≡ specs.boxLo (specs.anchor q).1 r =
+    known.saturating_sub-j0.ensures.value ∙ ap (λ a. a - r) known.ay.is in
+  let hk : known.loop-k.k < length known.args.ps.now = rw known.len.ensures.value at known.loop-k-test.is in
+  let hm : Mem q known.args.ps.now =
+    mem-at known.args.ps.now known.loop-k.k q (zero, zero) hk known.element-ps.is in
+  let hb = known.requires.7 q hm in
+  let hay : known.ay.result ≤ L = rw known.ay.is (div100-le q.1 L hb.1) in
+  ( invi.0, invi.1, invi.2, invi.3, invi.4, known.loop-i-test.is, invi.6, invi.7
+  , elim known.if-hj-L.branch
+      [ inl way ↦ omega (way.if-hj-L.is, way.j1-is, hj0, known.hj.is)
+      | inr way ↦ omega (way.if-hj-L.is, way.j1-is, hj0, hay) ]
+  , invi.8 )
+
+pub mark_time-loop-j-preserved {𝓁} : mark_time-loop-j-preserved-goal {𝓁}
+mark_time-loop-j-preserved known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let r : ℕ = known.args.r in
+  let t : ℕ = known.args.t in
+  let ps : List (ℕ × ℕ) = known.args.ps.now in
+  let la : List ℕ = known.args.last.old in
+  let inv = known.loop-j.invariant in
+  let i : ℕ = known.loop-i.i in
+  let j : ℕ = known.loop-j.j in
+  let k : ℕ = known.loop-k.k in
+  let q : ℕ × ℕ = known.element-ps.value in
+  let jn : ℕ = known.j.result in
+  let ej : jn ≡ j + 1 = known.j.is in
+  let hi : i < W = omega (inv.5, inv.6) in
+  let hj : j < L = omega (known.loop-j-test.is, inv.7) in
+  let hg : specs.inG W L (i, j) = (hi, hj) in
+  let hcovstep : (c : ℕ × ℕ) → specs.covPre r ps k q i jn c ≡ specs.covPre r ps k q i (j + 1) c =
+    λ c. ap (λ x. specs.covPre r ps k q i x c) ej in
+  let hanc : (known.ax.result, known.ay.result) ≡ specs.anchor q =
+    grind (known.ax.is, known.ay.is) in
+  let hinD : specs.inDisk r (known.ax.result, known.ay.result) (i, j)
+      ≡ specs.inDisk r (specs.anchor q) (i, j) =
+    ap (λ a. specs.inDisk r a (i, j)) hanc in
+  let hbd : i * L + j < length known.loop-j.last = rw inv.3 (idx-lt W L i j (omega hi) hi hj) in
+  elim known.if-ind.branch
+    [ inl way ↦ elim way.if-deref-t.branch
+        [ inl w2 ↦
+            let hin : specs.inDisk r (specs.anchor q) (i, j) ≡ true =
+              sym hinD ∙ sym known.ind.ensures.value ∙ way.if-ind.is in
+            let hge : get_elem? known.loop-j.last (i * L + j) ≡ some w2.element-value-2.value =
+              sym (ap (λ xs. get_elem? xs (i * L + j)) w2.deref-old.ensures.value)
+                ∙ ap (λ n. get_elem? w2.deref-old.result.now n) (sym way.c.is)
+                ∙ w2.element-value-2.is in
+            let hv2 : w2.element-value-2.value ≡ specs.at L known.loop-j.last (i, j) =
+              sym (at-of-get_elem L known.loop-j.last i j w2.element-value-2.value hbd hge) in
+            let hcov : specs.covPre r ps k q i j (i, j) ≡ specs.covK r ps k (i, j) =
+              rw (inPre-diag r q i j) (or-false (specs.anyPos r (take k ps) (i, j))) in
+            let hvalc : specs.at L known.loop-j.last (i, j)
+                ≡ cond (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) =
+              rw (sym hcov) (inv.0 (i, j) hg) in
+            let hge1 : get_elem? known.loop-j.last (i * L + j) ≡ some way.element-value.value =
+              sym (ap (λ xs. get_elem? xs (i * L + j)) way.deref.ensures.value)
+                ∙ ap (λ n. get_elem? way.deref.result.now n) (sym way.c.is)
+                ∙ way.element-value.is in
+            let hev : way.element-value.value ≡ specs.at L known.loop-j.last (i, j) =
+              sym (at-of-get_elem L known.loop-j.last i j way.element-value.value hbd hge1) in
+            let hne2 : cond (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) ≢ t =
+              λ (e : cond (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) ≡ t).
+                w2.if-deref-t.is (hev ∙ hvalc ∙ e) in
+            let hcovf : specs.covK r ps k (i, j) ≡ false =
+              cond-ne-t (specs.covK r ps k (i, j)) t (specs.at L la (i, j)) hne2 in
+            let hvalf : specs.at L known.loop-j.last (i, j) ≡ specs.at L la (i, j) = rw hcovf at hvalc in
+            let hcovfP : specs.covPre r ps k q i j (i, j) ≡ false = hcov ∙ hcovf in
+            let hold : w2.element-value-2.value ≡ specs.at L la (i, j) = hv2 ∙ hvalf in
+            let hltv : w2.element-value-2.value < t = rw hold (known.requires.10 (i, j) hg) in
+            let e_last : known.if-ind.last ≡ set known.loop-j.last (i * L + j) t =
+              way.last-is ∙ w2.last-is ∙ sym w2.deref_mut-then-deref-t.ensures.after
+                ∙ w2.end-value-2
+                ∙ ap (λ xs. set xs way.c.result t) w2.deref_mut-then-deref-t.ensures.before
+                ∙ ap (λ kk. set known.loop-j.last kk t) way.c.is in
+            let e_bkt : known.if-ind.bucket
+                ≡ set (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) t (w2.element-value-6.value + 1) =
+              way.bucket-is ∙ w2.bucket-is ∙ sym w2.deref_mut-then-deref-t-2.ensures.after
+                ∙ w2.end-value-3
+                ∙ ap (λ xs. set xs t (w2.element-value-6.value + 1))
+                    (w2.deref_mut-then-deref-t-2.ensures.before ∙ sym w2.deref_mut.ensures.after)
+                ∙ ap (λ xs. set xs t (w2.element-value-6.value + 1)) w2.end-value
+                ∙ ap (λ xs. set (set xs w2.element-value-2.value (w2.element-value-3.value - 1)) t
+                        (w2.element-value-6.value + 1)) w2.deref_mut.ensures.before in
+            let hlen_t : t < length (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) =
+              rw (length-set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1))
+                (rw inv.4 known.requires.9) in
+            let e_all6 : w2.deref-then-deref-t-2.result.now
+                ≡ set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1) =
+              w2.deref-then-deref-t-2.ensures.value ∙ sym w2.deref_mut.ensures.after ∙ w2.end-value
+                ∙ ap (λ xs. set xs w2.element-value-2.value (w2.element-value-3.value - 1))
+                    w2.deref_mut.ensures.before in
+            let hge6 : get_elem? (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) t
+                ≡ some w2.element-value-6.value =
+              sym (ap (λ xs. get_elem? xs t) e_all6) ∙ w2.element-value-6.is in
+            let hb2 : w2.element-value-6.value ≡ specs.bt known.loop-j.bucket t =
+              sym (bt-of-get_elem (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) t
+                    w2.element-value-6.value hlen_t hge6)
+                ∙ bt-set-ne known.loop-j.bucket w2.element-value-2.value t (w2.element-value-3.value - 1)
+                    (λ (e : t ≡ w2.element-value-2.value). absurd (omega (e, hltv))) in
+            let hcj : specs.countG W L (λ c. specs.covPre r ps k q i jn c)
+                ≡ specs.countG W L (λ c. specs.covPre r ps k q i (j + 1) c) =
+              countG-cong W L (λ c. specs.covPre r ps k q i (j + 1) c) (λ c. specs.covPre r ps k q i jn c)
+                (λ c hc. hcovstep c) in
+            let hcj2 : specs.countG W L (λ c. specs.covPre r ps k q i (j + 1) c)
+                ≡ specs.countG W L (λ c. specs.covPre r ps k q i j c) + 1 =
+              countG-add-cell W L r ps k q i j hg hin hcovfP in
+            ( (λ c hc. rw (ap (λ xs. specs.at L xs c) e_last)
+                 (rw (hcovstep c)
+                   (at-set-inv W L r ps k q i j la known.loop-j.last t c hc hin hi hj inv.3 (inv.0 c hc))))
+            , (λ v hv. rw (ap (λ xs. specs.bt xs v) e_bkt)
+                (elim (bool-cases (eqb v w2.element-value-2.value))
+                  [ inl hve ↦
+                      let hvo : v ≡ w2.element-value-2.value =
+                        (eqb-eq-true_iff v w2.element-value-2.value).0 hve in
+                      let hvt : v ≢ t = λ (e : v ≡ t). absurd (omega (hv, e)) in
+                      let hs1 : specs.bt (set (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) t (w2.element-value-6.value + 1)) v
+                          ≡ specs.bt (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) v =
+                        bt-set-ne (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) t v
+                          (w2.element-value-6.value + 1) hvt in
+                      let hold_len : w2.element-value-2.value < length known.loop-j.bucket =
+                        rw inv.4 (omega (hltv, known.requires.9)) in
+                      let hs2 : specs.bt (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) v
+                          ≡ (w2.element-value-3.value - 1) =
+                        rw hvo (bt-set-same known.loop-j.bucket w2.element-value-2.value
+                          (w2.element-value-3.value - 1) hold_len) in
+                      let hge3 : get_elem? known.loop-j.bucket w2.element-value-2.value ≡ some w2.element-value-3.value =
+                        sym (ap (λ xs. get_elem? xs w2.element-value-2.value) w2.deref-then-deref-t.ensures.value)
+                          ∙ w2.element-value-3.is in
+                      let hv3 : w2.element-value-3.value ≡ specs.bt known.loop-j.bucket w2.element-value-2.value =
+                        sym (bt-of-get_elem known.loop-j.bucket w2.element-value-2.value w2.element-value-3.value
+                          hold_len hge3) in
+                      let heqold : eqb (specs.at L la (i, j)) w2.element-value-2.value ≡ true =
+                        (eqb-eq-true_iff (specs.at L la (i, j)) w2.element-value-2.value).1 (sym hold) in
+                      let hrem = countG-rem-cell W L r ps k q i j la w2.element-value-2.value hg hin hcovfP heqold in
+                      let hb : w2.element-value-3.value
+                          ≡ specs.countG W L (λ c. not (specs.covPre r ps k q i j c) && eqb (specs.at L la c) w2.element-value-2.value) =
+                        hv3 ∙ inv.1 w2.element-value-2.value hltv in
+                      let hcc1 : specs.countG W L (λ c. not (specs.covPre r ps k q i jn c) && eqb (specs.at L la c) v)
+                          ≡ specs.countG W L (λ c. not (specs.covPre r ps k q i (j + 1) c) && eqb (specs.at L la c) v) =
+                        countG-cong W L (λ c. not (specs.covPre r ps k q i (j + 1) c) && eqb (specs.at L la c) v)
+                          (λ c. not (specs.covPre r ps k q i jn c) && eqb (specs.at L la c) v)
+                          (λ c hc. ap (λ b. not b && eqb (specs.at L la c) v) (hcovstep c)) in
+                      let hcc2 : specs.countG W L (λ c. not (specs.covPre r ps k q i (j + 1) c) && eqb (specs.at L la c) v)
+                          ≡ specs.countG W L (λ c. not (specs.covPre r ps k q i (j + 1) c) && eqb (specs.at L la c) w2.element-value-2.value) =
+                        countG-cong W L (λ c. not (specs.covPre r ps k q i (j + 1) c) && eqb (specs.at L la c) w2.element-value-2.value)
+                          (λ c. not (specs.covPre r ps k q i (j + 1) c) && eqb (specs.at L la c) v)
+                          (λ c hc. ap (λ w. not (specs.covPre r ps k q i (j + 1) c) && eqb (specs.at L la c) w) hvo) in
+                      rw hs1 (rw hs2 (rw hcc1 (rw hcc2 (omega (hb, hrem)))))
+                  | inr hvn ↦
+                      let hne_vo : v ≢ w2.element-value-2.value =
+                        (eqb-eq-false_iff v w2.element-value-2.value).0 hvn in
+                      let hvt : v ≢ t = λ (e : v ≡ t). absurd (omega (hv, e)) in
+                      let e1' : specs.bt (set (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) t (w2.element-value-6.value + 1)) v
+                          ≡ specs.bt (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) v =
+                        bt-set-ne (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) t v
+                          (w2.element-value-6.value + 1) hvt in
+                      let e2' : specs.bt (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) v
+                          ≡ specs.bt known.loop-j.bucket v =
+                        bt-set-ne known.loop-j.bucket w2.element-value-2.value v (w2.element-value-3.value - 1) hne_vo in
+                      let hag : (c : ℕ × ℕ) → specs.inG W L c →
+                          (not (specs.covPre r ps k q i jn c) && eqb (specs.at L la c) v)
+                          ≡ (not (specs.covPre r ps k q i j c) && eqb (specs.at L la c) v) =
+                        λ c hc. ap (λ b. not b && eqb (specs.at L la c) v) (hcovstep c)
+                          ∙ rem-agree-ne W L r ps k q i j la v w2.element-value-2.value hg hin hcovfP (sym hold) hvn c hc in
+                      rw e1' (rw e2' (inv.1 v hv ∙ countG-cong W L
+                        (λ c. not (specs.covPre r ps k q i jn c) && eqb (specs.at L la c) v)
+                        (λ c. not (specs.covPre r ps k q i j c) && eqb (specs.at L la c) v)
+                        (λ c hc. sym (hag c hc)))) ]))
+            , (rw (ap (λ xs. specs.bt xs t) e_bkt) (rw (bt-set-same (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) t (w2.element-value-6.value + 1) hlen_t) (rw hcj (rw hcj2 (rw (sym inv.2) (omega hb2))))))
+            , rw (ap length e_last) (rw (length-set known.loop-j.last (i * L + j) t) inv.3)
+            , rw (ap length e_bkt) (rw (length-set (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) t (w2.element-value-6.value + 1)) (rw (length-set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) inv.4))
+            , inv.5, inv.6, inv.7
+            , omega (known.loop-j-test.is, ej)
+            , (λ v hv.
+                let hvt : v ≢ t = λ e. absurd (omega (hv, e)) in
+                let hvo : v ≢ w2.element-value-2.value = λ e. absurd (omega (hv, hltv, e)) in
+                rw (ap (λ xs. specs.bt xs v) e_bkt)
+                  (rw (bt-set-ne (set known.loop-j.bucket w2.element-value-2.value (w2.element-value-3.value - 1)) t v (w2.element-value-6.value + 1) hvt)
+                    (rw (bt-set-ne known.loop-j.bucket w2.element-value-2.value v (w2.element-value-3.value - 1) hvo)
+                      (inv.9 v hv)))) )
+        | inr w2 ↦
+            let hin : specs.inDisk r (specs.anchor q) (i, j) ≡ true =
+              sym hinD ∙ sym known.ind.ensures.value ∙ way.if-ind.is in
+            let hge1 : get_elem? known.loop-j.last (i * L + j) ≡ some way.element-value.value =
+              sym (ap (λ xs. get_elem? xs (i * L + j)) way.deref.ensures.value)
+                ∙ ap (λ n. get_elem? way.deref.result.now n) (sym way.c.is)
+                ∙ way.element-value.is in
+            let hev : way.element-value.value ≡ specs.at L known.loop-j.last (i, j) =
+              sym (at-of-get_elem L known.loop-j.last i j way.element-value.value hbd hge1) in
+            let att : specs.at L known.loop-j.last (i, j) ≡ t = sym hev ∙ w2.if-deref-t.is in
+            let hcond : cond (specs.covPre r ps k q i j (i, j)) t (specs.at L la (i, j)) ≡ t =
+              sym (inv.0 (i, j) hg) ∙ att in
+            let hal : specs.covPre r ps k q i j (i, j) ≡ true =
+              cond-eq-true (specs.covPre r ps k q i j (i, j)) t (specs.at L la (i, j)) hcond
+                (known.requires.10 (i, j) hg) in
+            let elast : known.if-ind.last ≡ known.loop-j.last = way.last-is ∙ w2.last-is in
+            let ebkt : known.if-ind.bucket ≡ known.loop-j.bucket = way.bucket-is ∙ w2.bucket-is in
+            let hpt : (c : ℕ × ℕ) → specs.inG W L c → specs.covPre r ps k q i jn c ≡ specs.covPre r ps k q i j c =
+              λ c hc. hcovstep c ∙ covPre-succ-already W L r ps k q i j c hc hin hal in
+            ( (λ c hc. rw (ap (λ xs. specs.at L xs c) elast) (rw (hpt c hc) (inv.0 c hc)))
+            , (λ v hv. rw (ap (λ xs. specs.bt xs v) ebkt)
+                (inv.1 v hv ∙ countG-cong W L
+                  (λ c. not (specs.covPre r ps k q i jn c) && eqb (specs.at L la c) v)
+                  (λ c. not (specs.covPre r ps k q i j c) && eqb (specs.at L la c) v)
+                  (λ c hc. sym (ap (λ b. not b && eqb (specs.at L la c) v) (hpt c hc)))))
+            , (rw (ap (λ xs. specs.bt xs t) ebkt)
+                (inv.2 ∙ countG-cong W L (λ c. specs.covPre r ps k q i jn c)
+                  (λ c. specs.covPre r ps k q i j c) (λ c hc. sym (hpt c hc))))
+            , rw (ap length elast) inv.3
+            , rw (ap length ebkt) inv.4
+            , inv.5, inv.6, inv.7
+            , omega (known.loop-j-test.is, ej)
+            , (λ v hv. rw (ap (λ xs. specs.bt xs v) ebkt) (inv.9 v hv)) ) ]
+    | inr way ↦
+        let hnd : specs.inDisk r (specs.anchor q) (i, j) ≡ false =
+          sym hinD ∙ sym known.ind.ensures.value ∙ way.if-ind.is in
+        let elast : known.if-ind.last ≡ known.loop-j.last = way.last-is in
+        let ebkt : known.if-ind.bucket ≡ known.loop-j.bucket = way.bucket-is in
+        let hpt : (c : ℕ × ℕ) → specs.inG W L c → specs.covPre r ps k q i jn c ≡ specs.covPre r ps k q i j c =
+          λ c hc. hcovstep c ∙ covPre-succ-no W L r ps k q i j c hc hnd in
+        ( (λ c hc. rw (ap (λ xs. specs.at L xs c) elast) (rw (hpt c hc) (inv.0 c hc)))
+        , (λ v hv. rw (ap (λ xs. specs.bt xs v) ebkt)
+            (inv.1 v hv ∙ countG-cong W L
+              (λ c. not (specs.covPre r ps k q i jn c) && eqb (specs.at L la c) v)
+              (λ c. not (specs.covPre r ps k q i j c) && eqb (specs.at L la c) v)
+              (λ c hc. sym (ap (λ b. not b && eqb (specs.at L la c) v) (hpt c hc)))))
+        , (rw (ap (λ xs. specs.bt xs t) ebkt)
+            (inv.2 ∙ countG-cong W L (λ c. specs.covPre r ps k q i jn c)
+              (λ c. specs.covPre r ps k q i j c) (λ c hc. sym (hpt c hc))))
+        , rw (ap length elast) inv.3
+        , rw (ap length ebkt) inv.4
+        , inv.5, inv.6, inv.7
+        , omega (known.loop-j-test.is, ej)
+        , (λ v hv. rw (ap (λ xs. specs.bt xs v) ebkt) (inv.9 v hv)) ) ]
+
+pub mark_time-loop-i-preserved {𝓁} : mark_time-loop-i-preserved-goal {𝓁}
+mark_time-loop-i-preserved known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let r : ℕ = known.args.r in
+  let t : ℕ = known.args.t in
+  let ps : List (ℕ × ℕ) = known.args.ps.now in
+  let la : List ℕ = known.args.last.old in
+  let invi = known.loop-i.invariant in
+  let invj = known.loop-j.invariant in
+  let i : ℕ = known.loop-i.i in
+  let j : ℕ = known.loop-j.j in
+  let inew : ℕ = known.i.result in
+  let k : ℕ = known.loop-k.k in
+  let q : ℕ × ℕ = known.element-ps.value in
+  let ei : inew ≡ i + 1 = known.i.is in
+  let hi1 : known.if-hi-W.i1 ≡ specs.boxHi W (specs.anchor q).0 r =
+    elim known.if-hi-W.branch
+      [ inl way ↦
+          let hlt : (specs.anchor q).0 + r < W =
+            rw known.ax.is at (rw known.hi.is at way.if-hi-W.is) in
+          let hbl : specs.boxHi W (specs.anchor q).0 r ≡ (specs.anchor q).0 + r =
+            boxhi-left W (specs.anchor q).0 r hlt in
+          way.i1-is ∙ known.hi.is ∙ ap (λ x. x + r) known.ax.is ∙ sym hbl
+      | inr way ↦
+          let hge : W ≤ (specs.anchor q).0 + r =
+            rw known.ax.is at (rw known.hi.is at way.if-hi-W.is) in
+          let hbr : specs.boxHi W (specs.anchor q).0 r ≡ W - 1 =
+            boxhi-right W (specs.anchor q).0 r hge in
+          way.i1-is ∙ way.i1.is ∙ sym hbr ] in
+  let hj1 : known.if-hj-L.j1 ≡ specs.boxHi L (specs.anchor q).1 r =
+    elim known.if-hj-L.branch
+      [ inl way ↦
+          let hlt : (specs.anchor q).1 + r < L =
+            rw known.ay.is at (rw known.hj.is at way.if-hj-L.is) in
+          let hbl : specs.boxHi L (specs.anchor q).1 r ≡ (specs.anchor q).1 + r =
+            boxhi-left L (specs.anchor q).1 r hlt in
+          way.j1-is ∙ known.hj.is ∙ ap (λ x. x + r) known.ay.is ∙ sym hbl
+      | inr way ↦
+          let hge : L ≤ (specs.anchor q).1 + r =
+            rw known.ay.is at (rw known.hj.is at way.if-hj-L.is) in
+          let hbr : specs.boxHi L (specs.anchor q).1 r ≡ L - 1 =
+            boxhi-right L (specs.anchor q).1 r hge in
+          way.j1-is ∙ way.j1.is ∙ sym hbr ] in
+  let hj0 : known.saturating_sub-j0.result ≡ specs.boxLo (specs.anchor q).1 r =
+    known.saturating_sub-j0.ensures.value ∙ ap (λ a. a - r) known.ay.is in
+  let hin : i ≤ specs.boxHi W (specs.anchor q).0 r = rw (sym hi1) invj.5 in
+  let hjlt : specs.boxHi L (specs.anchor q).1 r < j = rw (sym hj1) known.loop-j-test.is in
+  let hcovp : (c : ℕ × ℕ) → specs.inG W L c →
+      specs.covPre r ps k q inew (known.saturating_sub-j0.result) c ≡ specs.covPre r ps k q i j c =
+    λ c hc. ap (λ x. specs.covPre r ps k q x (known.saturating_sub-j0.result) c) ei
+      ∙ rw hj0 (sym (covPre-step W L r ps k q i j c hc hin hjlt)) in
+  ( (λ c hc. rw (hcovp c hc) (invj.0 c hc))
+  , (λ v hv. invj.1 v hv ∙ countG-cong W L
+      (λ c. not (specs.covPre r ps k q inew (known.saturating_sub-j0.result) c) && eqb (specs.at L la c) v)
+      (λ c. not (specs.covPre r ps k q i j c) && eqb (specs.at L la c) v)
+      (λ c hc. sym (ap (λ b. not b && eqb (specs.at L la c) v) (hcovp c hc))))
+  , (invj.2 ∙ countG-cong W L
+      (λ c. specs.covPre r ps k q inew (known.saturating_sub-j0.result) c)
+      (λ c. specs.covPre r ps k q i j c)
+      (λ c hc. sym (hcovp c hc)))
+  , invj.3, invj.4
+  , omega (known.loop-i-test.is, ei)
+  , invi.6, invi.7
+  , invj.9 )
+
+pub mark_time-loop-k-preserved {𝓁} : mark_time-loop-k-preserved-goal {𝓁}
+mark_time-loop-k-preserved known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let r : ℕ = known.args.r in
+  let t : ℕ = known.args.t in
+  let ps : List (ℕ × ℕ) = known.args.ps.now in
+  let la : List ℕ = known.args.last.old in
+  let invi = known.loop-i.invariant in
+  let i : ℕ = known.loop-i.i in
+  let k : ℕ = known.loop-k.k in
+  let knew : ℕ = known.k.result in
+  let q : ℕ × ℕ = known.element-ps.value in
+  let ek : knew ≡ k + 1 = known.k.is in
+  let hklt : k < length ps = rw (sym known.len.ensures.value) known.loop-k-test.is in
+  let hq : get_or ps k (zero, zero) ≡ q =
+    some-injective (get_or ps k (zero, zero)) q
+      (sym (get_elem?-eq-get_or ps (zero, zero) hklt) ∙ known.element-ps.is) in
+  let hi1 : known.if-hi-W.i1 ≡ specs.boxHi W (specs.anchor q).0 r =
+    elim known.if-hi-W.branch
+      [ inl way ↦
+          let hlt : (specs.anchor q).0 + r < W =
+            rw known.ax.is at (rw known.hi.is at way.if-hi-W.is) in
+          let hbl : specs.boxHi W (specs.anchor q).0 r ≡ (specs.anchor q).0 + r =
+            boxhi-left W (specs.anchor q).0 r hlt in
+          way.i1-is ∙ known.hi.is ∙ ap (λ x. x + r) known.ax.is ∙ sym hbl
+      | inr way ↦
+          let hge : W ≤ (specs.anchor q).0 + r =
+            rw known.ax.is at (rw known.hi.is at way.if-hi-W.is) in
+          let hbr : specs.boxHi W (specs.anchor q).0 r ≡ W - 1 =
+            boxhi-right W (specs.anchor q).0 r hge in
+          way.i1-is ∙ way.i1.is ∙ sym hbr ] in
+  let hii : specs.boxHi W (specs.anchor q).0 r < i =
+    rw (sym hi1) known.loop-i-test.is in
+  let hcov : (c : ℕ × ℕ) → specs.inG W L c →
+      specs.covPre r ps k q i (known.saturating_sub-j0.result) c ≡ specs.covK r ps knew c =
+    λ c hc. covPre-hi W L r ps k q i (known.saturating_sub-j0.result) c hc hii hq hklt
+      ∙ ap (λ x. specs.covK r ps x c) (let hsk : suc k ≡ k + 1 = omega in hsk ∙ sym ek) in
+  ( (λ c hc. rw (sym (hcov c hc)) (invi.0 c hc))
+  , (λ v hv. invi.1 v hv ∙ countG-cong W L
+      (λ c. not (specs.covK r ps knew c) && eqb (specs.at L la c) v)
+      (λ c. not (specs.covPre r ps k q i (known.saturating_sub-j0.result) c) && eqb (specs.at L la c) v)
+      (λ c hc. ap (λ b. not b && eqb (specs.at L la c) v) (hcov c hc)))
+  , (invi.2 ∙ countG-cong W L
+      (λ c. specs.covK r ps knew c)
+      (λ c. specs.covPre r ps k q i (known.saturating_sub-j0.result) c)
+      (λ c hc. hcov c hc))
+  , invi.3, invi.4
+  , omega (hklt, ek)
+  , invi.8 )
+
+pub mark_time-returns {𝓁} : mark_time-returns-goal {𝓁}
+mark_time-returns known =
+  let W : ℕ = known.args.W in
+  let L : ℕ = known.args.L in
+  let r : ℕ = known.args.r in
+  let t : ℕ = known.args.t in
+  let ps : List (ℕ × ℕ) = known.args.ps.now in
+  let la : List ℕ = known.args.last.old in
+  let invk = known.loop-k.invariant in
+  let k : ℕ = known.loop-k.k in
+  let hlk : length ps ≤ k = rw (sym known.len.ensures.value) known.loop-k-test.is in
+  let hck : (c : ℕ × ℕ) → specs.covK r ps k c ≡ specs.anyPos r ps c =
+    λ c. ap (λ l. specs.anyPos r l c) (take_of_length-le ps hlk) in
+  ( (λ c hc. rw known.end-last (rw (sym (hck c)) (invk.0 c hc)))
+  , (λ v hv. rw known.end-bucket
+      (invk.1 v hv ∙ countG-cong W L
+        (λ c. not (specs.anyPos r ps c) && eqb (specs.at L la c) v)
+        (λ c. not (specs.covK r ps k c) && eqb (specs.at L la c) v)
+        (λ c hc. ap (λ b. not b && eqb (specs.at L la c) v) (hck c))))
+  , (rw known.end-bucket
+      (invk.2 ∙ countG-cong W L (λ c. specs.anyPos r ps c) (λ c. specs.covK r ps k c)
+        (λ c hc. hck c)))
+  , rw known.end-last invk.3
+  , rw known.end-bucket invk.4
+  , (λ c hc. rw known.end-last (rw (invk.0 c hc)
+      (rw (hck c) (cond-le (specs.anyPos r ps c) t (specs.at L la c)
+        (omega (known.requires.10 c hc))))))
+  , (λ v hv. rw known.end-bucket (invk.6 v hv)) )

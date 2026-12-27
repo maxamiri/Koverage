@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# The FIPS 180-4 vectors of kcore::sha256: an evaluation, not a proof.
+rattle_binary(
+    name = "sha_examples",
+    deps = ["//kcore", "@rattle//library/std"],
+)

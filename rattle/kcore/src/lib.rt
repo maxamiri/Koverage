@@ -1,0 +1,339 @@
+#![targets("x86_64-linux")]
+
+pub mod parse;
+pub mod emit;
+pub mod sha256;
+
+//! `kcore`, the verified core of Koverage: **the marking step**.
+//!
+//! Normative text: `spec/` — `engine.md` §1 DEF-1…DEF-3, DEF-4,
+//! DEF-7 (bucket) and §3.2 (reference algorithm); the abstract specification is
+//! `kcore/specs/Lib.antt`.  Everything is in ℕ in the clauses; the code uses `u64`
+//! (`usize` for indices, 64-bit under `#![targets("x86_64-linux")]`).
+
+/// |a − b| on ℕ: DEF-3 `diff`
+#[total]
+fn dif(a: u64, b: u64) -> u64
+    ensures { result ≡ specs.diff a b }
+{
+    if a < b { b - a } else { a - b }
+}
+
+/// the disk predicate of DEF-3, in 64-bit arithmetic: inDisk r (ax, ay) (i, j)
+#[total]
+fn ind(r: u64, ax: u64, ay: u64, i: u64, j: u64) -> bool
+    requires { (i ≤ 21474836) × (j ≤ 21474836) × (ax ≤ 21474836) × (ay ≤ 21474836) × (r ≤ 1000000) }
+    ensures { result ≡ specs.inDisk r (ax, ay) (i, j) }
+{
+    let dx = dif(i, ax);
+    let dy = dif(j, ay);
+    dx * dx + dy * dy <= r * r
+}
+
+/// The marking step for the rows of one time `t`, in id order: `ps` is the list of the
+/// positions `(x_cm, y_cm)` of those rows.  For each position the anchor is
+/// `(x_cm div 100, y_cm div 100)`; the clipped box `max(0, ax − r)..min(W − 1, ax + r)` ×
+/// `max(0, ay − r)..min(L − 1, ay + r)` is scanned; a cell with `(i − ax)² + (j − ay)² ≤ r²` is
+/// marked in `last[c]`, `c = i·L + j`: `if last[c] ≠ t`, `old = last[c]`, `bucket[old] -= 1`,
+/// `last[c] = t`, `bucket[t] += 1`.  The state on entry is the state after time `t − 1`
+/// (`last` values below `t`, `bucket[v]` the histogram of `last` for `v < t`, `bucket[t] = 0`).
+#[total]
+pub fn mark_time(W: u64, L: u64, r: u64, t: u64, ps: &[(u64, u64)],
+                 last: &mut Vec<u64>, bucket: &mut Vec<u64>)
+    requires {
+        (1 ≤ W) × (1 ≤ L) × (W ≤ 21474836) × (L ≤ 21474836) × (r ≤ 1000000) × (1 ≤ t) × (t ≤ 999999999)
+      × specs.PosBnd W L ps.now
+      × (length last.old ≡ W * L)
+      × (t < length bucket.old)
+      × ((c : ℕ × ℕ) → specs.inG W L c → specs.at L last.old c < t)
+      × ((v : ℕ) → v < t → specs.bt bucket.old v ≡ specs.countG W L (λ c. eqb (specs.at L last.old c) v))
+      × (specs.bt bucket.old t ≡ 0)
+    }
+    ensures {
+        ((c : ℕ × ℕ) → specs.inG W L c → specs.at L last.new c ≡ cond (specs.anyPos r ps.now c) t (specs.at L last.old c))
+      × ((v : ℕ) → v < t → specs.bt bucket.new v ≡ specs.countG W L (λ c. not (specs.anyPos r ps.now c) && eqb (specs.at L last.old c) v))
+      × (specs.bt bucket.new t ≡ specs.countG W L (λ c. specs.anyPos r ps.now c))
+      × (length last.new ≡ W * L)
+      × (length bucket.new ≡ length bucket.old)
+      × ((c : ℕ × ℕ) → specs.inG W L c → specs.at L last.new c ≤ t)
+      × ((v : ℕ) → t < v → specs.bt bucket.new v ≡ specs.bt bucket.old v)
+    }
+{
+    let mut k: usize = 0;
+    while k < ps.len() {
+        let q = ps[k];
+        let ax = q.0 / 100;
+        let ay = q.1 / 100;
+        let i0 = ax.saturating_sub(r);
+        let hi = ax + r;
+        let i1 = if hi < W { hi } else { W - 1 };
+        let j0 = ay.saturating_sub(r);
+        let hj = ay + r;
+        let j1 = if hj < L { hj } else { L - 1 };
+        let mut i = i0;
+        while i <= i1 {
+            let mut j = j0;
+            while j <= j1 {
+                if ind(r, ax, ay, i, j) {
+                    let c = (i * L + j) as usize;
+                    if last[c] != t {
+                        let old = last[c];
+                        bucket[old as usize] = bucket[old as usize] - 1;
+                        last[c] = t;
+                        bucket[t as usize] = bucket[t as usize] + 1;
+                    }
+                }
+                j += 1;
+            }
+            i += 1;
+        }
+        k += 1;
+    }
+}
+
+/// The sum of the bucket entries `v = a..b` (inclusive): the history count read from the
+/// histogram (`specs.bsum`).  `a ≤ b < length bucket`.
+#[total]
+fn bsum(bucket: &Vec<u64>, a: u64, b: u64) -> u64
+    requires {
+        (a ≤ b) × (b < length bucket.now) × (specs.bsum bucket.now a b ≤ 2 ^ 64 - 1)
+    }
+    ensures { result ≡ specs.bsum bucket.now a b }
+{
+    let mut s: u64 = 0;
+    let mut v: u64 = a;
+    while v <= b {
+        s += bucket[v as usize];
+        v += 1;
+    }
+    s
+}
+
+/// The history of the reference algorithm §3.2: for each time `t = 1..T`, mark the rows of
+/// time `t` (`mark_time`) and write the series row `(t, I(t), h(t))`: `I(t) = bucket[t]` and
+/// `h(t)` the window count `w(t) = Σ_{v = lo(t)}^{t} bucket[v]` for `K ≥ 1` (`lo(t)` the
+/// lower boundary of the window, `lo k t` of DEF-6 with `k = K`) or the union count
+/// `u(t) = Σ_{v = 1}^{t} bucket[v]` for `K ≤ 0`.  `blocks` are the positions of each time.
+#[total]
+pub fn history(W: u64, L: u64, r: u64, K: i64, T: u64, N: u64,
+               blocks: &[Vec<(u64, u64)>], last: &mut Vec<u64>, bucket: &mut Vec<u64>)
+    -> Vec<(u64, u64, u64)>
+    requires {
+        (1 ≤ W) × (1 ≤ L) × (W ≤ 21474836) × (L ≤ 21474836) × (r ≤ 1000000)
+      × (T ≤ 999999999) × (N ≤ 999999999)
+      × specs.wfK K T
+      × (length blocks.now ≡ T)
+      × ((i : ℕ) → i < T → (length (specs.blk blocks.now i) ≡ N) × specs.PosBnd W L (specs.blk blocks.now i))
+      × (length last.old ≡ W * L)
+      × ((c : ℕ × ℕ) → specs.inG W L c → specs.at L last.old c ≡ 0)
+      × (length bucket.old ≡ T + 1)
+      × ((v : ℕ) → v ≤ T → specs.bt bucket.old v ≡ cond (eqb v 0) (W * L) 0)
+      × (1 ≤ T)
+    }
+    ensures {
+        result ≡ specs.seriesUpTo r K (specs.traceOf W L N T blocks.now) T
+      × ((c : ℕ × ℕ) → specs.inG W L c
+          → specs.at L last.new c ≡ specs.last r (specs.traceOf W L N T blocks.now) T c)
+      × ((v : ℕ) → v ≤ T
+          → specs.bt bucket.new v ≡ specs.bucket r (specs.traceOf W L N T blocks.now) T v)
+      × (specs.bt bucket.new T ≡ specs.instCount r (specs.traceOf W L N T blocks.now) T)
+      × (length last.new ≡ W * L)
+      × (length bucket.new ≡ T + 1)
+    }
+{
+    let mut i: u64 = 0;
+    let mut series: Vec<(u64, u64, u64)> = Vec::new();
+    while i < T {
+        let ps = blocks[i as usize].as_slice();
+        let t = i + 1;
+        mark_time(W, L, r, t, ps, last, bucket);
+        let covered = bucket[t as usize];
+        let h: u64 = if K > 0 {
+            let k: u64 = K as u64;
+            let lo: u64 = if t + 1 <= k { 1 } else { t + 1 - k };
+            bsum(bucket, lo, t)
+        } else {
+            bsum(bucket, 1, t)
+        };
+        series.push((t, covered, h));
+        i += 1;
+    }
+    series
+}
+
+
+/// the mode of DEF-9: `union` for K ≤ 0, `window_mean` for K ≥ 1
+#[derive(Clone, Copy)]
+pub enum Mode {
+    Union,
+    WindowMean,
+}
+
+/// the abstract output record of DEF-9: the series rows and the summary fields
+#[derive(Drop)]
+pub struct Out {
+    pub series: Vec<(u64, u64, u64)>,
+    pub mode: Mode,
+    pub windowSum: u64,
+    pub windowCount: u64,
+    pub duration: u64,
+    pub totalCells: u64,
+    pub finalUnion: u64,
+    pub percentNum: u64,
+    pub percentDen: u64,
+    pub areaW: u64,
+    pub areaL: u64,
+    pub radiusM: u64,
+    pub history: i64,
+}
+
+/// The window sum `N` of DEF-8 for K ≥ 1: the sum of the `history_cells` column of the
+/// series rows of times K..T (`specs.hsum`).
+#[total]
+fn wsum(K: u64, T: u64, series: &Vec<(u64, u64, u64)>) -> u64
+    requires {
+        (1 ≤ K) × (K ≤ T)
+      × (length series.now ≡ T)
+      × (specs.hsum series.now K T ≤ 2 ^ 64 - 1)
+    }
+    ensures { result ≡ specs.hsum series.now K T }
+{
+    let lo = K - 1;
+    let n = T - lo;
+    let mut s: u64 = 0;
+    let mut i: u64 = 0;
+    while i < n {
+        let row = series[(lo + i) as usize];
+        s = s + row.2;
+        i = i + 1;
+    }
+    s
+}
+
+/// The summary integers of DEF-8 from the series rows and the bucket histogram:
+/// `N` (the window sum or the union), `C` (the window count), `P = 100·N`,
+/// `D = C·W·L`, and `u(T)`.
+#[total]
+pub fn summary(W: u64, L: u64, K: i64, T: u64,
+               series: &Vec<(u64, u64, u64)>, bucket: &Vec<u64>)
+    -> (u64, u64, u64, u64, u64)
+    requires {
+        (1 ≤ W) × (1 ≤ L) × (W ≤ 21474836) × (L ≤ 21474836)
+      × (1 ≤ T) × (T ≤ 999999999)
+      × specs.wfK K T
+      × (length series.now ≡ T)
+      × (length bucket.now ≡ T + 1)
+      × (specs.bsum bucket.now 1 T ≤ 2 ^ 64 - 1)
+      × (specs.hsum series.now (specs.kWin K) T ≤ 2 ^ 64 - 1)
+      × (100 * specs.sumOf K T series.now bucket.now ≤ 2 ^ 64 - 1)
+      × (101 * T * W * L ≤ 2 ^ 63 - 1)
+    }
+    ensures {
+        result.0 ≡ specs.sumOf K T series.now bucket.now
+      × result.1 ≡ specs.wcountN K T
+      × result.2 ≡ 100 * specs.sumOf K T series.now bucket.now
+      × result.3 ≡ specs.wcountN K T * (W * L)
+      × result.4 ≡ specs.bsum bucket.now 1 T
+    }
+{
+    let cells = W * L;
+    let finalUnion = bsum(bucket, 1, T);
+    let mut windowSum: u64 = finalUnion;
+    let mut windowCount: u64 = 1;
+    if K > 0 {
+        let k: u64 = K as u64;
+        windowSum = wsum(k, T, series);
+        windowCount = T - k + 1;
+    }
+    let pnum = 100 * windowSum;
+    let pden = windowCount * cells;
+    (windowSum, windowCount, pnum, pden, finalUnion)
+}
+
+/// The abstract output record of DEF-9: the history (the series rows of the trace
+/// `specs.traceOf W L N T blocks`) and the summary of DEF-8.  `blocks` are the positions of
+/// each time `t = 1..T`; `last` and `bucket` are the state arrays (`length last = W·L`,
+/// `length bucket = T + 1`, all 0 except `bucket[0] = W·L`).
+#[total]
+pub fn output(W: u64, L: u64, r: u64, K: i64, T: u64, N: u64,
+              blocks: &[Vec<(u64, u64)>], last: &mut Vec<u64>, bucket: &mut Vec<u64>)
+    -> Out
+    requires {
+        (1 ≤ W) × (1 ≤ L) × (W ≤ 21474836) × (L ≤ 21474836) × (r ≤ 1000000)
+      × (T ≤ 999999999) × (N ≤ 999999999) × (1 ≤ T)
+      × specs.wfK K T
+      × (length blocks.now ≡ T)
+      × ((i : ℕ) → i < T → (length (specs.blk blocks.now i) ≡ N) × specs.PosBnd W L (specs.blk blocks.now i))
+      × (length last.old ≡ W * L)
+      × ((c : ℕ × ℕ) → specs.inG W L c → specs.at L last.old c ≡ 0)
+      × (length bucket.old ≡ T + 1)
+      × ((v : ℕ) → v ≤ T → specs.bt bucket.old v ≡ cond (eqb v 0) (W * L) 0)
+      × (101 * T * W * L ≤ 2 ^ 63 - 1)
+    }
+    ensures {
+        result.series ≡ specs.seriesUpTo r K (specs.traceOf W L N T blocks.now) T
+      × result.windowSum ≡ specs.nsum r K (specs.traceOf W L N T blocks.now)
+      × result.windowCount ≡ specs.wcountOf K (specs.traceOf W L N T blocks.now)
+      × result.duration ≡ T
+      × result.totalCells ≡ W * L
+      × result.finalUnion ≡ specs.uCount r (specs.traceOf W L N T blocks.now) T
+      × result.percentNum ≡ specs.percentNum r K (specs.traceOf W L N T blocks.now)
+      × result.percentDen ≡ specs.percentDen K (specs.traceOf W L N T blocks.now)
+      × result.areaW ≡ W
+      × result.areaL ≡ L
+      × result.radiusM ≡ r
+      × result.history ≡ K
+      × ((specs.windowed K ≡ true → result.mode ≡ types.Mode.WindowMean))
+      × ((specs.windowed K ≡ false → result.mode ≡ types.Mode.Union))
+    }
+{
+    let series = history(W, L, r, K, T, N, blocks, last, bucket);
+    let (ws, wc, pn, pd, fu) = summary(W, L, K, T, &series, bucket);
+    let mode = if K > 0 { Mode::WindowMean } else { Mode::Union };
+    Out {
+        series: series,
+        mode: mode,
+        windowSum: ws,
+        windowCount: wc,
+        duration: T,
+        totalCells: W * L,
+        finalUnion: fu,
+        percentNum: pn,
+        percentDen: pd,
+        areaW: W,
+        areaL: L,
+        radiusM: r,
+        history: K,
+    }
+}
+
+/// The output record of an empty trace (`T = 0`, REQ-E-23): no series row, `N = 0`, `C = 1`,
+/// `mode = union`, `final_union_cells = 0`, `percent_num = 0`, `percent_den = W·L`.
+#[total]
+pub fn emptyOut(W: u64, L: u64, r: u64, K: i64) -> Out
+    requires {
+        (1 ≤ W) × (1 ≤ L) × (W ≤ 21474836) × (L ≤ 21474836) × (r ≤ 1000000) × specs.wfK K 0
+    }
+    ensures {
+        result.series ≡ [] × result.windowSum ≡ 0 × result.windowCount ≡ 1 × result.duration ≡ 0
+      × result.totalCells ≡ W * L × result.finalUnion ≡ 0 × result.percentNum ≡ 0
+      × result.percentDen ≡ W * L × result.areaW ≡ W × result.areaL ≡ L × result.radiusM ≡ r
+      × result.history ≡ K × result.mode ≡ types.Mode.Union
+    }
+{
+    Out {
+        series: Vec::new(),
+        mode: Mode::Union,
+        windowSum: 0,
+        windowCount: 1,
+        duration: 0,
+        totalCells: W * L,
+        finalUnion: 0,
+        percentNum: 0,
+        percentDen: W * L,
+        areaW: W,
+        areaL: L,
+        radiusM: r,
+        history: K,
+    }
+}

@@ -1,0 +1,678 @@
+-- Lemmas of the history step of the verified core: the rows built from the per-time
+-- position lists (`rowsBlk`, `rowsAll`) and the coverage `covB` of the trace `traceOf`.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, leb, ltb, true, [], ℕ, refl, inl, inr, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌,
+    ◌++◌, ◌↔◌, ◌⊎◌, ◌&&◌, ◌||◌, ◌≢◌, ◌/◌, ◌%◌, eqb, not, length, take, drop
+from std.Path use ap, sym, ◌∙◌
+from std.Option use some, none, some-injective
+from native.List use get_or, get_elem?, get_elem?-eq-get_or, take-suc, take-length, get_or-mem
+from native.Bool use eqb-eq-true_iff, eqb-eq-false_iff, ltb-eq-true_iff, ltb-eq-false_iff,
+    leb-eq-true_iff, leb-eq-false_iff
+from std.Bool use and-eq-true_iff, or-eq-true_iff
+from native.Nat use one-mul, add-suc, add_assoc, zero-add, add-zero, suc-mul, add-mul, zero-mul
+from std.List use Mem
+from Rattle.kcore.specs.Lemmas use bool-cases, eqb-self, eta, or-false, countG-cong, sumf-zeros, cnt-cong,
+    sumf-cong, bool-ext, bool-false, cnt-alltrue, cond-le,
+    ltb-suc, cnt-zero, countG-le, sumf-ge, sumf-split, sumf-suc, sumf-le
+from Rattle.kcore.specs use
+    anyCov, inDisk, anchor, anyPos, inG, inGb, covB, rowsBlk, rowsAll, blk, traceOf, Row, mkRow,
+    instCount, countG, sumf, cnt, sigma, bt, at, last, bucket, uCount, wCount, hcol, seriesUpTo, lo, Trace,
+    windowed, kWin, nsum, wcountOf, percentNum, percentDen, s8
+from RattleIntegers.Integer use ℤ, pos, negsuc, positive_part, ◌≤ℤ◌, ◌<ℤ◌
+
+-- ---- anyCov over appended lists and blocks ------------------------------------------
+
+pub anyCov-append : (r N t : ℕ) (c : ℕ × ℕ) (xs ys : List Row)
+    → anyCov r N t c (xs ++ ys) ≡ (anyCov r N t c xs || anyCov r N t c ys)
+anyCov-append r N t c [] ys = refl
+anyCov-append r N t c (row ∷ rest) ys =
+  let B : Bool = eqb row.time t && ltb row.dev N && inDisk r (anchor (row.xCm, row.yCm)) c in
+  elim (bool-cases B)
+    [ inl hb ↦ rw hb refl
+    | inr hb ↦ rw hb (rw (anyCov-append r N t c rest ys) refl) ]
+
+pub anyCov-blk-ne : (r N s t k : ℕ) (c : ℕ × ℕ) (ps : List (ℕ × ℕ)) → s ≢ t
+    → anyCov r N t c (rowsBlk s k ps) ≡ false
+anyCov-blk-ne r N s t k c [] hne = refl
+anyCov-blk-ne r N s t k c (q ∷ qs) hne =
+  let h1 : eqb s t ≡ false = (eqb-eq-false_iff s t).1 hne in
+  rw h1 (anyCov-blk-ne r N s t (k + 1) c qs hne)
+
+pub anyCov-blk-t : (r N t k : ℕ) (c : ℕ × ℕ) (ps : List (ℕ × ℕ)) → k + length ps ≤ N
+    → anyCov r N t c (rowsBlk t k ps) ≡ anyPos r ps c
+anyCov-blk-t r N t k c [] h = refl
+anyCov-blk-t r N t k c (q ∷ qs) h =
+  let hlt : ltb k N ≡ true = (ltb-eq-true_iff k N).1 (omega h) in
+  let heq : eqb t t ≡ true = eqb-self t in
+  let hanc : inDisk r (anchor (q.0, q.1)) c ≡ inDisk r (anchor q) c =
+    ap (λ x. inDisk r (anchor x) c) (eta q) in
+  let ih : anyCov r N t c (rowsBlk t (k + 1) qs) ≡ anyPos r qs c =
+    anyCov-blk-t r N t (k + 1) c qs (omega h) in
+  rw heq (rw hlt (rw hanc (rw ih refl)))
+
+pub anyCov-rowsAll-hi : (r N t i : ℕ) (c : ℕ × ℕ) (pss : List (List (ℕ × ℕ))) → t < i
+    → anyCov r N t c (rowsAll i pss) ≡ false
+anyCov-rowsAll-hi r N t i c [] h = refl
+anyCov-rowsAll-hi r N t i c (ps ∷ pss) h =
+  let hne : i ≢ t = λ e. absurd (omega (h, e)) in
+  rw (anyCov-append r N t c (rowsBlk i 0 ps) (rowsAll (i + 1) pss))
+    (rw (anyCov-blk-ne r N i t 0 c ps hne)
+      (rw (anyCov-rowsAll-hi r N t (i + 1) c pss (omega h)) refl))
+
+-- the block at time i = t is the head block of the list
+pub anyCov-rowsAll-eq : (r N t i : ℕ) (c : ℕ × ℕ) (ps : List (ℕ × ℕ)) (pss : List (List (ℕ × ℕ)))
+    → i ≡ t → length ps ≤ N → anyCov r N t c (rowsAll i (ps ∷ pss)) ≡ anyPos r ps c
+anyCov-rowsAll-eq r N t i c ps pss e hl =
+  rw e (rw (anyCov-append r N t c (rowsBlk t 0 ps) (rowsAll (t + 1) pss))
+    (rw (anyCov-blk-t r N t 0 c ps (rw (zero-add (length ps)) hl))
+      (rw (anyCov-rowsAll-hi r N t (t + 1) c pss (omega)) (or-false (anyPos r ps c)))))
+
+pub anyCov-rowsAll-lo : (r N t i : ℕ) (c : ℕ × ℕ) (pss : List (List (ℕ × ℕ)))
+    → i ≤ t → t < i + length pss → length (blk pss (t - i)) ≤ N
+    → anyCov r N t c (rowsAll i pss) ≡ anyPos r (blk pss (t - i)) c
+anyCov-rowsAll-lo r N t i c [] hle hlt hl = absurd (omega (hle, hlt))
+anyCov-rowsAll-lo r N t i c (ps ∷ pss) hle hlt hl =
+  let cases : (i ≡ t) ⊎ (i < t) = omega hle in
+  elim cases
+    [ inl e ↦
+        let q : t - i ≡ 0 = omega e in
+        let hbl : blk (ps ∷ pss) (t - i) ≡ ps = rw q refl in
+        rw hbl (anyCov-rowsAll-eq r N t i c ps pss e (rw hbl at hl))
+    | inr l ↦
+        let hne : i ≢ t = λ e. absurd (omega (l, e)) in
+        let q : t - i ≡ suc (t - i - 1) = omega l in
+        let hbl0 : blk (ps ∷ pss) (suc (t - i - 1)) ≡ blk pss (t - i - 1) = refl in
+        let hbl : blk (ps ∷ pss) (t - i) ≡ blk pss (t - i - 1) = ap (λ n. blk (ps ∷ pss) n) q ∙ hbl0 in
+        let hi1 : t - (i + 1) ≡ t - i - 1 = omega l in
+        let hl' : length (blk pss (t - (i + 1))) ≤ N = rw hi1 (rw hbl at hl) in
+        let ih0 : anyCov r N t c (rowsAll (i + 1) pss) ≡ anyPos r (blk pss (t - (i + 1))) c =
+          anyCov-rowsAll-lo r N t (i + 1) c pss (omega l) (omega hlt) hl' in
+        let ih : anyCov r N t c (rowsAll (i + 1) pss) ≡ anyPos r (blk pss (t - i - 1)) c = rw (sym hi1) ih0 in
+        rw hbl (rw (anyCov-append r N t c (rowsBlk i 0 ps) (rowsAll (i + 1) pss))
+          (rw (anyCov-blk-ne r N i t 0 c ps hne) (rw ih refl))) ]
+
+-- ---- covB of the trace is the union over the block of its time -----------------------
+
+pub inGb-true : (W L : ℕ) (c : ℕ × ℕ) → inG W L c → inGb W L c ≡ true
+inGb-true W L c hg =
+  (and-eq-true_iff (ltb c.0 W) (ltb c.1 L)).1
+    ((ltb-eq-true_iff c.0 W).1 hg.0, (ltb-eq-true_iff c.1 L).1 hg.1)
+
+pub covB-blk : (r W L N T n : ℕ) (c : ℕ × ℕ) (pss : List (List (ℕ × ℕ)))
+    → suc n ≤ length pss → ((i : ℕ) → i < length pss → length (blk pss i) ≤ N)
+    → inG W L c → covB r (traceOf W L N T pss) (suc n) c ≡ anyPos r (blk pss n) c
+covB-blk r W L N T n c pss hle hlen hg =
+  let hgt : inGb W L c ≡ true = inGb-true W L c hg in
+  let h0 : anyCov r N (suc n) c (rowsAll 1 pss) ≡ anyPos r (blk pss (suc n - 1)) c =
+    anyCov-rowsAll-lo r N (suc n) 1 c pss (omega) (omega hle)
+      (hlen (suc n - 1) (omega hle)) in
+  let q : suc n - 1 ≡ n = omega in
+  let hlo : anyCov r N (suc n) c (rowsAll 1 pss) ≡ anyPos r (blk pss n) c =
+    h0 ∙ ap (λ m. anyPos r (blk pss m) c) q in
+  rw hgt (rw hlo refl)
+
+pub instCount-blk : (r W L N T n : ℕ) (pss : List (List (ℕ × ℕ)))
+    → suc n ≤ length pss → ((i : ℕ) → i < length pss → length (blk pss i) ≤ N)
+    → instCount r (traceOf W L N T pss) (suc n) ≡ countG W L (λ c. anyPos r (blk pss n) c)
+instCount-blk r W L N T n pss hle hlen =
+  sym (countG-cong W L (λ c. covB r (traceOf W L N T pss) (suc n) c) (λ c. anyPos r (blk pss n) c)
+    (λ c hc. sym (covB-blk r W L N T n c pss hle hlen hc)))
+
+-- ---- sums and counts: the layer cake over the bucket values --------------------------
+
+pub sumf-add : (n : ℕ) (f g : ℕ → ℕ) → sumf (λ k. f k + g k) n ≡ sumf f n + sumf g n
+sumf-add zero f g = refl
+sumf-add (suc n) f g = rw (sumf-add n f g) omega
+
+pub sumf-comm : (n m : ℕ) (g : ℕ → ℕ → ℕ)
+    → sumf (λ v. sumf (λ i. g v i) m) n ≡ sumf (λ i. sumf (λ v. g v i) n) m
+sumf-comm zero m g = sym (sumf-zeros m)
+sumf-comm (suc n) m g =
+  let e1 : sumf (λ i. sumf (λ v. g v i) (suc n)) m ≡ sumf (λ i. sumf (λ v. g v i) n + g n i) m =
+    sumf-cong m (λ i. sumf (λ v. g v i) (suc n)) (λ i. sumf (λ v. g v i) n + g n i) (λ i hi. refl) in
+  rw e1 (rw (sumf-add m (λ i. sumf (λ v. g v i) n) (λ i. g n i))
+    (rw (sumf-comm n m g) refl))
+
+pub and-true : (a : Bool) → a && true ≡ a
+and-true true = refl
+and-true false = refl
+
+pub and-or : (a b c : Bool) → a && (b || c) ≡ ((a && b) || (a && c))
+and-or true b c = refl
+and-or false b c = refl
+
+pub cnt-or : (n : ℕ) (p q : ℕ → Bool) → ((j : ℕ) → j < n → p j ≡ true → q j ≡ false)
+    → cnt (λ j. p j || q j) n ≡ cnt p n + cnt q n
+cnt-or zero p q h = refl
+cnt-or (suc n) p q h =
+  let hstep : cond (p n || q n) 1 0 ≡ cond (p n) 1 0 + cond (q n) 1 0 =
+    elim (bool-cases (p n))
+      [ inl hp ↦ rw (h n omega hp) (rw hp refl)
+      | inr hp ↦ rw hp (sym (zero-add (cond (q n) 1 0))) ] in
+  rw (cnt-or n p q (λ j hj. h j (omega hj))) (rw hstep omega)
+
+-- the layer cake of one row: the counts of the level sets add up to the count of the range
+pub cnt-layers : (L : ℕ) (h : ℕ → ℕ) (a m : ℕ)
+    → sumf (λ k. cnt (λ j. eqb (h j) (a + k)) L) m
+      ≡ cnt (λ j. leb a (h j) && ltb (h j) (a + m)) L
+cnt-layers L h a zero =
+  sym (cnt-zero (λ j. leb a (h j) && ltb (h j) (a + 0)) L
+    (λ j hj.
+      bool-false (leb a (h j) && ltb (h j) (a + 0)) (λ hp.
+        let b1 = (and-eq-true_iff (leb a (h j)) (ltb (h j) (a + 0))).0 hp in
+        absurd (omega ((leb-eq-true_iff a (h j)).0 b1.0,
+                       (ltb-eq-true_iff (h j) (a + 0)).0 b1.1)))))
+cnt-layers L h a (suc m) =
+  let eA : a + suc m ≡ suc (a + m) = add-suc a m in
+  let eAs : (a + m) + 1 ≡ suc (a + m) = add-suc (a + m) 0 ∙ ap suc (add-zero (a + m)) in
+  let P : ℕ → Bool = λ j. leb a (h j) && ltb (h j) (a + m) in
+  let Q : ℕ → Bool = λ j. leb a (h j) && eqb (h j) (a + m) in
+  let hpred : (j : ℕ) → j < L → (leb a (h j) && ltb (h j) (a + suc m)) ≡ (P j || Q j) =
+    λ j hj.
+      rw eA (rw (sym eAs) (rw (ap (λ b. leb a (h j) && b) (ltb-suc (h j) (a + m)))
+        (rw (and-or (leb a (h j)) (ltb (h j) (a + m)) (eqb (h j) (a + m))) refl))) in
+  let hdisj : (j : ℕ) → j < L → P j ≡ true → Q j ≡ false =
+    λ j hj hp.
+      let a1 = (and-eq-true_iff (leb a (h j)) (ltb (h j) (a + m))).0 hp in
+      let hlt : h j < a + m = (ltb-eq-true_iff (h j) (a + m)).0 a1.1 in
+      bool-false (Q j) (λ hq.
+        let b1 = (and-eq-true_iff (leb a (h j)) (eqb (h j) (a + m))).0 hq in
+        let heq : h j ≡ a + m = (eqb-eq-true_iff (h j) (a + m)).0 b1.1 in
+        absurd (omega (hlt, heq))) in
+  let eqQ : (j : ℕ) → j < L → Q j ≡ eqb (h j) (a + m) =
+    λ j hj.
+      bool-ext (Q j) (eqb (h j) (a + m))
+        ( (λ hq. ((and-eq-true_iff (leb a (h j)) (eqb (h j) (a + m))).0 hq).1)
+        , λ heq. (and-eq-true_iff (leb a (h j)) (eqb (h j) (a + m))).1
+            ( (leb-eq-true_iff a (h j)).1 (omega ((eqb-eq-true_iff (h j) (a + m)).0 heq))
+            , heq ) ) in
+  let eC : cnt (λ j. leb a (h j) && ltb (h j) (a + suc m)) L ≡ cnt (λ j. P j || Q j) L =
+    cnt-cong L (λ j. leb a (h j) && ltb (h j) (a + suc m)) (λ j. P j || Q j) hpred in
+  let eD : cnt (λ j. P j || Q j) L ≡ cnt P L + cnt Q L = cnt-or L P Q hdisj in
+  let eE : cnt Q L ≡ cnt (λ j. eqb (h j) (a + m)) L =
+    cnt-cong L Q (λ j. eqb (h j) (a + m)) eqQ in
+  rw eC (rw eD (rw eE (rw (cnt-layers L h a m) refl)))
+
+-- the layer cake over the grid: the bucket sum over a..t is the count #{ c in G : a <= f c }
+pub countG-layers : (W L : ℕ) (f : ℕ × ℕ → ℕ) (a t : ℕ) → a ≤ t
+    → ((c : ℕ × ℕ) → inG W L c → f c ≤ t)
+    → sigma (λ v. countG W L (λ c. eqb (f c) v)) a t ≡ countG W L (λ c. leb a (f c))
+countG-layers W L f a t hal hb =
+  let eAm : a + (t - a + 1) ≡ t + 1 = omega hal in
+  let rowEq : (c0 : ℕ) → c0 < W
+      → sumf (λ i. cnt (λ j. eqb (f (c0, j)) (a + i)) L) (t - a + 1)
+        ≡ cnt (λ j. leb a (f (c0, j))) L =
+    λ c0 hc0.
+      let h1 : sumf (λ i. cnt (λ j. eqb (f (c0, j)) (a + i)) L) (t - a + 1)
+            ≡ cnt (λ j. leb a (f (c0, j)) && ltb (f (c0, j)) (a + (t - a + 1))) L =
+        cnt-layers L (λ j. f (c0, j)) a (t - a + 1) in
+      let h2 : cnt (λ j. leb a (f (c0, j)) && ltb (f (c0, j)) (a + (t - a + 1))) L
+            ≡ cnt (λ j. leb a (f (c0, j)) && ltb (f (c0, j)) (t + 1)) L =
+        cnt-cong L (λ j. leb a (f (c0, j)) && ltb (f (c0, j)) (a + (t - a + 1)))
+          (λ j. leb a (f (c0, j)) && ltb (f (c0, j)) (t + 1))
+          (λ j hj. ap (λ n. leb a (f (c0, j)) && ltb (f (c0, j)) n) eAm) in
+      let h3 : cnt (λ j. leb a (f (c0, j)) && ltb (f (c0, j)) (t + 1)) L
+            ≡ cnt (λ j. leb a (f (c0, j))) L =
+        cnt-cong L (λ j. leb a (f (c0, j)) && ltb (f (c0, j)) (t + 1))
+          (λ j. leb a (f (c0, j)))
+          (λ j hj.
+            let hl : ltb (f (c0, j)) (t + 1) ≡ true =
+              (ltb-eq-true_iff (f (c0, j)) (t + 1)).1 (omega (hb (c0, j) (hc0, hj))) in
+            rw hl (and-true (leb a (f (c0, j))))) in
+      h1 ∙ h2 ∙ h3 in
+  let eSwap : sumf (λ i. sumf (λ c0. cnt (λ j. eqb (f (c0, j)) (a + i)) L) W) (t - a + 1)
+        ≡ sumf (λ c0. sumf (λ i. cnt (λ j. eqb (f (c0, j)) (a + i)) L) (t - a + 1)) W =
+    sumf-comm (t - a + 1) W (λ i c0. cnt (λ j. eqb (f (c0, j)) (a + i)) L) in
+  let eRow : sumf (λ c0. sumf (λ i. cnt (λ j. eqb (f (c0, j)) (a + i)) L) (t - a + 1)) W
+        ≡ sumf (λ c0. cnt (λ j. leb a (f (c0, j))) L) W =
+    sumf-cong W (λ c0. sumf (λ i. cnt (λ j. eqb (f (c0, j)) (a + i)) L) (t - a + 1))
+      (λ c0. cnt (λ j. leb a (f (c0, j))) L) rowEq in
+  eSwap ∙ eRow
+
+pub sumf-const : (n c : ℕ) → sumf (λ k. c) n ≡ n * c
+sumf-const zero c = sym (zero-mul c)
+sumf-const (suc n) c = rw (sumf-const n c) (sym (suc-mul n c))
+
+pub countG-alltrue : (W L : ℕ) → countG W L (λ c. true) ≡ W * L
+countG-alltrue W L =
+  sumf-cong W (λ i. cnt (λ j. true) L) (λ i. L) (λ i hi. cnt-alltrue L) ∙ sumf-const W L
+
+-- ---- the state after one time step ---------------------------------------------------
+
+pub eqb-cond-lt : (b : Bool) (t old v : ℕ) → v < t
+    → eqb (cond b t old) v ≡ (not b && eqb old v)
+eqb-cond-lt b t old v hv =
+  let hne : t ≢ v = λ e. absurd (omega (hv, e)) in
+  let he : eqb t v ≡ false = (eqb-eq-false_iff t v).1 hne in
+  elim (bool-cases b)
+    [ inl hb ↦ rw hb he
+    | inr hb ↦ rw hb refl ]
+
+pub eqb-cond-eq : (b : Bool) (t old : ℕ) → old < t → eqb (cond b t old) t ≡ b
+eqb-cond-eq b t old h =
+  let hne : old ≢ t = λ e. absurd (omega (h, e)) in
+  let he : eqb old t ≡ false = (eqb-eq-false_iff old t).1 hne in
+  elim (bool-cases b)
+    [ inl hb ↦ rw hb (eqb-self t)
+    | inr hb ↦ rw hb he ]
+
+pub next-state : (r W L N T n : ℕ) (pss : List (List (ℕ × ℕ))) (la ln bn : List ℕ)
+    → suc n ≤ T → suc n ≤ length pss
+    → ((i : ℕ) → i < length pss → length (blk pss i) ≤ N)
+    → ((c : ℕ × ℕ) → inG W L c → at L la c ≤ n)
+    → ((c : ℕ × ℕ) → inG W L c → at L la c ≡ last r (traceOf W L N T pss) n c)
+    → ((c : ℕ × ℕ) → inG W L c → at L ln c ≡ cond (anyPos r (blk pss n) c) (suc n) (at L la c))
+    → ((v : ℕ) → v < suc n → bt bn v
+        ≡ countG W L (λ c. not (anyPos r (blk pss n) c) && eqb (at L la c) v))
+    → (bt bn (suc n) ≡ countG W L (λ c. anyPos r (blk pss n) c))
+    → ((c : ℕ × ℕ) → inG W L c → at L ln c ≡ last r (traceOf W L N T pss) (suc n) c)
+    × ((v : ℕ) → v ≤ suc n → bt bn v ≡ bucket r (traceOf W L N T pss) (suc n) v)
+next-state r W L N T n pss la ln bn ht hle hlen lbnd entry e1 e2 e3 =
+  let τ : Trace = traceOf W L N T pss in
+  let h1 : 1 ≤ suc n = omega in
+  let i1 : (c : ℕ × ℕ) → inG W L c → at L ln c ≡ last r τ (suc n) c =
+    λ c hc.
+      let hb : anyPos r (blk pss n) c ≡ covB r τ (suc n) c =
+        sym (covB-blk r W L N T n c pss hle hlen hc) in
+      e1 c hc ∙ ap (λ b. cond b (suc n) (at L la c)) hb
+        ∙ ap (λ x. cond (covB r τ (suc n) c) (suc n) x) (entry c hc) in
+  let i2 : (v : ℕ) → v ≤ suc n → bt bn v ≡ bucket r τ (suc n) v =
+    λ v hv.
+      let cases : (v < suc n) ⊎ (v ≡ suc n) = omega hv in
+      elim cases
+        [ inl hlt ↦
+            let hpt : (c : ℕ × ℕ) → inG W L c
+                → (not (anyPos r (blk pss n) c) && eqb (at L la c) v) ≡ eqb (last r τ (suc n) c) v =
+              λ c hc.
+                let hb : anyPos r (blk pss n) c ≡ covB r τ (suc n) c =
+                  sym (covB-blk r W L N T n c pss hle hlen hc) in
+                let hstep : eqb (last r τ (suc n) c) v
+                    ≡ (not (covB r τ (suc n) c) && eqb (last r τ n c) v) =
+                  eqb-cond-lt (covB r τ (suc n) c) (suc n) (last r τ n c) v hlt in
+                sym (hstep ∙ ap (λ b. not b && eqb (last r τ n c) v) (sym hb)
+                      ∙ ap (λ x. not (anyPos r (blk pss n) c) && eqb x v) (sym (entry c hc))) in
+            let hcong : countG W L (λ c. not (anyPos r (blk pss n) c) && eqb (at L la c) v)
+                ≡ countG W L (λ c. eqb (last r τ (suc n) c) v) =
+              countG-cong W L (λ c. eqb (last r τ (suc n) c) v)
+                (λ c. not (anyPos r (blk pss n) c) && eqb (at L la c) v) hpt in
+            (e2 v hlt) ∙ hcong
+        | inr heq ↦
+            let hpt : (c : ℕ × ℕ) → inG W L c
+                → anyPos r (blk pss n) c ≡ eqb (last r τ (suc n) c) (suc n) =
+              λ c hc.
+                let hb : anyPos r (blk pss n) c ≡ covB r τ (suc n) c =
+                  sym (covB-blk r W L N T n c pss hle hlen hc) in
+                let hlt : last r τ n c < suc n = rw (sym (entry c hc)) (omega (lbnd c hc)) in
+                let hstep : eqb (last r τ (suc n) c) (suc n) ≡ covB r τ (suc n) c =
+                  eqb-cond-eq (covB r τ (suc n) c) (suc n) (last r τ n c) hlt in
+                sym (hstep ∙ sym hb) in
+            let hcong : countG W L (λ c. anyPos r (blk pss n) c)
+                ≡ countG W L (λ c. eqb (last r τ (suc n) c) (suc n)) =
+              countG-cong W L (λ c. eqb (last r τ (suc n) c) (suc n))
+                (λ c. anyPos r (blk pss n) c) hpt in
+            let r0 : bt bn (suc n) ≡ countG W L (λ c. eqb (last r τ (suc n) c) (suc n)) = e3 ∙ hcong in
+            rw heq r0 ] in
+  (i1, i2)
+
+pub last-le : (r : ℕ) (τ : Trace) (t : ℕ) (c : ℕ × ℕ) → last r τ t c ≤ t
+last-le r τ zero c = omega
+last-le r τ (suc t) c =
+  cond-le (covB r τ (suc t) c) (suc t) (last r τ t c) (omega (last-le r τ t c))
+
+-- ---- the history column at the abstract state (I3/I4/I5 of C3) ------------------------
+
+-- I5: bucket_t(t) = |S_t|; the column test `eqb (last t c) t` is `covB t c`
+pub last-eq : (r : ℕ) (τ : Trace) (n : ℕ) (c : ℕ × ℕ)
+    → eqb (last r τ (suc n) c) (suc n) ≡ covB r τ (suc n) c
+last-eq r τ n c = eqb-cond-eq (covB r τ (suc n) c) (suc n) (last r τ n c) (omega (last-le r τ n c))
+
+pub bucket-instCount : (r : ℕ) (τ : Trace) (t : ℕ) → 1 ≤ t
+    → bucket r τ t t ≡ instCount r τ t
+bucket-instCount r τ zero h = absurd (omega h)
+bucket-instCount r τ (suc n) h =
+  countG-cong τ.width τ.height (λ c. covB r τ (suc n) c)
+    (λ c. eqb (last r τ (suc n) c) (suc n)) (λ c hc. last-eq r τ n c)
+
+-- the window boundary lo of DEF-6: one past the small end, and t+1-k in the window
+pub lo-small : (k t : ℕ) → t + 1 ≤ k → lo k t ≡ 1
+lo-small k t h = rw ((leb-eq-true_iff (t + 1) k).1 h) refl
+
+pub lo-big : (k t : ℕ) → k < t + 1 → lo k t ≡ t + 1 - k
+lo-big k t h = rw ((leb-eq-false_iff (t + 1) k).1 h) refl
+
+-- the two regimes of K: windowed K is false for K <= 0 and true for 0 < K
+pub windowed-false : (K : ℤ) → K ≤ℤ pos 0 → windowed K ≡ false
+windowed-false (pos n) h = let hn : n ≡ 0 = omega h.by_parts in rw hn refl
+windowed-false (negsuc n) h = refl
+
+pub windowed-true : (K : ℤ) → (pos 0) <ℤ K → windowed K ≡ true
+windowed-true K h = (ltb-eq-true_iff 0 (positive_part K)).1 (omega h.by_parts)
+
+pub hcol-union : (r : ℕ) (K : ℤ) (τ : Trace) (t : ℕ) → K ≤ℤ pos 0
+    → hcol r K τ t ≡ uCount r τ t
+hcol-union r K τ t h = rw (windowed-false K h) refl
+
+pub hcol-window : (r : ℕ) (K : ℤ) (τ : Trace) (t : ℕ) → (pos 0) <ℤ K
+    → hcol r K τ t ≡ wCount r (kWin K) τ t
+hcol-window r K τ t h = rw (windowed-true K h) refl
+
+-- countG of a level set is invariant under a pointwise equal function
+pub countG-leb-cong : (W L : ℕ) (a : ℕ) (f g : ℕ × ℕ → ℕ)
+    → ((c : ℕ × ℕ) → inG W L c → f c ≡ g c)
+    → countG W L (λ c. leb a (f c)) ≡ countG W L (λ c. leb a (g c))
+countG-leb-cong W L a f g h =
+  countG-cong W L (λ c. leb a (g c)) (λ c. leb a (f c)) (λ c hc. ap (λ x. leb a x) (h c hc))
+
+-- the history column read off a state equal to (last t, bucket t): the union and window cases
+pub bsum-hcol-union : (r : ℕ) (K : ℤ) (τ : Trace) (t : ℕ) (f : ℕ × ℕ → ℕ)
+    → ((c : ℕ × ℕ) → inG τ.width τ.height c → f c ≡ last r τ t c)
+    → windowed K ≡ false
+    → countG τ.width τ.height (λ c. leb 1 (f c)) ≡ hcol r K τ t
+bsum-hcol-union r K τ t f hf hw =
+  countG-leb-cong τ.width τ.height 1 f (λ c. last r τ t c) hf ∙ rw hw refl
+
+pub bsum-hcol-window : (r : ℕ) (K : ℤ) (τ : Trace) (t k : ℕ) (f : ℕ × ℕ → ℕ)
+    → k ≡ kWin K
+    → ((c : ℕ × ℕ) → inG τ.width τ.height c → f c ≡ last r τ t c)
+    → windowed K ≡ true
+    → countG τ.width τ.height (λ c. leb (lo k t) (f c)) ≡ hcol r K τ t
+bsum-hcol-window r K τ t k f hk hf hw =
+  countG-leb-cong τ.width τ.height (lo k t) f (λ c. last r τ t c) hf
+    ∙ ap (λ a. countG τ.width τ.height (λ c. leb a (last r τ t c))) (ap (λ m. lo m t) hk)
+    ∙ rw hw refl
+
+-- ---- the invariants I1-I5 of C3 at the abstract state, and FC-3 --------------------
+
+-- I1: last(t, c) is the greatest time <= t at which c is covered (0 if none): it is an
+-- upper bound (last-le), every covered time s <= t is <= it, and it is itself a covered time
+pub I1-max : (r : ℕ) (τ : Trace) (t : ℕ) (c : ℕ × ℕ) (s : ℕ) → s ≤ t
+    → covB r τ s c ≡ true → s ≤ last r τ t c
+I1-max r τ zero c s hs hc = omega hs
+I1-max r τ (suc n) c s hs hc =
+  let cases : (s ≡ suc n) ⊎ (s ≤ n) = omega hs in
+  elim cases
+    [ inl e ↦ rw e (rw (sym (ap (λ m. covB r τ m c) e) ∙ hc) (omega hs))
+    | inr l ↦ elim (bool-cases (covB r τ (suc n) c))
+        [ inl hb ↦ rw hb (omega l)
+        | inr hb ↦ rw hb (I1-max r τ n c s l hc) ] ]
+
+pub I1-witness : (r : ℕ) (τ : Trace) (t : ℕ) (c : ℕ × ℕ) → last r τ t c ≢ 0
+    → covB r τ (last r τ t c) c ≡ true
+I1-witness r τ zero c h = absurd (h refl)
+I1-witness r τ (suc n) c h =
+  elim (bool-cases (covB r τ (suc n) c))
+    [ inl hb ↦ rw hb hb
+    | inr hb ↦ rw hb (I1-witness r τ n c (λ e. h (rw hb e))) ]
+
+pub I1 : (r : ℕ) (τ : Trace) (t : ℕ) (c : ℕ × ℕ)
+    → (last r τ t c ≤ t)
+  × ((s : ℕ) → s ≤ t → covB r τ s c ≡ true → s ≤ last r τ t c)
+  × (last r τ t c ≢ 0 → covB r τ (last r τ t c) c ≡ true)
+I1 r τ t c = (last-le r τ t c, λ s hs hc. I1-max r τ t c s hs hc, λ h. I1-witness r τ t c h)
+
+-- I2: bucket_t(v) = #{ c in G : last_t(c) = v } (the definition of DEF-7)
+pub I2 : (r : ℕ) (τ : Trace) (t v : ℕ)
+    → bucket r τ t v ≡ countG τ.width τ.height (λ c. eqb (last r τ t c) v)
+I2 r τ t v = refl
+
+-- I3: the union count u(t) = #{ c in G : last_t(c) >= 1 }; the K <= 0 column is u_t
+pub I3 : (r : ℕ) (K : ℤ) (τ : Trace) (t : ℕ) → K ≤ℤ pos 0
+    → hcol r K τ t ≡ uCount r τ t
+I3 = hcol-union
+
+-- I4: the window count w(t) = #{ c in G : last_t(c) >= lo(t) }; the K >= 1 column is w_t
+pub I4 : (r : ℕ) (K : ℤ) (τ : Trace) (t : ℕ) → (pos 0) <ℤ K
+    → hcol r K τ t ≡ wCount r (kWin K) τ t
+I4 = hcol-window
+
+-- I5: bucket_t(t) = |S_t|
+pub I5 : (r : ℕ) (τ : Trace) (t : ℕ) → 1 ≤ t → bucket r τ t t ≡ instCount r τ t
+I5 = bucket-instCount
+
+-- FC-3: after time t the state (last_t, bucket_t) satisfies I1-I5, and the history column
+-- is u_t for K <= 0 and w_t for K >= 1 (union = u_t, window = w_t)
+pub FC-3 : (r : ℕ) (K : ℤ) (τ : Trace) (t : ℕ) (c : ℕ × ℕ)
+    → (last r τ t c ≤ t)
+  × ((s : ℕ) → s ≤ t → covB r τ s c ≡ true → s ≤ last r τ t c)
+  × (last r τ t c ≢ 0 → covB r τ (last r τ t c) c ≡ true)
+  × ((v : ℕ) → bucket r τ t v ≡ countG τ.width τ.height (λ c'. eqb (last r τ t c') v))
+  × (hcol r K τ t ≡ cond (windowed K) (wCount r (kWin K) τ t) (uCount r τ t))
+  × ((1 ≤ t) → bucket r τ t t ≡ instCount r τ t)
+FC-3 r K τ t c =
+  ( last-le r τ t c
+  , λ s hs hc. I1-max r τ t c s hs hc
+  , λ h. I1-witness r τ t c h
+  , λ v. refl
+  , refl
+  , λ h. bucket-instCount r τ t h )
+
+-- ---- INV-4: the window boundary lo(t) and the cells that leave the window ------------
+
+pub lo-self : (k : ℕ) → 1 ≤ k → lo k k ≡ 1
+lo-self k h = lo-big k k (omega h) ∙ omega h
+
+pub lo-le : (k t : ℕ) → 1 ≤ k → 1 ≤ t → lo k t ≤ t
+lo-le k t hk ht =
+  elim (bool-cases (leb (t + 1) k))
+    [ inl hb ↦ rw hb (omega ht)
+    | inr hb ↦ rw hb (omega (hk, ht)) ]
+
+-- the boundary moves by one when t - K >= 1
+pub lo-step : (k t : ℕ) → 1 ≤ k → k ≤ t → lo k (suc t) ≡ lo k t + 1
+lo-step k t hk ht =
+  lo-big k (suc t) (omega ht)
+    ∙ (let e : suc t + 1 - k ≡ (t + 1 - k) + 1 = omega (hk, ht) in e)
+    ∙ sym (ap (λ x. x + 1) (lo-big k t (omega hk)))
+
+-- every cell whose last visit at time t-1 is t-K (the entry bucket[t-K] that the reference
+-- subtracts) is outside the window at time t exactly when it is not covered at time t
+pub inv4-leavers : (r k : ℕ) (τ : Trace) (n : ℕ) (c : ℕ × ℕ)
+    → 1 ≤ k → k ≤ suc n → last r τ n c ≡ suc n - k
+    → leb (lo k (suc n)) (last r τ (suc n) c) ≡ covB r τ (suc n) c
+inv4-leavers r k τ n c hk hkn e =
+  let hlo : lo k (suc n) ≡ suc n + 1 - k = lo-big k (suc n) (omega hk) in
+  rw hlo (rw e (elim (bool-cases (covB r τ (suc n) c))
+    [ inl hb ↦ rw hb ((leb-eq-true_iff (suc n + 1 - k) (suc n)).1 (omega (hk, hkn)))
+    | inr hb ↦ rw hb ((leb-eq-false_iff (suc n + 1 - k) (suc n - k)).1 (omega (hk, hkn))) ]))
+
+-- the entry subtracted is bucket_{t-1}(t-K) = #{ c in G : last_{t-1}(c) = t-K }
+pub inv4-entry : (r k : ℕ) (τ : Trace) (n : ℕ)
+    → countG τ.width τ.height (λ c. eqb (last r τ n c) (suc n - k)) ≡ bucket r τ n (suc n - k)
+inv4-entry r k τ n = refl
+
+-- the window at time t counts the cells of the window at time t-1 that are still at or above
+-- the new boundary lo(t), plus the cells covered at time t (no other cell enters or leaves)
+pub inv4-window : (r k : ℕ) (τ : Trace) (n : ℕ) → 1 ≤ k
+    → wCount r k τ (suc n) ≡ countG τ.width τ.height (λ c. covB r τ (suc n) c || leb (lo k (suc n)) (last r τ n c))
+inv4-window r k τ n hk =
+  countG-cong τ.width τ.height
+    (λ c. covB r τ (suc n) c || leb (lo k (suc n)) (last r τ n c))
+    (λ c. leb (lo k (suc n)) (last r τ (suc n) c))
+    (λ c hc. sym (elim (bool-cases (covB r τ (suc n) c))
+      [ inl hb ↦ rw hb (rw ((leb-eq-true_iff (lo k (suc n)) (suc n)).1 (omega (lo-le k (suc n) hk (omega)))) refl)
+      | inr hb ↦ rw hb refl ]))
+
+-- INV-4: the times are 1..T in order (the rows built by rowsBlk carry time t and dev k+i),
+-- the boundary is lo(t) = max(1, t-K+1) and moves by one when t-K >= 1, and every cell of
+-- the subtracted entry leaves the window exactly at that time
+pub rowsBlk-time : (t k : ℕ) (ps : List (ℕ × ℕ)) (i : ℕ) → i < length ps
+    → (get_or (rowsBlk t k ps) i (mkRow 0 0 0 0)).time ≡ t
+rowsBlk-time t k [] i hi = absurd (omega hi)
+rowsBlk-time t k (q ∷ qs) zero hi = refl
+rowsBlk-time t k (q ∷ qs) (suc j) hi = rowsBlk-time t (k + 1) qs j (omega hi)
+
+pub rowsBlk-dev : (t k : ℕ) (ps : List (ℕ × ℕ)) (i : ℕ) → i < length ps
+    → (get_or (rowsBlk t k ps) i (mkRow 0 0 0 0)).dev ≡ k + i
+rowsBlk-dev t k [] i hi = absurd (omega hi)
+rowsBlk-dev t k (q ∷ qs) zero hi = omega
+rowsBlk-dev t k (q ∷ qs) (suc j) hi =
+  let ih = rowsBlk-dev t (k + 1) qs j (omega hi) in omega ih
+
+-- ---- INV-4 (the statement) -------------------------------------------------------------
+
+pub INV-4 : (r : ℕ) (k : ℕ) (τ : Trace) (n : ℕ) → 1 ≤ k → k ≤ suc n
+    → (lo k (suc (suc n)) ≡ lo k (suc n) + 1)
+  × ((c : ℕ × ℕ) → last r τ n c ≡ suc n - k
+      → leb (lo k (suc n)) (last r τ (suc n) c) ≡ covB r τ (suc n) c)
+  × (countG τ.width τ.height (λ c. eqb (last r τ n c) (suc n - k)) ≡ bucket r τ n (suc n - k))
+  × (wCount r k τ (suc n)
+      ≡ countG τ.width τ.height (λ c. covB r τ (suc n) c || leb (lo k (suc n)) (last r τ n c)))
+INV-4 r k τ n hk hkn =
+  ( lo-step k (suc n) hk hkn
+  , λ c e. inv4-leavers r k τ n c hk hkn e
+  , inv4-entry r k τ n
+  , inv4-window r k τ n hk )
+
+-- the rows of a block are the rows of time t with id 0, 1, ... in order (one per (t, id))
+pub INV-4-rows : (t : ℕ) (ps : List (ℕ × ℕ)) (i : ℕ) → i < length ps
+    → ((get_or (rowsBlk t 0 ps) i (mkRow 0 0 0 0)).time ≡ t)
+  × ((get_or (rowsBlk t 0 ps) i (mkRow 0 0 0 0)).dev ≡ i)
+INV-4-rows t ps i hi =
+  let hd = rowsBlk-dev t 0 ps i hi in
+  (rowsBlk-time t 0 ps i hi, hd ∙ omega)
+
+-- ---- FC-7: for K = T the result equals the K <= 0 result --------------------------------
+
+pub windowed-pos : (n : ℕ) → 1 ≤ n → windowed (pos n) ≡ true
+windowed-pos n h = windowed-true (pos n) (record { by_parts = omega h })
+
+pub lo-at-top : (k t : ℕ) → 1 ≤ k → t ≤ k → lo k t ≡ 1
+lo-at-top k t hk htk =
+  let cases : (t + 1 ≤ k) ⊎ (t ≡ k) = omega htk in
+  elim cases
+    [ inl h ↦ lo-small k t h
+    | inr e ↦ rw e (lo-self k hk) ]
+
+pub wCount-uCount : (r k : ℕ) (τ : Trace) (t : ℕ) → 1 ≤ k → t ≤ k
+    → wCount r k τ t ≡ uCount r τ t
+wCount-uCount r k τ t hk htk =
+  countG-cong τ.width τ.height (λ c. leb 1 (last r τ t c)) (λ c. leb (lo k t) (last r τ t c))
+    (λ c hc. ap (λ a. leb a (last r τ t c)) (lo-at-top k t hk htk))
+
+pub hcol-pos : (r : ℕ) (τ : Trace) (t : ℕ) → 1 ≤ τ.duration → t ≤ τ.duration
+    → hcol r (pos τ.duration) τ t ≡ hcol r (negsuc 0) τ t
+hcol-pos r τ t h1 h2 =
+  rw (windowed-pos τ.duration h1) (wCount-uCount r τ.duration τ t h1 h2)
+
+pub series-pos : (r : ℕ) (τ : Trace) (t : ℕ) → 1 ≤ τ.duration → t ≤ τ.duration
+    → seriesUpTo r (pos τ.duration) τ t ≡ seriesUpTo r (negsuc 0) τ t
+series-pos r τ zero h1 h2 = refl
+series-pos r τ (suc n) h1 h2 =
+  rw (series-pos r τ n h1 (omega h2)) (rw (hcol-pos r τ (suc n) h1 h2) refl)
+
+pub fc7-nsum : (r : ℕ) (τ : Trace) → 1 ≤ τ.duration
+    → nsum r (pos τ.duration) τ ≡ nsum r (negsuc 0) τ
+fc7-nsum r τ h =
+  let D : ℕ = τ.duration in
+  let e1 : D - D + 1 ≡ 1 = omega h in
+  let e2 : D + 0 ≡ D = omega in
+  let e3 : D ≤ D = omega in
+  let h1 : nsum r (pos D) τ ≡ sigma (λ t. wCount r D τ t) D D =
+    rw (windowed-pos D h) refl in
+  let s1 : sigma (λ t. wCount r D τ t) D D ≡ sumf (λ i. wCount r D τ (D + i)) 1 =
+    ap (λ n. sumf (λ i. wCount r D τ (D + i)) n) e1 in
+  let s2 : sumf (λ i. wCount r D τ (D + i)) 1 ≡ wCount r D τ (D + 0) =
+    zero-add (wCount r D τ (D + 0)) in
+  let s3 : wCount r D τ (D + 0) ≡ wCount r D τ D = ap (λ m. wCount r D τ m) e2 in
+  let h2 : sigma (λ t. wCount r D τ t) D D ≡ wCount r D τ D = s1 ∙ s2 ∙ s3 in
+  h1 ∙ h2 ∙ wCount-uCount r D τ D h e3
+
+pub fc7-wcount : (τ : Trace) → 1 ≤ τ.duration
+    → wcountOf (pos τ.duration) τ ≡ wcountOf (negsuc 0) τ
+fc7-wcount τ h =
+  let e1 : τ.duration - τ.duration + 1 ≡ 1 = omega h in
+  rw (windowed-pos τ.duration h) e1
+
+pub FC-7 : (r : ℕ) (τ : Trace) → 1 ≤ τ.duration
+    → (nsum r (pos τ.duration) τ ≡ nsum r (negsuc 0) τ)
+  × (wcountOf (pos τ.duration) τ ≡ wcountOf (negsuc 0) τ)
+  × (percentNum r (pos τ.duration) τ ≡ percentNum r (negsuc 0) τ)
+  × (percentDen (pos τ.duration) τ ≡ percentDen (negsuc 0) τ)
+  × (seriesUpTo r (pos τ.duration) τ τ.duration ≡ seriesUpTo r (negsuc 0) τ τ.duration)
+FC-7 r τ h =
+  ( fc7-nsum r τ h
+  , fc7-wcount τ h
+  , ap (λ n. 100 * n) (fc7-nsum r τ h)
+  , ap (λ c. c * (τ.width * τ.height)) (fc7-wcount τ h)
+  , series-pos r τ τ.duration h (omega h) )
+
+-- ---- S8 and S13 for the history step: the per-time blocks of `history`, the trace
+-- ---- `traceOf` they build and the series and summary the implementation returns --------
+
+-- S8: W = L = 20, r = 3, T = 2, N = 2; device 0 at (0,0) and device 1 at (10,10), both times
+abbrev pub s8-blocks : List (List (ℕ × ℕ))
+s8-blocks = [ [ (0, 0), (1000, 1000) ], [ (0, 0), (1000, 1000) ] ]
+
+pub ex-s8-trace : traceOf 20 20 2 2 s8-blocks ≡ s8
+ex-s8-trace = refl
+
+-- S8, K <= 0 (union): series 40, 40; N = 40, D = 400
+pub ex-s8-k-neg :
+    seriesUpTo 3 (negsuc 0) (traceOf 20 20 2 2 s8-blocks) 2 ≡ [ (1, 40, 40), (2, 40, 40) ]
+  × nsum 3 (negsuc 0) (traceOf 20 20 2 2 s8-blocks) ≡ 40
+  × wcountOf (negsuc 0) (traceOf 20 20 2 2 s8-blocks) ≡ 1
+  × percentNum 3 (negsuc 0) (traceOf 20 20 2 2 s8-blocks) ≡ 4000
+  × percentDen (negsuc 0) (traceOf 20 20 2 2 s8-blocks) ≡ 400
+ex-s8-k-neg = (refl, refl, refl, refl, refl)
+
+-- S8, K = 1: series 40, 40; N = 80, D = 800
+pub ex-s8-k-1 :
+    seriesUpTo 3 (pos 1) (traceOf 20 20 2 2 s8-blocks) 2 ≡ [ (1, 40, 40), (2, 40, 40) ]
+  × nsum 3 (pos 1) (traceOf 20 20 2 2 s8-blocks) ≡ 80
+  × wcountOf (pos 1) (traceOf 20 20 2 2 s8-blocks) ≡ 2
+  × percentNum 3 (pos 1) (traceOf 20 20 2 2 s8-blocks) ≡ 8000
+  × percentDen (pos 1) (traceOf 20 20 2 2 s8-blocks) ≡ 800
+ex-s8-k-1 = (refl, refl, refl, refl, refl)
+
+-- S8, K = 2 = T: series 40, 40; N = 40, D = 400 (equals K <= 0: FC-7)
+pub ex-s8-k-2 :
+    seriesUpTo 3 (pos 2) (traceOf 20 20 2 2 s8-blocks) 2 ≡ [ (1, 40, 40), (2, 40, 40) ]
+  × nsum 3 (pos 2) (traceOf 20 20 2 2 s8-blocks) ≡ 40
+  × wcountOf (pos 2) (traceOf 20 20 2 2 s8-blocks) ≡ 1
+  × percentNum 3 (pos 2) (traceOf 20 20 2 2 s8-blocks) ≡ 4000
+  × percentDen (pos 2) (traceOf 20 20 2 2 s8-blocks) ≡ 400
+ex-s8-k-2 = (refl, refl, refl, refl, refl)
+
+-- S13, T = 1 and K = 1 = T, W = L = 1, n = 1, r = 0, the single cell
+pub ex-s13-t1 :
+    seriesUpTo 0 (pos 1) (traceOf 1 1 1 1 [ [ (0, 0) ] ]) 1 ≡ [ (1, 1, 1) ]
+  × nsum 0 (pos 1) (traceOf 1 1 1 1 [ [ (0, 0) ] ]) ≡ 1
+  × wcountOf (pos 1) (traceOf 1 1 1 1 [ [ (0, 0) ] ]) ≡ 1
+  × percentNum 0 (pos 1) (traceOf 1 1 1 1 [ [ (0, 0) ] ]) ≡ 100
+  × percentDen (pos 1) (traceOf 1 1 1 1 [ [ (0, 0) ] ]) ≡ 1
+ex-s13-t1 = (refl, refl, refl, refl, refl)
+
+-- S13, r > min(W, L): W = L = 2, r = 3 covers the whole grid (4 cells)
+pub ex-s13-r-big :
+    seriesUpTo 3 (negsuc 0) (traceOf 2 2 1 1 [ [ (0, 0) ] ]) 1 ≡ [ (1, 4, 4) ]
+ex-s13-r-big = refl
+
+-- S13, all devices in one cell: W = L = 3, r = 0, N = 2, T = 1, both devices at (0, 0)
+pub ex-s13-same-cell :
+    seriesUpTo 0 (negsuc 0) (traceOf 3 3 2 1 [ [ (0, 0), (0, 0) ] ]) 1 ≡ [ (1, 1, 1) ]
+  × nsum 0 (negsuc 0) (traceOf 3 3 2 1 [ [ (0, 0), (0, 0) ] ]) ≡ 1
+  × instCount 0 (traceOf 3 3 2 1 [ [ (0, 0), (0, 0) ] ]) 1 ≡ 1
+ex-s13-same-cell = (refl, refl, refl)
+
+-- S13, a position at the far edge x_cm = 100·W (anchor W = 4, outside the grid):
+-- W = L = 4, r = 1, device at (400, 0): only the cell (3, 0)
+pub ex-s13-edge :
+    seriesUpTo 1 (negsuc 0) (traceOf 4 4 1 1 [ [ (400, 0) ] ]) 1 ≡ [ (1, 1, 1) ]
+ex-s13-edge = refl
+
+-- S13, equal positions across times and K = 1 (the window holds the same cell twice):
+-- W = L = 3, r = 0, T = 2, one device at (0, 0) at both times
+pub ex-s13-repeat :
+    seriesUpTo 0 (pos 1) (traceOf 3 3 1 2 [ [ (0, 0) ], [ (0, 0) ] ]) 2
+      ≡ [ (1, 1, 1), (2, 1, 1) ]
+  × nsum 0 (pos 1) (traceOf 3 3 1 2 [ [ (0, 0) ], [ (0, 0) ] ]) ≡ 2
+  × percentNum 0 (pos 1) (traceOf 3 3 1 2 [ [ (0, 0) ], [ (0, 0) ] ]) ≡ 200
+  × percentDen (pos 1) (traceOf 3 3 1 2 [ [ (0, 0) ], [ (0, 0) ] ]) ≡ 18
+ex-s13-repeat = (refl, refl, refl, refl)
+
+-- S13, W = 1: a single column, W = 1, L = 5, r = 1, device at (0, 100) (anchor (0, 1)): 3 cells
+pub ex-s13-column :
+    seriesUpTo 1 (negsuc 0) (traceOf 1 5 1 1 [ [ (0, 100) ] ]) 1 ≡ [ (1, 3, 3) ]
+ex-s13-column = refl

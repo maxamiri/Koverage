@@ -1,0 +1,246 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub from Rattle.core.specs.Lemmas.Auto use auto
+from RattleGenerated.Prelude use ℕ, inl, inr, ◌≤◌, ◌≡◌, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌∷◌, ◌/◌, ◌^◌
+from std.Path use sym, subst
+from native.Nat use le-div_iff_mul-le, mul_comm, mul_assoc, mul-le-mul_left, le_trans
+from native.List use get_or-replicate, get_or-eq_default, get_or-set_same, get_or-set-ne,
+    length-replicate, length-set
+from std.List use append_assoc, append-nil
+from Rattle.kcorebin.crate.needs use intVal-loop-i-preserved-goal,
+    checkSettings-returns-clause-unnamed-3-goal, putCode-returns-goal, kvtraceLine-returns-goal,
+    sameBytes-loop-i-preserved-goal, sameBytes-returns-goal,
+    parseArgs-loop-a-init-goal, parseArgs-loop-a-preserved-goal, parseArgs-returns-goal
+from RattleGenerated.Prelude use Option, Some, None
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use List, length, take, ◌++◌, []
+from native.List use get_elem?, get_or, take-suc, take_of_length-le, get_elem?-eq-get_or, take-take
+from std.Path use ap, refl, ◌∙◌
+from Rattle.kcorebin.specs.Io use outAfter, outPrefix, SameText, outOption, IsOutOption
+from RattleGenerated.Prelude use Bool, true, false, cond, ◌⊎◌
+from Rattle.std.specs.System.Env use Takes, bytes_of
+
+pub ruleset default_tactic = (auto, get_or-replicate, get_or-eq_default, get_or-set_same,
+    get_or-set-ne, length-replicate, length-set)
+
+pub intVal-loop-i-preserved {𝓁} : intVal-loop-i-preserved-goal {𝓁}
+intVal-loop-i-preserved known = grind_qf
+
+pub checkSettings-returns-clause-unnamed-3 {𝓁} : checkSettings-returns-clause-unnamed-3-goal {𝓁}
+checkSettings-returns-clause-unnamed-3 known _ =
+    elim known.if-t-ge1.branch
+      [ inl way ↦
+          let h : known.args.w * known.args.l ≤ 91320515216383918 / known.args.t =
+            rw (sym known.cells.is) way.if-cells-t.is in
+          let mul : (known.args.w * known.args.l) * known.args.t ≤ 91320515216383918 =
+            (le-div_iff_mul-le way.if-t-ge1.is).0 h in
+          let shaped : 101 * known.args.t * known.args.w * known.args.l
+                     ≡ 101 * ((known.args.w * known.args.l) * known.args.t) =
+            grind (mul_assoc, mul_comm) in
+          let grown : 101 * ((known.args.w * known.args.l) * known.args.t) ≤ 101 * 91320515216383918 =
+            mul-le-mul_left 101 mul in
+          let ok : 101 * 91320515216383918 ≤ 2 ^ 63 - 1 = omega in
+          let fin : 101 * ((known.args.w * known.args.l) * known.args.t) ≤ 2 ^ 63 - 1 =
+            le_trans grown ok in
+          subst (λ m. m ≤ 2 ^ 63 - 1) (sym shaped) fin
+      | inr way ↦
+          let tz : known.args.t ≡ 0 = omega way.if-t-ge1.is in
+          rw tz (omega) ]
+
+pub putCode-returns {𝓁} : putCode-returns-goal {𝓁}
+putCode-returns known = grind only (known.push.ensures.value, known.push-2.ensures.value,
+    known.push-3.ensures.value, append_assoc)
+
+pub kvtraceLine-returns {𝓁} : kvtraceLine-returns-goal {𝓁}
+kvtraceLine-returns known = grind (append_assoc, append-nil)
+
+-- `outAfter` of a pair whose option is not `--out` skips it.
+outAfter-skip : (opt val : List ℕ) (rest : List (List ℕ)) → IsOutOption opt ≡ false
+    → outAfter (opt ∷ val ∷ rest) ≡ outAfter rest
+outAfter-skip opt val rest h = ap (λ b. cond b val (outAfter rest)) h
+
+-- `outAfter` of a pair whose option is `--out` is its value.
+outAfter-take : (opt val : List ℕ) (rest : List (List ℕ)) → IsOutOption opt ≡ true
+    → outAfter (opt ∷ val ∷ rest) ≡ val
+outAfter-take opt val rest h = ap (λ b. cond b val (outAfter rest)) h
+
+-- One step of `parseArgs`'s loop that reads a pair which is not `--out`: the options are as
+-- they were.
+skip-step : (init before rest : List (List ℕ)) (oOut oOut' : List ℕ) (val opt : List ℕ)
+    (haveOut oHave : Bool)
+    → outAfter init ≡ cond haveOut oOut (outAfter before)
+    → (haveOut ≡ false → oOut ≡ [])
+    → oHave ≡ haveOut
+    → oOut' ≡ oOut
+    → before ≡ opt ∷ val ∷ rest
+    → IsOutOption opt ≡ false
+    → (outAfter init ≡ cond oHave oOut' (outAfter rest)) × (oHave ≡ false → oOut' ≡ [])
+skip-step init before rest oOut oOut' val opt haveOut oHave e1 e2 eh eo step notOut =
+    let mid : cond haveOut oOut (outAfter before) ≡ cond oHave oOut' (outAfter rest) =
+      ap (λ h. cond h oOut (outAfter before)) (sym eh)
+      ∙ ap (λ o. cond oHave o (outAfter before)) (sym eo)
+      ∙ ap (λ t. cond oHave oOut' t) (ap outAfter step ∙ outAfter-skip opt val rest notOut) in
+    (e1 ∙ mid, λ h. eo ∙ e2 (sym eh ∙ h))
+
+-- One step of `parseArgs`'s loop that reads the `--out` pair: the value is recorded and
+-- `haveOut` is set.
+take-step-out : (init before rest : List (List ℕ)) (oOut oOut' : List ℕ) (val opt : List ℕ)
+    (haveOut oHave : Bool)
+    → outAfter init ≡ cond haveOut oOut (outAfter before)
+    → (haveOut ≡ false → oOut ≡ [])
+    → haveOut ≡ false
+    → oHave ≡ true
+    → oOut' ≡ oOut ++ val
+    → before ≡ opt ∷ val ∷ rest
+    → IsOutOption opt ≡ true
+    → (outAfter init ≡ cond oHave oOut' (outAfter rest)) × (oHave ≡ false → oOut' ≡ [])
+take-step-out init before rest oOut oOut' val opt haveOut oHave e1 e2 hFalse hTrue eOut
+    step isOut =
+    let did : outAfter init ≡ val =
+      e1
+      ∙ ap (λ b. cond b oOut (outAfter before)) hFalse
+      ∙ ap outAfter step
+      ∙ outAfter-take opt val rest isOut in
+    let want : cond oHave oOut' (outAfter rest) ≡ val =
+      ap (λ b. cond b oOut' (outAfter rest)) hTrue
+      ∙ eOut
+      ∙ ap (λ o. o ++ val) (e2 hFalse) in
+    (did ∙ sym want, λ h. absurd (cc only (hTrue, h)))
+
+-- `take` grows by one byte when the two lists have the same byte at the index.
+take-step : (a b : List ℕ) (i x : ℕ) → i < length a → i < length b
+    → get_elem? a i ≡ Some x → get_elem? b i ≡ Some x
+    → take i a ≡ take i b → take (suc i) a ≡ take (suc i) b
+take-step a b i x ha hb ea eb same =
+    let step_a : take (suc i) a ≡ take i a ++ [ get_or a i 0 ] = take-suc a i 0 ha in
+    let step_b : take (suc i) b ≡ take i b ++ [ get_or b i 0 ] = take-suc b i 0 hb in
+    let xa : x ≡ get_or a i 0 = cc only (ea, get_elem?-eq-get_or a 0 ha) in
+    let xb : x ≡ get_or b i 0 = cc only (eb, get_elem?-eq-get_or b 0 hb) in
+    step_a ∙ ap (λ v. take i a ++ [ v ]) (sym xa) ∙ ap (λ p. p ++ [ x ]) same
+      ∙ ap (λ v. take i b ++ [ v ]) xb ∙ sym step_b
+
+pub sameBytes-loop-i-preserved {𝓁} : sameBytes-loop-i-preserved-goal {𝓁}
+sameBytes-loop-i-preserved known =
+    let inv = known.loop-i.invariant in
+    let ha = subst (λ n. known.loop-i.i < n) known.len-else-len-len.ensures.value
+        known.loop-i-test.is in
+    let same_len : length known.args.a.now ≡ length known.args.b.now =
+      grind only (known.len.ensures.value, known.if-len-len.is, known.len-2.ensures.value) in
+    let hb = subst (λ n. known.loop-i.i < n) same_len ha in
+    let eb : get_elem? known.args.b.now known.loop-i.i ≡ Some known.element-a.value =
+      known.element-b.is ∙ ap (λ v. Some v) (sym known.if-a-b.is) in
+    let step : known.i.result ≡ suc known.loop-i.i = known.i.is ∙ omega in
+    let grew = take-step known.args.a.now known.args.b.now known.loop-i.i known.element-a.value
+        ha hb known.element-a.is eb inv.2 in
+    (omega only (ha, known.i.is), omega only (hb, known.i.is),
+      subst (λ n. take n known.args.a.now ≡ take n known.args.b.now) (sym step) grew)
+
+pub sameBytes-returns {𝓁} : sameBytes-returns-goal {𝓁}
+sameBytes-returns known = elim known.if-len-len.branch
+  [ inl way ↦ λ is. absurd (cc only (way.ok-is, is))
+  | inr way ↦ elim way.after-loop-i.branch
+      [ inl more ↦ λ is. absurd (cc only (is, way.ok-is, more.ok-is))
+      | inr more ↦ λ is.
+          let inv = way.loop-i.invariant in
+          let hle_a : length known.args.a.now ≤ way.loop-i.i =
+            grind only (more.loop-i-test.is, way.len-else-len-len.ensures.value) in
+          let same_len : length known.args.a.now ≡ length known.args.b.now =
+            grind only (known.len.ensures.value, way.if-len-len.is, known.len-2.ensures.value) in
+          let hle_b : length known.args.b.now ≤ way.loop-i.i =
+            subst (λ n. n ≤ way.loop-i.i) same_len hle_a in
+          sym (take_of_length-le known.args.a.now hle_a) ∙ inv.2
+            ∙ take_of_length-le known.args.b.now hle_b ] ]
+
+pub parseArgs-loop-a-preserved {𝓁} : parseArgs-loop-a-preserved-goal {𝓁}
+parseArgs-loop-a-preserved known =
+    let opt : List ℕ = known.in-Some.field-0.now in
+    let val : List ℕ = known.in-Some-v.field-0.now in
+    let first : known.loop-a.args ≡ opt ∷ known.borrow-next_bytes-2.new =
+      subst (λ r. Takes known.loop-a.args (bytes_of r) known.borrow-next_bytes-2.new)
+        known.in-Some.is known.next_bytes-a.ensures.value in
+    let second : known.borrow-next_bytes-2.new ≡ val ∷ known.borrow-next_bytes-in-Some.new =
+      subst (λ r. Takes known.borrow-next_bytes-2.new (bytes_of r) known.borrow-next_bytes-in-Some.new)
+        known.in-Some-v.is known.next_bytes-v.ensures.value in
+    let step : known.loop-a.args ≡ opt ∷ val ∷ known.borrow-next_bytes-in-Some.new =
+      first ∙ ap (λ t. opt ∷ t) second in
+    let inv = known.loop-a.invariant in
+    elim known.if-sameBytes.branch
+      [ inl w ↦
+          let got : opt ≡ [ 45, 45, 116, 114, 97, 99, 101 ] =
+            known.sameBytes.ensures.value w.if-sameBytes.is in
+          skip-step known.borrow-next_bytes.new known.loop-a.args
+            known.borrow-next_bytes-in-Some.new known.loop-a.o-out known.if-sameBytes.o-out
+            val opt known.loop-a.o-haveOut known.if-sameBytes.o-haveOut inv.0 inv.1
+            w.o-haveOut-is w.o-out-is step (ap IsOutOption got ∙ refl)
+      | inr w1 ↦ elim w1.if-sameBytes-else-sameBytes.branch
+          [ inl w ↦
+              let got : opt ≡ [ 45, 45, 97, 114, 101, 97 ] =
+                w1.sameBytes-else-sameBytes.ensures.value w.if-sameBytes-else-sameBytes.is in
+              skip-step known.borrow-next_bytes.new known.loop-a.args
+                known.borrow-next_bytes-in-Some.new known.loop-a.o-out known.if-sameBytes.o-out
+                val opt known.loop-a.o-haveOut known.if-sameBytes.o-haveOut inv.0 inv.1
+                (w1.o-haveOut-is ∙ w.o-haveOut-is) (w1.o-out-is ∙ w.o-out-is) step
+                (ap IsOutOption got ∙ refl)
+          | inr w2 ↦ elim w2.if-sameBytes-else-sameBytes-2.branch
+              [ inl w ↦
+                  let got : opt ≡ [ 45, 45, 114, 97, 110, 103, 101 ] =
+                    w2.sameBytes-else-sameBytes-2.ensures.value
+                      w.if-sameBytes-else-sameBytes-2.is in
+                  skip-step known.borrow-next_bytes.new known.loop-a.args
+                    known.borrow-next_bytes-in-Some.new known.loop-a.o-out known.if-sameBytes.o-out
+                    val opt known.loop-a.o-haveOut known.if-sameBytes.o-haveOut inv.0 inv.1
+                    (w1.o-haveOut-is ∙ w2.o-haveOut-is ∙ w.o-haveOut-is)
+                    (w1.o-out-is ∙ w2.o-out-is ∙ w.o-out-is) step (ap IsOutOption got ∙ refl)
+              | inr w3 ↦ elim w3.if-sameBytes-else-sameBytes-3.branch
+                  [ inl w ↦
+                      let got : opt ≡ [ 45, 45, 114, 97, 100, 105, 117, 115, 45, 109 ] =
+                        w3.sameBytes-else-sameBytes-3.ensures.value
+                          w.if-sameBytes-else-sameBytes-3.is in
+                      skip-step known.borrow-next_bytes.new known.loop-a.args
+                        known.borrow-next_bytes-in-Some.new known.loop-a.o-out
+                        known.if-sameBytes.o-out val opt known.loop-a.o-haveOut
+                        known.if-sameBytes.o-haveOut inv.0 inv.1
+                        (w1.o-haveOut-is ∙ w2.o-haveOut-is ∙ w3.o-haveOut-is ∙ w.o-haveOut-is)
+                        (w1.o-out-is ∙ w2.o-out-is ∙ w3.o-out-is ∙ w.o-out-is) step
+                        (ap IsOutOption got ∙ refl)
+                  | inr w4 ↦ elim w4.if-sameBytes-else-sameBytes-4.branch
+                      [ inl w ↦
+                          let got : opt ≡ [ 45, 45, 104, 105, 115, 116, 111, 114, 121 ] =
+                            w4.sameBytes-else-sameBytes-4.ensures.value
+                              w.if-sameBytes-else-sameBytes-4.is in
+                          skip-step known.borrow-next_bytes.new known.loop-a.args
+                            known.borrow-next_bytes-in-Some.new known.loop-a.o-out
+                            known.if-sameBytes.o-out val opt known.loop-a.o-haveOut
+                            known.if-sameBytes.o-haveOut inv.0 inv.1
+                            (w1.o-haveOut-is ∙ w2.o-haveOut-is ∙ w3.o-haveOut-is ∙ w4.o-haveOut-is
+                              ∙ w.o-haveOut-is)
+                            (w1.o-out-is ∙ w2.o-out-is ∙ w3.o-out-is ∙ w4.o-out-is ∙ w.o-out-is)
+                            step (ap IsOutOption got ∙ refl)
+                      | inr w5 ↦ elim w5.if-sameBytes-else-sameBytes-5.branch
+                          [ inl w ↦
+                              let got : opt ≡ [ 45, 45, 109, 97, 120, 45, 99, 101, 108, 108, 115 ] =
+                                w5.sameBytes-else-sameBytes-5.ensures.value
+                                  w.if-sameBytes-else-sameBytes-5.is in
+                              skip-step known.borrow-next_bytes.new known.loop-a.args
+                                known.borrow-next_bytes-in-Some.new known.loop-a.o-out
+                                known.if-sameBytes.o-out val opt known.loop-a.o-haveOut
+                                known.if-sameBytes.o-haveOut inv.0 inv.1
+                                (w1.o-haveOut-is ∙ w2.o-haveOut-is ∙ w3.o-haveOut-is
+                                  ∙ w4.o-haveOut-is ∙ w5.o-haveOut-is ∙ w.o-haveOut-is)
+                                (w1.o-out-is ∙ w2.o-out-is ∙ w3.o-out-is ∙ w4.o-out-is
+                                  ∙ w5.o-out-is ∙ w.o-out-is) step (ap IsOutOption got ∙ refl)
+                          | inr w6 ↦
+                              let got : opt ≡ [ 45, 45, 111, 117, 116 ] =
+                                w6.sameBytes-else-sameBytes-6.ensures.value
+                                  w6.if-sameBytes-else-sameBytes-6.is in
+                              take-step-out known.borrow-next_bytes.new known.loop-a.args
+                                known.borrow-next_bytes-in-Some.new known.loop-a.o-out
+                                known.if-sameBytes.o-out val opt known.loop-a.o-haveOut
+                                known.if-sameBytes.o-haveOut inv.0 inv.1 w6.if-haveOut.is
+                                (w1.o-haveOut-is ∙ w2.o-haveOut-is ∙ w3.o-haveOut-is
+                                  ∙ w4.o-haveOut-is ∙ w5.o-haveOut-is ∙ w6.o-haveOut-is)
+                                (w1.o-out-is ∙ w2.o-out-is ∙ w3.o-out-is ∙ w4.o-out-is
+                                  ∙ w5.o-out-is ∙ w6.o-out-is
+                                  ∙ w6.extend_from_bytes-then-sameBytes-6.ensures.value)
+                                step (ap IsOutOption got ∙ refl) ] ] ] ] ] ]

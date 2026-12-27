@@ -1,0 +1,5 @@
+# the id of the last sample is not an integer (synthetic)
+0 2 0 100 0 100
+0 0 10.005 20.005
+1 0 11.005 21.005
+2 b 12.005 22.005

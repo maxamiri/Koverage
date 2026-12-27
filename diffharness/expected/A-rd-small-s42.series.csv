@@ -1,0 +1,7 @@
+koverage-coverage-series v1
+trace_sha256=9c872eac05ab13a911b8a08b3c252792b9aad4c21cfacac20ac9d79812a3af3d
+area=200x200
+radius_m=50
+history=-1
+t,covered_cells,history_cells
+1,4961,4961

@@ -1,0 +1,7 @@
+# Example config as carCount, area.x, area.y, duration, radius, mobility (RandomWaypoint|Enterprise|RandomDirection), minSpeed, maxSpeed, waitTime, seed, history, logFile
+# radius must be a whole number of metres (a fractional radius is refused)
+# history: <= 0 = cumulative union over the whole run; 1 <= history <= duration = mean of the history-window coverage over the run
+# waitTime: a fixed pause at each waypoint for RandomWaypoint; ignored by RandomDirection and Enterprise
+5,5000,5000,600,50,RandomWaypoint,5,15,0,42,-1,
+6,5000,5000,600,100,RandomWaypoint,5,15,0,42,-1,
+7,5000,5000,600,100,RandomWaypoint,5,15,0,42,-1,

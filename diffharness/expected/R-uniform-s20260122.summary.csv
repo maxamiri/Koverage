@@ -1,0 +1,13 @@
+koverage-coverage-summary v1
+trace_sha256=ff7ee5386a82e17a0afecd820236aaf51ea6677ceb1d1cfbb462aed3387c3d70
+area=5x12
+radius_m=3
+history=2
+duration=3
+total_cells=60
+mode=window_mean
+window_sum=102
+window_count=2
+final_union_cells=51
+percent_num=10200
+percent_den=120

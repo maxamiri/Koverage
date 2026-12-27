@@ -1,0 +1,730 @@
+-- Lemmas of the marking step of the verified core: sums, counts, boolean predicates,
+-- the clipped box of the disk scan and the bookkeeping of `last`/`bucket`.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, leb, ltb, true, [], ℕ, refl, inl, inr, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌,
+    ◌++◌, ◌↔◌, ◌⊎◌, ◌&&◌, ◌||◌, ◌≢◌, ◌/◌, ◌%◌, eqb, not, length, take, drop
+from std.Path use ap, sym, ◌∙◌
+from std.Option use some, none, some-injective
+from std.List use Mem
+from native.List use get_or, set, get_or-set_same, get_or-set-ne, get_elem?, get_elem?-eq-get_or, length-set,
+    take-suc, take-length, get_or-mem
+from native.Bool use
+    leb-eq-true_iff, leb-eq-false_iff, ltb-eq-true_iff, ltb-eq-false_iff, eqb-eq-true_iff,
+    eqb-eq-false_iff
+from std.Bool use and-eq-true_iff, or-eq-true_iff, false≢true, true≢false
+from native.Nat use
+    le_refl, le_trans, le_of_lt, lt_of_lt_of_le, lt_of_le_of_lt, le_antisymm, le-suc, suc-le-suc_iff,
+    le_of_suc-le, eq-or-lt_of_le, zero-add, add-suc, add_assoc, add_comm, add_left_comm, add_right_comm,
+    mul-add, add-mul, suc-add, mul_comm, mul_assoc, mul_left_comm, mul-one, one-mul, mul-suc, add-zero,
+    sub-zero, zero-mul, le-add_right, le-add_left, le-min, min-eq_left, min-eq_right, min-le_left,
+    min-le_right, mul-le-mul_right, mul-le-mul_left, mul-lt-mul_of_pos_right, add-le-add, lt-suc_self,
+    sub-add_cancel, add-sub_cancel, add-le-add_iff_right, add-lt-add_iff_right, min_comm,
+    mul-add-div_right, div-eq_of_lt, mod-eq_of_lt, add_left_cancel, mul-sub, sub-add_cancel, one-mul,
+    div-lt_iff_lt-mul, add_left_comm
+from Rattle.kcore.specs use
+    diff, d2, inDisk, inG, anchor, index, sumf, cnt, countG, anyPos, inPre, covK, covPre, at, bt,
+    boxLo, boxHi, PosBnd
+
+-- ---- sums ----------------------------------------------------------------------------
+
+pub sumf-cong : (n : ℕ) (f g : ℕ → ℕ) → ((k : ℕ) → k < n → f k ≡ g k) → sumf f n ≡ sumf g n
+sumf-cong zero f g h = refl
+sumf-cong (suc n) f g h =
+  rw (sumf-cong n f g (λ k hk. h k (omega hk)), h n omega) refl
+
+-- splitting a sum at a
+pub sumf-split : (a m : ℕ) (f : ℕ → ℕ) → sumf f (a + m) ≡ sumf f a + sumf (λ t. f (a + t)) m
+unfolding sumf
+sumf-split a zero f = let e : a + 0 ≡ a = omega in rw (ap (sumf f) e) omega
+sumf-split a (suc m) f =
+  let e : a + suc m ≡ suc (a + m) = omega in
+  rw (ap (sumf f) e, sumf-split a m f) omega
+
+-- the sum is at least one of its summands
+pub sumf-ge : (n i0 : ℕ) (f : ℕ → ℕ) → i0 < n → f i0 ≤ sumf f n
+unfolding sumf
+sumf-ge zero i0 f h = absurd (omega h)
+sumf-ge (suc n) i0 f h =
+  let cases : (i0 < n) ⊎ (i0 ≡ n) = omega h in
+  elim cases
+    [ inl way ↦ omega (sumf-ge n i0 f way)
+    | inr way ↦
+        let e : sumf f (suc n) ≡ sumf f n + f n = refl in
+        rw way (rw e omega) ]
+
+-- the sum one term longer at the end
+pub sumf-suc : (n : ℕ) (f : ℕ → ℕ) → sumf f (n + 1) ≡ sumf f n + f n
+sumf-suc n f =
+  let e : n + 1 ≡ suc n = omega in
+  ap (λ m. sumf f m) e
+
+-- a sum with one summand increased by one
+pub sumf-one : (n i0 : ℕ) (f g : ℕ → ℕ) → i0 < n
+    → ((k : ℕ) → k < n → k ≢ i0 → f k ≡ g k)
+    → g i0 ≡ f i0 + 1
+    → sumf g n ≡ sumf f n + 1
+unfolding sumf
+sumf-one zero i0 f g h1 h2 h3 = absurd (omega h1)
+sumf-one (suc n) i0 f g h1 h2 h3 =
+  let cases : (i0 < n) ⊎ (i0 ≡ n) = omega h1 in
+  elim cases
+    [ inl way ↦
+        let ih : sumf g n ≡ sumf f n + 1 =
+          sumf-one n i0 f g way (λ k hk hne. h2 k (omega hk) hne) h3 in
+        let e : g n ≡ f n = sym (h2 n omega (λ e. omega (way, e))) in
+        rw (ih, e) omega
+    | inr way ↦
+        let ec : sumf g n ≡ sumf f n =
+          sym (sumf-cong n f g (λ k hk. h2 k (omega hk) (λ e. omega (way, e)))) in
+        let gn : g n ≡ f n + 1 = rw (sym way) h3 in
+        rw (ec, gn) omega ]
+
+-- ---- counts --------------------------------------------------------------------------
+
+pub cnt-cong : (n : ℕ) (p q : ℕ → Bool) → ((j : ℕ) → j < n → p j ≡ q j) → cnt p n ≡ cnt q n
+cnt-cong n p q h =
+  sumf-cong n (λ j. cond (p j) 1 0) (λ j. cond (q j) 1 0) (λ j hj. ap (λ b. cond b 1 0) (h j hj))
+
+pub cnt-alltrue : (n : ℕ) → cnt (λ j. true) n ≡ n
+unfolding cnt sumf
+cnt-alltrue zero = refl
+cnt-alltrue (suc n) = rw (cnt-alltrue n) omega
+
+pub cnt-zero : (p : ℕ → Bool) (n : ℕ) → ((j : ℕ) → j < n → p j ≡ false) → cnt p n ≡ 0
+unfolding cnt sumf
+cnt-zero p zero h = refl
+cnt-zero p (suc n) h =
+  rw (cnt-zero p n (λ j hj. h j (omega hj)), h n omega) refl
+
+pub bool-false : (b : Bool) → (b ≡ true → ⊥) → b ≡ false
+bool-false true h = absurd (h refl)
+bool-false false h = refl
+
+pub cnt-le : (p : ℕ → Bool) (n : ℕ) → cnt p n ≤ n
+unfolding cnt sumf
+cnt-le p zero = omega
+cnt-le p (suc n) = grind (cnt-le p n)
+
+-- a count is at least one when some index counts
+pub cnt-pos : (p : ℕ → Bool) (n j0 : ℕ) → j0 < n → p j0 ≡ true → 1 ≤ cnt p n
+cnt-pos p n j0 hj hp =
+  let F : ℕ → ℕ = λ j. cond (p j) 1 0 in
+  let e : F j0 ≡ 1 = grind (hp) in
+  let g : 1 ≤ F j0 = rw e omega in
+  le_trans g (sumf-ge n j0 F hj)
+
+-- one index turns true: the count grows by one
+pub cnt-add-one : (n j0 : ℕ) (p q : ℕ → Bool) → j0 < n
+    → p j0 ≡ false → q j0 ≡ true
+    → ((j : ℕ) → j < n → j ≢ j0 → q j ≡ p j)
+    → cnt q n ≡ cnt p n + 1
+cnt-add-one n j0 p q hj hp hq hagree =
+  let f : ℕ → ℕ = λ j. cond (p j) 1 0 in
+  let g : ℕ → ℕ = λ j. cond (q j) 1 0 in
+  let step : sumf g n ≡ sumf f n + 1 =
+    sumf-one n j0 f g hj
+      (λ k hk hne. sym (ap (λ b. cond b 1 0) (hagree k hk hne)))
+      (grind (hp, hq)) in
+  step
+
+-- ---- countG --------------------------------------------------------------------------
+
+pub countG-cong : (W L : ℕ) (p q : ℕ × ℕ → Bool) → ((c : ℕ × ℕ) → inG W L c → q c ≡ p c)
+    → countG W L q ≡ countG W L p
+countG-cong W L p q h =
+  sumf-cong W (λ i. cnt (λ j. q (i, j)) L) (λ i. cnt (λ j. p (i, j)) L)
+    (λ i hi. cnt-cong L (λ j. q (i, j)) (λ j. p (i, j)) (λ j hj. h (i, j) (hi, hj)))
+
+pub eta : (c : ℕ × ℕ) → (c.0, c.1) ≡ c
+eta c = refl
+
+-- a cell is covered and the count says so
+pub countG-pos : (W L : ℕ) (p : ℕ × ℕ → Bool) (c0 : ℕ × ℕ) → inG W L c0 → p c0 ≡ true
+    → 1 ≤ countG W L p
+countG-pos W L p c0 hg hp =
+  let f : ℕ → ℕ = λ i. cnt (λ j. p (i, j)) L in
+  let c1 : 1 ≤ f c0.0 = cnt-pos (λ j. p (c0.0, j)) L c0.1 hg.1 (rw (sym (eta c0)) hp) in
+  le_trans c1 (sumf-ge W c0.0 f hg.0)
+
+-- one cell turns true: the grid count grows by one
+pub countG-add : (W L : ℕ) (p q : ℕ × ℕ → Bool) (c0 : ℕ × ℕ) → inG W L c0
+    → p c0 ≡ false → q c0 ≡ true
+    → ((c : ℕ × ℕ) → inG W L c → c ≢ c0 → q c ≡ p c)
+    → countG W L q ≡ countG W L p + 1
+countG-add W L p q c0 hg hp hq hagree =
+  let f : ℕ → ℕ = λ i. cnt (λ j. q (i, j)) L in
+  let g : ℕ → ℕ = λ i. cnt (λ j. p (i, j)) L in
+  let e1 : sumf f W ≡ sumf g W + 1 =
+    sumf-one W c0.0 g f hg.0
+      (λ k hk hne. cnt-cong L (λ j. p (k, j)) (λ j. q (k, j))
+        (λ j hj. sym (hagree (k, j) (hk, hj) (λ e. hne (ap (λ x. x.0) e)))))
+      (cnt-add-one L c0.1 (λ j. p (c0.0, j)) (λ j. q (c0.0, j)) hg.1 hp hq
+        (λ j hj hne. hagree (c0.0, j) (hg.0, hj) (λ e. hne (ap (λ x. x.1) e)))) in
+  e1
+
+-- one cell turns false: the grid count loses one
+pub countG-rem : (W L : ℕ) (p q : ℕ × ℕ → Bool) (c0 : ℕ × ℕ) → inG W L c0
+    → p c0 ≡ true → q c0 ≡ false
+    → ((c : ℕ × ℕ) → inG W L c → c ≢ c0 → p c ≡ q c)
+    → countG W L p ≡ countG W L q + 1
+countG-rem W L p q c0 hg hp hq hagree =
+  countG-add W L q p c0 hg hq hp (λ c hc hne. hagree c hc hne)
+
+-- ---- boolean predicates ---------------------------------------------------------------
+
+pub bool-ext : (a b : Bool) → ((a ≡ true) ↔ (b ≡ true)) → a ≡ b
+bool-ext true true h = refl
+bool-ext true false h = absurd (false≢true (h.0 refl))
+bool-ext false true h = absurd (false≢true (h.1 refl))
+bool-ext false false h = refl
+
+pub or-assoc : (a b c : Bool) → ((a || b) || c) ≡ (a || (b || c))
+or-assoc true b c = refl
+or-assoc false b c = refl
+
+pub ltb-suc : (a b : ℕ) → ltb a (b + 1) ≡ (ltb a b || eqb a b)
+ltb-suc a b =
+  bool-ext _ _ (grind (ltb-eq-true_iff, eqb-eq-true_iff, or-eq-true_iff))
+
+-- the prefix predicate one strip further: only the cell (i, j) is added
+pub inPre-succ : (r : ℕ) (q : ℕ × ℕ) (i j : ℕ) (c : ℕ × ℕ) →
+    inPre r q i (j + 1) c ≡ (inPre r q i j c || (eqb c.0 i && eqb c.1 j && inDisk r (anchor q) c))
+inPre-succ r q i j c =
+  bool-ext _ _
+    (grind (ltb-suc, ltb-eq-true_iff, eqb-eq-true_iff, and-eq-true_iff, or-eq-true_iff))
+
+pub covPre-succ : (r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ) (c : ℕ × ℕ) →
+    covPre r ps k q i (j + 1) c
+      ≡ (covPre r ps k q i j c || (eqb c.0 i && eqb c.1 j && inDisk r (anchor q) c))
+covPre-succ r ps k q i j c =
+  rw (inPre-succ r q i j c, or-assoc (anyPos r (take k ps) c) (inPre r q i j c)
+        (eqb c.0 i && eqb c.1 j && inDisk r (anchor q) c)) refl
+
+-- ---- the absolute difference, squares, the clipped box ---------------------------------
+
+pub df-of-lt : (a b : ℕ) → a < b → diff a b ≡ b - a
+df-of-lt a b h = rw ((leb-eq-false_iff b a).1 h) refl
+
+pub df-of-ge : (a b : ℕ) → b ≤ a → diff a b ≡ a - b
+df-of-ge a b h = rw ((leb-eq-true_iff b a).1 h) refl
+
+pub sq-le : (a b : ℕ) → a ≤ b → a * a ≤ b * b
+sq-le a b h = grind h
+
+pub sq-lt2 : (a b : ℕ) → a < b → a * a < b * b
+sq-lt2 a b h = grind (h, sq-le (a + 1) b)
+
+pub sq-le-inv : (a b : ℕ) → a * a ≤ b * b → a ≤ b
+sq-le-inv a b h =
+  let cases : (a ≤ b) ⊎ (b < a) = omega in
+  elim cases [ inl ok ↦ ok | inr bad ↦ absurd (omega (h, sq-lt2 b a bad)) ]
+
+-- one axis of the clipped box: i < W and diff i a ≤ r put i in [boxLo a r, boxHi W a r]
+pub scan-bound : (W r a i : ℕ) → i < W → diff i a ≤ r → (boxLo a r ≤ i) × (i ≤ boxHi W a r)
+scan-bound W r a i hW hd =
+  let cases : (i < a) ⊎ (a ≤ i) = omega in
+  elim cases
+    [ inl way ↦
+        let e : diff i a ≡ a - i = df-of-lt i a way in
+        let h1 : a - i ≤ r = rw (sym e) hd in
+        let lo : boxLo a r ≤ i = omega (h1, way) in
+        let hi : i ≤ boxHi W a r = le-min (omega way) (omega hW) in
+        (lo, hi)
+    | inr way ↦
+        let e : diff i a ≡ i - a = df-of-ge i a way in
+        let h1 : i - a ≤ r = rw (sym e) hd in
+        let lo : boxLo a r ≤ i = omega (way) in
+        let hi : i ≤ boxHi W a r = le-min (omega h1) (omega hW) in
+        (lo, hi) ]
+
+pub bool-cases : (b : Bool) → (b ≡ true) ⊎ (b ≡ false)
+bool-cases true = inl refl
+bool-cases false = inr refl
+
+-- ---- anyPos over a list of positions ----------------------------------------------------
+
+pub anyPos-append : (r : ℕ) (ps qs : List (ℕ × ℕ)) (c : ℕ × ℕ)
+    → anyPos r (ps ++ qs) c ≡ (anyPos r ps c || anyPos r qs c)
+anyPos-append r [] qs c = refl
+anyPos-append r (q ∷ ps) qs c =
+  elim (bool-cases (inDisk r (anchor q) c))
+    [ inl ht ↦ grind (ht)
+    | inr hf ↦ rw (anyPos-append r ps qs c) (grind (inDisk r (anchor q) c, hf)) ]
+
+pub anyPos-sing : (r : ℕ) (q : ℕ × ℕ) (c : ℕ × ℕ)
+    → anyPos r [ q ] c ≡ inDisk r (anchor q) c
+anyPos-sing r q c =
+  elim (bool-cases (inDisk r (anchor q) c))
+    [ inl ht ↦ grind (ht) | inr hf ↦ grind (hf) ]
+
+pub anyPos-snoc : (r : ℕ) (ps : List (ℕ × ℕ)) (q : ℕ × ℕ) (c : ℕ × ℕ)
+    → anyPos r (ps ++ [ q ]) c ≡ (anyPos r ps c || inDisk r (anchor q) c)
+anyPos-snoc r ps q c = rw (anyPos-append r ps [ q ] c, anyPos-sing r q c) refl
+
+-- the cell index is injective: a coordinate form
+pub index-inj2 : (L : ℕ) (c : ℕ × ℕ) (d0 d1 : ℕ) → 0 < L → c.1 < L → d1 < L
+    → index L c.0 c.1 ≡ d0 * L + d1 → (c.0 ≡ d0) × (c.1 ≡ d1)
+index-inj2 L c d0 d1 hL hc hd e =
+  let tc : (c.0 * L + c.1) / L ≡ c.0 =
+    mul-add-div_right hL c.0 c.1 ∙ (let q : c.0 + c.1 / L ≡ c.0 = omega (div-eq_of_lt hc) in q) in
+  let td : (d0 * L + d1) / L ≡ d0 =
+    mul-add-div_right hL d0 d1 ∙ (let q : d0 + d1 / L ≡ d0 = omega (div-eq_of_lt hd) in q) in
+  let e0 : c.0 ≡ d0 = sym tc ∙ ap (λ x. x / L) e ∙ td in
+  let e0L : c.0 * L ≡ d0 * L = ap (λ x. x * L) e0 in
+  (e0, omega (e, e0L))
+
+-- ---- the arrays: at, bt, and a write ----------------------------------------------------
+
+pub at-set-ne : (L : ℕ) (xs : List ℕ) (k v : ℕ) (c : ℕ × ℕ) → index L c.0 c.1 ≢ k
+    → at L (set xs k v) c ≡ at L xs c
+at-set-ne L xs k v c h = get_or-set-ne xs k (index L c.0 c.1) v 0 (λ e. h (sym e))
+
+pub at-set-same : (L : ℕ) (xs : List ℕ) (k v : ℕ) (c : ℕ × ℕ) → k ≡ index L c.0 c.1
+    → k < length xs → at L (set xs k v) c ≡ v
+at-set-same L xs k v c e h =
+  let p : get_or (set xs k v) k 0 ≡ v = get_or-set_same xs k v 0 h in
+  sym (ap (λ n. get_or (set xs k v) n 0) e) ∙ p
+
+pub bt-set-same : (xs : List ℕ) (k w : ℕ) → k < length xs → bt (set xs k w) k ≡ w
+bt-set-same xs k w h = get_or-set_same xs k w 0 h
+
+pub bt-set-ne : (xs : List ℕ) (k v w : ℕ) → v ≢ k → bt (set xs k w) v ≡ bt xs v
+bt-set-ne xs k v w h = get_or-set-ne xs k v w 0 (λ e. h (sym e))
+
+-- the cell index i·L + j is injective on the grid
+pub index-inj : (L : ℕ) (c d : ℕ × ℕ) → 0 < L → c.1 < L → d.1 < L
+    → index L c.0 c.1 ≡ index L d.0 d.1 → c ≡ d
+index-inj L c d hL hc hd e =
+  let e' : c.0 * L + c.1 ≡ d.0 * L + d.1 = e in
+  let tc : (c.0 * L + c.1) / L ≡ c.0 =
+    mul-add-div_right hL c.0 c.1 ∙ (let q : c.0 + c.1 / L ≡ c.0 = omega (div-eq_of_lt hc) in q) in
+  let td : (d.0 * L + d.1) / L ≡ d.0 =
+    mul-add-div_right hL d.0 d.1 ∙ (let q : d.0 + d.1 / L ≡ d.0 = omega (div-eq_of_lt hd) in q) in
+  let e0 : c.0 ≡ d.0 = sym tc ∙ ap (λ x. x / L) e' ∙ td in
+  let e0L : c.0 * L ≡ d.0 * L = ap (λ x. x * L) e0 in
+  let e1 : c.1 ≡ d.1 = omega (e', e0L) in
+  grind (e0, e1)
+
+-- ---- the clipped box of the disk scan (FC-1: the loop range holds the disk) --------------
+
+pub inDisk-box : (W L r : ℕ) (q : ℕ × ℕ) (c : ℕ × ℕ) → inG W L c → inDisk r (anchor q) c ≡ true
+    → (boxLo (anchor q).0 r ≤ c.0) × (c.0 ≤ boxHi W (anchor q).0 r)
+    × (boxLo (anchor q).1 r ≤ c.1) × (c.1 ≤ boxHi L (anchor q).1 r)
+inDisk-box W L r q c hg h =
+  let h2 : d2 c (anchor q) ≤ r * r = (leb-eq-true_iff (d2 c (anchor q)) (r * r)).0 h in
+  let hx : diff c.0 (anchor q).0 * diff c.0 (anchor q).0 ≤ r * r = omega h2 in
+  let hy : diff c.1 (anchor q).1 * diff c.1 (anchor q).1 ≤ r * r = omega h2 in
+  let bx : (boxLo (anchor q).0 r ≤ c.0) × (c.0 ≤ boxHi W (anchor q).0 r) =
+    scan-bound W r (anchor q).0 c.0 hg.0 (sq-le-inv (diff c.0 (anchor q).0) r hx) in
+  let by : (boxLo (anchor q).1 r ≤ c.1) × (c.1 ≤ boxHi L (anchor q).1 r) =
+    scan-bound L r (anchor q).1 c.1 hg.1 (sq-le-inv (diff c.1 (anchor q).1) r hy) in
+  (bx.0, bx.1, by.0, by.1)
+
+pub or-elim : (a b : Bool) → (a || b) ≡ true → ((a ≡ true) → ⊥) → ((b ≡ true) → ⊥) → ⊥
+or-elim a b h ha hb = elim (bool-cases a)
+  [ inl at ↦ ha at
+  | inr af ↦ hb (rw af at h) ]
+
+-- (1) before the box in both axes nothing of the disk lies: the prefix predicate is false
+pub inPre-lo : (W L r : ℕ) (q : ℕ × ℕ) (ii jj : ℕ) (c : ℕ × ℕ) → inG W L c
+    → ii ≤ boxLo (anchor q).0 r → jj ≤ boxLo (anchor q).1 r → inPre r q ii jj c ≡ false
+inPre-lo W L r q ii jj c hg hi hj =
+  bool-false _
+    (λ pt.
+      let s = (and-eq-true_iff (inDisk r (anchor q) c)
+                  (ltb c.0 ii || (eqb c.0 ii && ltb c.1 jj))).0 pt in
+      let b = inDisk-box W L r q c hg s.0 in
+      or-elim (ltb c.0 ii) (eqb c.0 ii && ltb c.1 jj) s.1
+        (λ hlt. absurd (omega ((ltb-eq-true_iff c.0 ii).0 hlt, b.0, hi)))
+        (λ heq.
+          let s2 = (and-eq-true_iff (eqb c.0 ii) (ltb c.1 jj)).0 heq in
+          absurd (omega ((ltb-eq-true_iff c.1 jj).0 s2.1, b.2, hj))))
+
+-- (2) past the top of the box in i, the prefix predicate is the disk predicate
+pub inPre-hi : (W L r : ℕ) (q : ℕ × ℕ) (ii jj : ℕ) (c : ℕ × ℕ) → inG W L c
+    → boxHi W (anchor q).0 r < ii → inPre r q ii jj c ≡ inDisk r (anchor q) c
+inPre-hi W L r q ii jj c hg hii =
+  bool-ext _ _
+    ( (λ pt. ((and-eq-true_iff (inDisk r (anchor q) c)
+                 (ltb c.0 ii || (eqb c.0 ii && ltb c.1 jj))).0 pt).0
+      ,
+      λ pt.
+        let b = inDisk-box W L r q c hg pt in
+        (and-eq-true_iff (inDisk r (anchor q) c)
+          (ltb c.0 ii || (eqb c.0 ii && ltb c.1 jj))).1
+          (pt, rw ((ltb-eq-true_iff c.0 ii).1 (omega (b.1, hii))) refl) ) )
+
+pub or-true-left : (a b : Bool) → (a || b) ≡ true → (b ≡ true → ⊥) → a ≡ true
+or-true-left a b h hb = elim (bool-cases a)
+  [ inl at ↦ at
+  | inr af ↦ absurd (hb (rw af at h)) ]
+
+-- (3) a finished row: the scan of the next row (i+1, j0) covers exactly the same cells as the
+-- end of the prefix at (i, j) with j past the top of the box
+pub inPre-step : (W L r : ℕ) (q : ℕ × ℕ) (i j : ℕ) (c : ℕ × ℕ) → inG W L c
+    → i ≤ boxHi W (anchor q).0 r → boxHi L (anchor q).1 r < j
+    → inPre r q i j c ≡ inPre r q (i + 1) (boxLo (anchor q).1 r) c
+inPre-step W L r q i j c hg hi hj =
+  let ax : ℕ = (anchor q).0 in
+  let ay : ℕ = (anchor q).1 in
+  let X : Bool = ltb c.0 i || (eqb c.0 i && ltb c.1 j) in
+  let Z : Bool = ltb c.0 (i + 1) || (eqb c.0 (i + 1) && ltb c.1 (boxLo ay r)) in
+  bool-ext (inPre r q i j c) (inPre r q (i + 1) (boxLo ay r) c)
+    ( (λ pt.
+        let s = (and-eq-true_iff (inDisk r (anchor q) c) X).0 pt in
+        let b = inDisk-box W L r q c hg s.0 in
+        (and-eq-true_iff (inDisk r (anchor q) c) Z).1
+          (s.0, elim (bool-cases (ltb c.0 i))
+            [ inl h ↦ rw ((ltb-eq-true_iff c.0 (i + 1)).1 (omega ((ltb-eq-true_iff c.0 i).0 h))) refl
+            | inr h ↦
+                let hX : (eqb c.0 i && ltb c.1 j) ≡ true = rw h at s.1 in
+                let e0 : c.0 ≡ i =
+                  (eqb-eq-true_iff c.0 i).0 ((and-eq-true_iff (eqb c.0 i) (ltb c.1 j)).0 hX).0 in
+                rw ((ltb-eq-true_iff c.0 (i + 1)).1 (omega e0)) refl ]))
+    , (λ pt.
+        let s = (and-eq-true_iff (inDisk r (anchor q) c) Z).0 pt in
+        let b = inDisk-box W L r q c hg s.0 in
+        let ht : ltb c.0 (i + 1) ≡ true =
+          or-true-left (ltb c.0 (i + 1)) (eqb c.0 (i + 1) && ltb c.1 (boxLo ay r)) s.1
+            (λ h2. absurd (omega ((ltb-eq-true_iff c.1 (boxLo ay r)).0
+              ((and-eq-true_iff (eqb c.0 (i + 1)) (ltb c.1 (boxLo ay r))).0 h2).1, b.2))) in
+        let hlt : c.0 < i + 1 = (ltb-eq-true_iff c.0 (i + 1)).0 ht in
+        (and-eq-true_iff (inDisk r (anchor q) c) X).1
+          (s.0, elim (bool-cases (ltb c.0 i))
+            [ inl h ↦ rw h refl
+            | inr h ↦
+                let hge : i ≤ c.0 = (ltb-eq-false_iff c.0 i).0 h in
+                let e0 : c.0 ≡ i = omega (hge, hlt) in
+                let q1 : (eqb c.0 i && ltb c.1 j) ≡ true =
+                  (and-eq-true_iff (eqb c.0 i) (ltb c.1 j)).1
+                    ((eqb-eq-true_iff c.0 i).1 e0, (ltb-eq-true_iff c.1 j).1 (omega (b.3, hj))) in
+                rw h (rw q1 refl) ])) )
+
+-- ---- covK over the list: one more row ----------------------------------------------------
+
+pub covK-succ : (r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (c : ℕ × ℕ) → k < length ps
+    → covK r ps (suc k) c ≡ (covK r ps k c || inDisk r (anchor (get_or ps k (zero, zero))) c)
+covK-succ r ps k c hk =
+  ap (λ l. anyPos r l c) (take-suc ps k (zero, zero) hk) ∙ anyPos-snoc r (take k ps) (get_or ps k (zero, zero)) c
+
+pub covK-all : (r : ℕ) (ps : List (ℕ × ℕ)) (c : ℕ × ℕ) → covK r ps (length ps) c ≡ anyPos r ps c
+covK-all r ps c = ap (λ l. anyPos r l c) (take-length ps)
+
+-- a value read from the array is `at`
+pub at-of-get_elem : (L : ℕ) (xs : List ℕ) (i j v : ℕ) → i * L + j < length xs
+    → get_elem? xs (i * L + j) ≡ some v → at L xs (i, j) ≡ v
+at-of-get_elem L xs i j v h hg =
+  let e : get_elem? xs (i * L + j) ≡ some (get_or xs (i * L + j) 0) = get_elem?-eq-get_or xs 0 h in
+  some-injective (get_or xs (i * L + j) 0) v (sym e ∙ hg)
+
+pub bt-of-get_elem : (xs : List ℕ) (v w : ℕ) → v < length xs
+    → get_elem? xs v ≡ some w → bt xs v ≡ w
+bt-of-get_elem xs v w h hg =
+  let e : get_elem? xs v ≡ some (get_or xs v 0) = get_elem?-eq-get_or xs 0 h in
+  some-injective (get_or xs v 0) w (sym e ∙ hg)
+
+-- a conditional equal to its `then` branch is true, when the else branch is smaller
+pub cond-eq-true : (b : Bool) (t x : ℕ) → cond b t x ≡ t → x < t → b ≡ true
+cond-eq-true b t x h hx = elim (bool-cases b)
+  [ inl ht ↦ ht
+  | inr hf ↦ absurd (omega (let h' : x ≡ t = rw hf at h in h', hx)) ]
+
+-- the cell index of a cell of the grid is inside the array
+pub idx-lt : (W L i j : ℕ) → 1 ≤ W → i < W → j < L → i * L + j < W * L
+idx-lt W L i j hW hi hj =
+  let hile : i ≤ W - 1 = omega hi in
+  let m1 : i * L ≤ (W - 1) * L = mul-le-mul_right L hile in
+  let h1 : i * L + j < (W - 1) * L + L = omega (m1, hj) in
+  let a : L * (W - 1) ≡ L * W - L = rw (mul-one L) at (mul-sub L W 1) in
+  let c1 : (W - 1) * L ≡ L * W - L = mul_comm (W - 1) L ∙ a in
+  let le : L ≤ L * W = rw (mul-one L) at (mul-le-mul_left L hW) in
+  let h2 : (W - 1) * L + L ≡ W * L = rw c1 (sub-add_cancel le ∙ sym (mul_comm W L)) in
+  rw h2 at h1
+
+-- a conditional is no more than its `then` branch, when the else branch is smaller
+pub cond-le : (b : Bool) (t x : ℕ) → x ≤ t → cond b t x ≤ t
+cond-le b t x h = elim (bool-cases b)
+  [ inl ht ↦ rw ht (le_refl t) | inr hf ↦ rw hf h ]
+
+pub ltb-self : (a : ℕ) → ltb a a ≡ false
+ltb-self a = (ltb-eq-false_iff a a).1 (le_refl a)
+
+pub eqb-self : (a : ℕ) → eqb a a ≡ true
+eqb-self a = (eqb-eq-true_iff a a).1 refl
+
+-- the prefix predicate is false at the cell (i, j) the scan is at
+pub inPre-diag : (r : ℕ) (q : ℕ × ℕ) (i j : ℕ) → inPre r q i j (i, j) ≡ false
+inPre-diag r q i j =
+  bool-false _
+    (λ pt.
+      let s = (and-eq-true_iff (inDisk r (anchor q) (i, j))
+                  (ltb i i || (eqb i i && ltb j j))).0 pt in
+      let h2 : (eqb i i && ltb j j) ≡ true = rw (ltb-self i) at s.1 in
+      let h3 = (and-eq-true_iff (eqb i i) (ltb j j)).0 h2 in
+      absurd (omega ((ltb-eq-true_iff j j).0 h3.1)))
+
+-- a conditional that differs from its `then` branch has a false condition
+pub cond-ne-t : (b : Bool) (t x : ℕ) → cond b t x ≢ t → b ≡ false
+cond-ne-t b t x h = elim (bool-cases b)
+  [ inl ht ↦ absurd (h (rw ht refl))
+  | inr hf ↦ hf ]
+
+pub sumf-le : (n : ℕ) (f : ℕ → ℕ) (M : ℕ) → ((k : ℕ) → k < n → f k ≤ M) → sumf f n ≤ n * M
+unfolding sumf
+sumf-le zero f M h = omega
+sumf-le (suc n) f M h = grind (sumf-le n f M (λ k hk. h k (omega hk)), h n omega)
+
+pub or-false : (a : Bool) → (a || false) ≡ a
+or-false true = refl
+or-false false = refl
+
+-- a grid count is at most the number of cells
+pub countG-le : (W L : ℕ) (p : ℕ × ℕ → Bool) → countG W L p ≤ W * L
+countG-le W L p =
+  sumf-le W (λ i. cnt (λ j. p (i, j)) L) L (λ i hi. cnt-le (λ j. p (i, j)) L)
+
+pub mem-at : (l : List (ℕ × ℕ)) (k : ℕ) (c d : ℕ × ℕ) → k < length l → get_elem? l k ≡ some c
+    → Mem c l
+mem-at l k c d hk hg =
+  let e : c ≡ get_or l k d = some-injective c (get_or l k d) (sym (sym (get_elem?-eq-get_or l d hk) ∙ hg)) in
+  rw e (get_or-mem l d hk)
+
+-- the anchor of a stored coordinate: x_cm ≤ 100·W gives x_cm div 100 ≤ W
+pub div100-le : (a b : ℕ) → a ≤ 100 * b → a / 100 ≤ b
+div100-le a b h =
+  let hz : zero < 100 = omega in
+  let hlt : a < (b + 1) * 100 =
+    rw (one-mul 100) (rw (add-mul b 1 100) (omega (h, mul_comm 100 b))) in
+  omega ((div-lt_iff_lt-mul {k = 100} {x = a} {y = b + 1} hz).1 hlt)
+
+pub sumf-zeros : (n : ℕ) → sumf (λ k. 0) n ≡ 0
+unfolding sumf
+sumf-zeros zero = refl
+sumf-zeros (suc n) = rw (sumf-zeros n) refl
+
+pub countG-zero : (W L : ℕ) (p : ℕ × ℕ → Bool) → ((c : ℕ × ℕ) → inG W L c → p c ≡ false)
+    → countG W L p ≡ 0
+countG-zero W L p h =
+  let e : countG W L p ≡ sumf (λ i. 0) W =
+    sumf-cong W (λ i. cnt (λ j. p (i, j)) L) (λ i. 0)
+      (λ i hi. cnt-zero (λ j. p (i, j)) L (λ j hj. h (i, j) (hi, hj))) in
+  rw e (sumf-zeros W)
+
+-- before the box in both axes: the prefix predicate adds nothing to the rows already done
+pub covPre-lo : (W L r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (ii jj : ℕ)
+    → ii ≤ boxLo (anchor q).0 r → jj ≤ boxLo (anchor q).1 r
+    → (c : ℕ × ℕ) → inG W L c → covPre r ps k q ii jj c ≡ covK r ps k c
+covPre-lo W L r ps k q ii jj hi hj c hc =
+  rw (inPre-lo W L r q ii jj c hc hi hj) (or-false (anyPos r (take k ps) c))
+
+-- the prefix predicate is unchanged when the cell (i, j) is not in the disk
+pub covPre-succ-no : (W L r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ) (c : ℕ × ℕ)
+    → inG W L c → inDisk r (anchor q) (i, j) ≡ false
+    → covPre r ps k q i (j + 1) c ≡ covPre r ps k q i j c
+covPre-succ-no W L r ps k q i j c hg hno =
+  let X : Bool = eqb c.0 i && eqb c.1 j && inDisk r (anchor q) c in
+  let eX : X ≡ false = bool-false X (λ pt.
+    let a = (and-eq-true_iff (eqb c.0 i && eqb c.1 j) (inDisk r (anchor q) c)).0 pt in
+    let b = (and-eq-true_iff (eqb c.0 i) (eqb c.1 j)).0 a.0 in
+    let e0 : c.0 ≡ i = (eqb-eq-true_iff c.0 i).0 b.0 in
+    let e1 : c.1 ≡ j = (eqb-eq-true_iff c.1 j).0 b.1 in
+    let ec : c ≡ (i, j) = grind (e0, e1) in
+    absurd (false≢true (sym hno ∙ (sym (ap (λ x. inDisk r (anchor q) x) ec) ∙ a.1)))) in
+  rw (covPre-succ r ps k q i j c) (rw eX (or-false (covPre r ps k q i j c)))
+
+-- the prefix predicate one strip further, when the cell (i, j) is in the disk
+pub covPre-succ-at : (r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ) (c : ℕ × ℕ)
+    → inDisk r (anchor q) (i, j) ≡ true
+    → covPre r ps k q i (j + 1) c ≡ (covPre r ps k q i j c || (eqb c.0 i && eqb c.1 j))
+covPre-succ-at r ps k q i j c hin =
+  let Z : Bool = eqb c.0 i && eqb c.1 j in
+  let eX : (Z && inDisk r (anchor q) c) ≡ Z =
+    bool-ext (Z && inDisk r (anchor q) c) Z
+      ( (λ pt. ((and-eq-true_iff Z (inDisk r (anchor q) c)).0 pt).0
+        , λ pt.
+            let g = (and-eq-true_iff (eqb c.0 i) (eqb c.1 j)).0 pt in
+            let e0 : c.0 ≡ i = (eqb-eq-true_iff c.0 i).0 g.0 in
+            let e1 : c.1 ≡ j = (eqb-eq-true_iff c.1 j).0 g.1 in
+            let ec : c ≡ (i, j) = grind (e0, e1) in
+            (and-eq-true_iff Z (inDisk r (anchor q) c)).1 (pt, ap (λ x. inDisk r (anchor q) x) ec ∙ hin)) ) in
+  rw (covPre-succ r ps k q i j c) (rw eX refl)
+
+-- ---- the step of the marking loop: one cell (i, j) enters the prefix ---------------
+
+-- the prefix predicate one strip further, for a cell other than (i, j)
+pub covPre-succ-ne : (W L r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ) (c : ℕ × ℕ)
+    → inG W L c → inDisk r (anchor q) (i, j) ≡ true → ((c.0 ≡ i) → (c.1 ≡ j) → ⊥)
+    → covPre r ps k q i (j + 1) c ≡ covPre r ps k q i j c
+covPre-succ-ne W L r ps k q i j c hg hin hne =
+  let Z : Bool = eqb c.0 i && eqb c.1 j in
+  let hZ : Z ≡ false = bool-false Z (λ pt.
+    let g = (and-eq-true_iff (eqb c.0 i) (eqb c.1 j)).0 pt in
+    let e0 : c.0 ≡ i = (eqb-eq-true_iff c.0 i).0 g.0 in
+    let e1 : c.1 ≡ j = (eqb-eq-true_iff c.1 j).0 g.1 in
+    absurd (hne e0 e1)) in
+  rw (covPre-succ-at r ps k q i j c hin) (rw hZ (or-false (covPre r ps k q i j c)))
+
+-- the prefix predicate at the cell (i, j) is true after the step when it is in the disk
+pub or-true : (a : Bool) → (a || true) ≡ true
+or-true true = refl
+or-true false = refl
+
+pub covPre-succ-at-diag : (r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ)
+    → inDisk r (anchor q) (i, j) ≡ true → covPre r ps k q i (j + 1) (i, j) ≡ true
+covPre-succ-at-diag r ps k q i j hin =
+  rw (covPre-succ-at r ps k q i j (i, j) hin)
+    (let z : (eqb i i && eqb j j) ≡ true = rw (eqb-self i) (rw (eqb-self j) refl) in
+     rw z (or-true (covPre r ps k q i j (i, j))))
+
+-- the "remaining" count loses the cell (i, j) when it is marked
+pub countG-rem-cell : (W L r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ) (la : List ℕ)
+    (v : ℕ) → inG W L (i, j) → inDisk r (anchor q) (i, j) ≡ true
+    → covPre r ps k q i j (i, j) ≡ false → eqb (at L la (i, j)) v ≡ true
+    → countG W L (λ c. not (covPre r ps k q i j c) && eqb (at L la c) v)
+      ≡ countG W L (λ c. not (covPre r ps k q i (j + 1) c) && eqb (at L la c) v) + 1
+countG-rem-cell W L r ps k q i j la v hg hin hcf heq =
+  let hp : (λ (c : ℕ × ℕ). not (covPre r ps k q i j c) && eqb (at L la c) v) (i, j) ≡ true =
+    (and-eq-true_iff (not (covPre r ps k q i j (i, j)))
+      (eqb (at L la (i, j)) v)).1 (rw hcf refl, heq) in
+  let hq : (λ (c : ℕ × ℕ). not (covPre r ps k q i (j + 1) c) && eqb (at L la c) v) (i, j) ≡ false =
+    bool-false _
+      (λ pt.
+        let s = (and-eq-true_iff (not (covPre r ps k q i (j + 1) (i, j)))
+                    (eqb (at L la (i, j)) v)).0 pt in
+        absurd (false≢true (rw (covPre-succ-at-diag r ps k q i j hin) at s.0))) in
+  countG-rem W L (λ c. not (covPre r ps k q i j c) && eqb (at L la c) v)
+    (λ c. not (covPre r ps k q i (j + 1) c) && eqb (at L la c) v) (i, j) hg hp hq
+    (λ c hc hne. sym (ap (λ b. not b && eqb (at L la c) v)
+      (covPre-succ-ne W L r ps k q i j c hc hin (λ e0 e1. hne (grind (e0, e1))))))
+
+-- the covered count gains the cell (i, j) when it is marked
+pub countG-add-cell : (W L r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ)
+    → inG W L (i, j) → inDisk r (anchor q) (i, j) ≡ true → covPre r ps k q i j (i, j) ≡ false
+    → countG W L (λ c. covPre r ps k q i (j + 1) c) ≡ countG W L (λ c. covPre r ps k q i j c) + 1
+countG-add-cell W L r ps k q i j hg hin hcf =
+  countG-add W L (λ c. covPre r ps k q i j c) (λ c. covPre r ps k q i (j + 1) c) (i, j) hg hcf
+    (covPre-succ-at-diag r ps k q i j hin)
+    (λ c hc hne. covPre-succ-ne W L r ps k q i j c hc hin (λ e0 e1. hne (grind (e0, e1))))
+
+-- the array value at a cell after the step of the marked cell
+pub at-set-inv : (W L r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ)
+    (la last_ : List ℕ) (t : ℕ) (c : ℕ × ℕ) → inG W L c → inDisk r (anchor q) (i, j) ≡ true
+    → i < W → j < L → length last_ ≡ W * L
+    → at L last_ c ≡ cond (covPre r ps k q i j c) t (at L la c)
+    → at L (set last_ (i * L + j) t) c ≡ cond (covPre r ps k q i (j + 1) c) t (at L la c)
+at-set-inv W L r ps k q i j la last_ t c hg hin hi hj hlen hinv =
+  let Z : Bool = eqb c.0 i && eqb c.1 j in
+  elim (bool-cases Z)
+    [ inl hZ ↦
+        let g = (and-eq-true_iff (eqb c.0 i) (eqb c.1 j)).0 hZ in
+        let e0 : c.0 ≡ i = (eqb-eq-true_iff c.0 i).0 g.0 in
+        let e1 : c.1 ≡ j = (eqb-eq-true_iff c.1 j).0 g.1 in
+        let ec : c ≡ (i, j) = grind (e0, e1) in
+        let hlen2 : i * L + j < length last_ = rw hlen (idx-lt W L i j (omega hi) hi hj) in
+        let hv : at L (set last_ (i * L + j) t) c ≡ t =
+          rw (ap (λ x. at L (set last_ (i * L + j) t) x) ec)
+            (at-set-same L last_ (i * L + j) t (i, j) refl hlen2) in
+        let hcc : covPre r ps k q i (j + 1) c ≡ true =
+          rw (ap (λ x. covPre r ps k q i (j + 1) x) ec)
+            (covPre-succ-at-diag r ps k q i j hin) in
+        rw hv (rw hcc refl)
+    | inr hZ ↦
+        let hne : (c.0 ≡ i) → (c.1 ≡ j) → ⊥ =
+          λ e0 e1.
+            let p1 : eqb c.0 i ≡ true = (eqb-eq-true_iff c.0 i).1 e0 in
+            let p2 : eqb c.1 j ≡ true = (eqb-eq-true_iff c.1 j).1 e1 in
+            let pz : Z ≡ true = (and-eq-true_iff (eqb c.0 i) (eqb c.1 j)).1 (p1, p2) in
+            false≢true (sym hZ ∙ pz) in
+        let hidx : index L c.0 c.1 ≢ i * L + j =
+          λ e. let hh = index-inj2 L c i j (omega hj) hg.1 hj e in hne hh.0 hh.1 in
+        let h1 : at L (set last_ (i * L + j) t) c ≡ at L last_ c =
+          at-set-ne L last_ (i * L + j) t c hidx in
+        rw h1 (rw (covPre-succ-ne W L r ps k q i j c hg hin hne) (hinv)) ]
+
+-- after the step, when the cell (i, j) was already covered, the prefix predicate is the same
+pub covPre-succ-already : (W L r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ) (c : ℕ × ℕ)
+    → inG W L c → inDisk r (anchor q) (i, j) ≡ true → covPre r ps k q i j (i, j) ≡ true
+    → covPre r ps k q i (j + 1) c ≡ covPre r ps k q i j c
+covPre-succ-already W L r ps k q i j c hg hin hal =
+  let Z : Bool = eqb c.0 i && eqb c.1 j in
+  elim (bool-cases Z)
+    [ inl hZ ↦
+        let g = (and-eq-true_iff (eqb c.0 i) (eqb c.1 j)).0 hZ in
+        let e0 : c.0 ≡ i = (eqb-eq-true_iff c.0 i).0 g.0 in
+        let e1 : c.1 ≡ j = (eqb-eq-true_iff c.1 j).0 g.1 in
+        let ec : c ≡ (i, j) = grind (e0, e1) in
+        let h1 : covPre r ps k q i j c ≡ true =
+          ap (λ x. covPre r ps k q i j x) ec ∙ hal in
+        rw (covPre-succ-at r ps k q i j c hin) (rw hZ (rw h1 refl))
+    | inr hZ ↦ rw (covPre-succ-at r ps k q i j c hin) (rw hZ (or-false (covPre r ps k q i j c))) ]
+
+-- when v is not the old value, the "remaining" predicate of v is unchanged by the step
+pub rem-agree-ne : (W L r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ) (la : List ℕ)
+    (v old : ℕ) → inG W L (i, j) → inDisk r (anchor q) (i, j) ≡ true
+    → covPre r ps k q i j (i, j) ≡ false → at L la (i, j) ≡ old → eqb v old ≡ false
+    → (c : ℕ × ℕ) → inG W L c →
+        (not (covPre r ps k q i (j + 1) c) && eqb (at L la c) v)
+        ≡ (not (covPre r ps k q i j c) && eqb (at L la c) v)
+rem-agree-ne W L r ps k q i j la v old hg hin hcf hla hne c hc =
+  let Z : Bool = eqb c.0 i && eqb c.1 j in
+  elim (bool-cases Z)
+    [ inl hZ ↦
+        let g = (and-eq-true_iff (eqb c.0 i) (eqb c.1 j)).0 hZ in
+        let e0 : c.0 ≡ i = (eqb-eq-true_iff c.0 i).0 g.0 in
+        let e1 : c.1 ≡ j = (eqb-eq-true_iff c.1 j).0 g.1 in
+        let ec : c ≡ (i, j) = grind (e0, e1) in
+        let hcv : covPre r ps k q i (j + 1) c ≡ true =
+          rw (ap (λ x. covPre r ps k q i (j + 1) x) ec) (covPre-succ-at-diag r ps k q i j hin) in
+        let heqv : eqb (at L la c) v ≡ false =
+          let e2 : at L la c ≡ old = ap (λ x. at L la x) ec ∙ hla in
+          let hvo : v ≢ old = (eqb-eq-false_iff v old).0 hne in
+          let hov : old ≢ v = λ e. hvo (sym e) in
+          rw e2 ((eqb-eq-false_iff old v).1 hov) in
+        let hL : (not (covPre r ps k q i (j + 1) c) && eqb (at L la c) v) ≡ false =
+          grind (hcv) in
+        let hR : (not (covPre r ps k q i j c) && eqb (at L la c) v) ≡ false =
+          grind (hcf, heqv) in
+        rw hL (sym hR)
+    | inr hZ ↦
+        let nb : (c.0 ≡ i) → (c.1 ≡ j) → ⊥ =
+          λ e0 e1.
+            let p1 : eqb c.0 i ≡ true = (eqb-eq-true_iff c.0 i).1 e0 in
+            let p2 : eqb c.1 j ≡ true = (eqb-eq-true_iff c.1 j).1 e1 in
+            let pz : Z ≡ true = (and-eq-true_iff (eqb c.0 i) (eqb c.1 j)).1 (p1, p2) in
+            false≢true (sym hZ ∙ pz) in
+        ap (λ b. not b && eqb (at L la c) v)
+          (covPre-succ-ne W L r ps k q i j c hc hin nb) ]
+
+-- the clipped upper end of a box, in its two cases
+pub boxhi-left : (W a r : ℕ) → a + r < W → boxHi W a r ≡ a + r
+boxhi-left W a r h = min-eq_left (omega h)
+
+pub boxhi-right : (W a r : ℕ) → W ≤ a + r → boxHi W a r ≡ W - 1
+boxhi-right W a r h = min-eq_right (omega h)
+
+-- the prefix at the end of the inner strip is the prefix of the next row
+pub covPre-step : (W L r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ) (c : ℕ × ℕ)
+    → inG W L c → i ≤ boxHi W (anchor q).0 r → boxHi L (anchor q).1 r < j
+    → covPre r ps k q i j c ≡ covPre r ps k q (i + 1) (boxLo (anchor q).1 r) c
+covPre-step W L r ps k q i j c hg hi hj =
+  ap (λ b. anyPos r (take k ps) c || b) (inPre-step W L r q i j c hg hi hj)
+
+-- the whole box is behind us: the prefix is the covered set `covK`
+pub covPre-hi : (W L r : ℕ) (ps : List (ℕ × ℕ)) (k : ℕ) (q : ℕ × ℕ) (i j : ℕ) (c : ℕ × ℕ)
+    → inG W L c → boxHi W (anchor q).0 r < i → get_or ps k (zero, zero) ≡ q
+    → k < length ps
+    → covPre r ps k q i j c ≡ covK r ps (suc k) c
+covPre-hi W L r ps k q i j c hg hii hq hk =
+  rw (inPre-hi W L r q i j c hg hii)
+    (rw (covK-succ r ps k c hk)
+      (ap (λ b. anyPos r (take k ps) c || b) (sym (ap (λ x. inDisk r (anchor x) c) hq))))
+
+pub anchor0 : (q : ℕ × ℕ) → (anchor q).0 ≡ q.0 / 100
+anchor0 q = refl
+
+pub anchor1 : (q : ℕ × ℕ) → (anchor q).1 ≡ q.1 / 100
+anchor1 q = refl
+
+

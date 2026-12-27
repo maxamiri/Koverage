@@ -1,0 +1,13 @@
+kvtrace 1
+area=200x200
+config_sha256=5227e340668cf9d963d25a5ca3d428429137ff8fbd85babc17f52a6297dd49ac
+devices=1
+dt=1
+duration=1
+generator=SmoothRandom
+generator_version=2.2.0
+params=maxSpeed=15;minSpeed=5;waitTime=0
+rng=xoshiro256starstar-1.0
+seed=1002
+t,id,x_cm,y_cm
+1,0,19401,14216

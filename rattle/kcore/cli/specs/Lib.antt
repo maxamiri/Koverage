@@ -1,0 +1,13 @@
+-- Specs of the kcore CLI crate (C5): what its contracts state.
+from RattleGenerated.Prelude use ℕ, List, ⊤
+pub from Rattle.std.specs.System.Io use Own, all_calls
+from Rattle.std.specs.System.Io use Exchange
+pub from Rattle.std.specs.System.Files use Kept
+pub from Rattle.std.specs.System.Fs.Clauses use IsPath
+pub mod Io
+pub from Rattle.kcorebin.specs.Io use
+    AllExpected, Claims, ClaimsOf, Exits, IsExpected, IsFinished, IsNoted, IsOutOption, IsProduced,
+    IsRefused, IsReported, IsTraced, SameText, arguments_in, coreReport, is_rename, is_report,
+    joinedReports, kvReport, outAfter, outOption, outPrefix, reportLine, writtenRenames,
+    writtenReports, writeBytes
+pub from Rattle.kcore.types use Mode, Union, WindowMean

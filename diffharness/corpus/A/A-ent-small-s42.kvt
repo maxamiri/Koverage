@@ -1,0 +1,13 @@
+kvtrace 1
+area=200x200
+config_sha256=0e2e806c84a617ebcda10b13d3ddfb12c543edc216b90a7c35db1b8ba45fc76e
+devices=1
+dt=1
+duration=1
+generator=Enterprise
+generator_version=2.2.0
+params=maxSpeed=15;minSpeed=5;waitTime=0
+rng=xoshiro256starstar-1.0
+seed=42
+t,id,x_cm,y_cm
+1,0,2719,7025

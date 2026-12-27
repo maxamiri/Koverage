@@ -1,0 +1,13 @@
+kvtrace 1
+area=8x1
+config_sha256=111db1a089423620c237a49f0abb229c0e96c8463ed224055efcab2456ae8c66
+devices=2
+dt=1
+duration=1
+generator=hand
+generator_version=1
+params=
+seed=20260114
+t,id,x_cm,y_cm
+1,0,103,11
+1,1,101,67

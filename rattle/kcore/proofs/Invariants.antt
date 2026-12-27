@@ -1,0 +1,260 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, leb, ltb, true, [], ℕ, refl, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌, ◌∷◌, ◌++◌,
+    ◌&&◌, ◌||◌, eqb, inl, inr, length, take, not, ◌/◌, ◌%◌, ⊤, ◌⊎◌
+from std.Path use ◌≡◌
+use Rattle.kcore.specs as specs
+from Rattle.kcore.crate.given use mark_time-given, bsum-given, history-given, wsum-given,
+    parse-scanLine-given, parse-findByte-given, parse-numField-given, parse-paramsOk-given,
+    parse-rowFields-given, parse-parse-given, sha256-sha256-given,
+    parse-eqLit-given, parse-charsOk-given, parse-lessSeg-given, parse-paramToken-given,
+    parse-seedOk-given, emit-dec-size-type, emit-emitSeries-given
+
+-- The marking loop of one time: the state of `last` and `bucket` is the abstract state of the
+-- reference algorithm §3.2 after the rows `take k ps` and, in the row q = ps[k], the cells of its
+-- disk before the scan point (i, j) of the clipped box.
+--   (1) last[c] = t iff c is covered by that prefix, else the value on entry;
+--   (2) bucket[v] (v < t) = the cells of G with entry value v that are not covered yet;
+--   (3) bucket[t] = the cells of G covered by the prefix;
+--   (4) lengths; (5) the counters stay inside the loop range.
+
+abbrev pub mark_time {𝓁} : mark_time-given {𝓁, _}
+mark_time = record {
+  loop-k = λ now.
+      let ps : List (ℕ × ℕ) = now.ps.now in
+      let li : List ℕ = now.args.last.old in
+      let bi : List ℕ = now.args.bucket.old in
+      ((c : ℕ × ℕ) → specs.inG now.W now.L c →
+          specs.at now.L now.last.old c ≡ cond (specs.covK now.r ps now.k c) now.t (specs.at now.L li c))
+    × ((v : ℕ) → v < now.t →
+          specs.bt now.bucket.old v
+          ≡ specs.countG now.W now.L (λ c. not (specs.covK now.r ps now.k c) && eqb (specs.at now.L li c) v))
+    × (specs.bt now.bucket.old now.t ≡ specs.countG now.W now.L (λ c. specs.covK now.r ps now.k c))
+    × (length now.last.old ≡ now.W * now.L)
+    × (length now.bucket.old ≡ length bi)
+    × (now.k ≤ length ps)
+    × ((v : ℕ) → now.t < v → specs.bt now.bucket.old v ≡ specs.bt now.args.bucket.old v);
+  loop-k-measure = λ now. length now.ps - now.k;
+  loop-i = λ now.
+      let ps : List (ℕ × ℕ) = now.ps.now in
+      let li : List ℕ = now.args.last.old in
+      let bi : List ℕ = now.args.bucket.old in
+      ((c : ℕ × ℕ) → specs.inG now.W now.L c →
+          specs.at now.L now.last.old c ≡ cond (specs.covPre now.r ps now.k now.q now.i now.j0 c) now.t (specs.at now.L li c))
+    × ((v : ℕ) → v < now.t →
+          specs.bt now.bucket.old v
+          ≡ specs.countG now.W now.L (λ c. not (specs.covPre now.r ps now.k now.q now.i now.j0 c) && eqb (specs.at now.L li c) v))
+    × (specs.bt now.bucket.old now.t ≡ specs.countG now.W now.L (λ c. specs.covPre now.r ps now.k now.q now.i now.j0 c))
+    × (length now.last.old ≡ now.W * now.L)
+    × (length now.bucket.old ≡ length bi)
+    × (now.i ≤ now.i1 + 1)
+    × (now.i1 < now.W)
+    × (now.j1 < now.L)
+    × ((v : ℕ) → now.t < v → specs.bt now.bucket.old v ≡ specs.bt now.args.bucket.old v);
+  loop-i-measure = λ now. now.i1 + 1 - now.i;
+  loop-j = λ now.
+      let ps : List (ℕ × ℕ) = now.ps.now in
+      let li : List ℕ = now.args.last.old in
+      let bi : List ℕ = now.args.bucket.old in
+      ((c : ℕ × ℕ) → specs.inG now.W now.L c →
+          specs.at now.L now.last.old c ≡ cond (specs.covPre now.r ps now.k now.q now.i now.j c) now.t (specs.at now.L li c))
+    × ((v : ℕ) → v < now.t →
+          specs.bt now.bucket.old v
+          ≡ specs.countG now.W now.L (λ c. not (specs.covPre now.r ps now.k now.q now.i now.j c) && eqb (specs.at now.L li c) v))
+    × (specs.bt now.bucket.old now.t ≡ specs.countG now.W now.L (λ c. specs.covPre now.r ps now.k now.q now.i now.j c))
+    × (length now.last.old ≡ now.W * now.L)
+    × (length now.bucket.old ≡ length bi)
+    × (now.i ≤ now.i1)
+    × (now.i1 < now.W)
+    × (now.j1 < now.L)
+    × (now.j ≤ now.j1 + 1)
+    × ((v : ℕ) → now.t < v → specs.bt now.bucket.old v ≡ specs.bt now.args.bucket.old v);
+  loop-j-measure = λ now. now.j1 + 1 - now.j;
+}
+
+-- The bucket sum (`bsum`): the partial sum and the remaining sum.
+abbrev pub bsum {𝓁} : bsum-given {𝓁, _}
+bsum = record {
+  loop-v = λ now.
+      (now.a ≤ now.v)
+    × (now.v ≤ now.b + 1)
+    × (now.s ≡ specs.sumf (λ k. specs.bt now.bucket.now (now.a + k)) (now.v - now.a))
+    × (now.s + specs.sumf (λ k. specs.bt now.bucket.now (now.v + k)) (now.b + 1 - now.v)
+        ≡ specs.bsum now.bucket.now now.a now.b);
+  loop-v-measure = λ now. now.b + 1 - now.v;
+}
+
+-- The per-time loop (`history`): after the times 1..i, `last` and `bucket` are the
+-- abstract state after time i of the trace built from the blocks, the series is the first i rows
+-- of the abstract series, and the bucket entries above i are still zero.
+abbrev pub history {𝓁} : history-given {𝓁, _}
+history = record {
+  loop-i = λ now.
+    let τ : specs.Trace = specs.traceOf now.W now.L now.N now.T now.blocks.now in
+      (now.i ≤ now.T)
+    × (now.series ≡ specs.seriesUpTo now.r now.K τ now.i)
+    × ((c : ℕ × ℕ) → specs.inG now.W now.L c → specs.at now.L now.last.old c ≡ specs.last now.r τ now.i c)
+    × ((v : ℕ) → v ≤ now.i → specs.bt now.bucket.old v ≡ specs.bucket now.r τ now.i v)
+    × ((c : ℕ × ℕ) → specs.inG now.W now.L c → specs.at now.L now.last.old c ≤ now.i)
+    × ((v : ℕ) → now.i < v → v ≤ now.T → specs.bt now.bucket.old v ≡ 0)
+    × (length now.last.old ≡ now.W * now.L)
+    × (length now.bucket.old ≡ now.T + 1);
+  loop-i-measure = λ now. now.T - now.i;
+}
+
+
+-- The window sum (`wsum`): the partial sum of the h column of the series rows
+-- lo..lo+i-1 (i rows) and its relation to the total `specs.hsum` (the rows lo..T-1).
+abbrev pub wsum {𝓁} : wsum-given {𝓁, _}
+wsum = record {
+  loop-i = λ now.
+      (now.i ≤ now.n)
+    × (now.s ≡ specs.sumf (λ k. specs.rowH now.series.now (now.lo + k)) now.i)
+    × (now.s + specs.sumf (λ k. specs.rowH now.series.now (now.lo + now.i + k))
+          (now.n - now.i) ≡ specs.hsum now.series.now now.K now.T);
+  loop-i-measure = λ now. now.n - now.i;
+}
+
+-- The line scan of the parser (`parse.scanLine`): `i` stays inside the buffer, `start ≤ i`,
+-- and `code = 0` only at an LF inside the buffer.
+abbrev pub parse-scanLine {𝓁} : parse-scanLine-given {𝓁, _}
+parse-scanLine = record {
+  loop-i = λ now. (now.i ≤ now.n) × (now.start ≤ now.i) × ((now.code ≡ 0) → (now.i < now.n));
+  loop-i-measure = λ now. now.n - now.i;
+}
+
+-- The byte search of the parser (`parse.findByte`): `a ≤ i ≤ b`.
+abbrev pub parse-findByte {𝓁} : parse-findByte-given {𝓁, _}
+parse-findByte = record {
+  loop-i = λ now. (now.a ≤ now.i) × (now.i ≤ now.b);
+  loop-i-measure = λ now. now.b - now.i;
+}
+
+-- The canonical decimal of `parse.numField`: `v` stays below 10^9.
+abbrev pub parse-numField {𝓁} : parse-numField-given {𝓁, _}
+parse-numField = record {
+  loop-i = λ now. (now.i ≤ now.b) × (now.v ≤ 999999999);
+  loop-i-measure = λ now. now.b - now.i;
+}
+
+-- The `params` value of the parser (`parse.paramsOk`): the previous key's bounds and `i ≤ b`.
+abbrev pub parse-paramsOk {𝓁} : parse-paramsOk-given {𝓁, _}
+parse-paramsOk = record {
+  loop-i = λ now. (now.i ≤ now.b) × (now.prevA ≤ length now.bytes.now) × (now.prevB ≤ length now.bytes.now);
+  loop-i-measure = λ now. now.b + 1 - now.i;
+}
+
+-- The data-row fields of the parser (`parse.rowFields`): the field counter, the digit counter
+-- (capped at 19) and the value stay inside their bounds.
+abbrev pub parse-rowFields {𝓁} : parse-rowFields-given {𝓁, _}
+parse-rowFields = record {
+  loop-i = λ now. (now.i ≤ now.b) × (now.f ≤ 5) × (now.digits ≤ 19) × (now.v ≤ 9999999999999999999);
+  loop-i-measure = λ now. now.b - now.i;
+}
+
+-- The two loops of `parse`: the metadata block (`meta`) and the data rows (`rows`).
+abbrev pub parse-parse {𝓁} : parse-parse-given {𝓁, _}
+parse-parse = record {
+  meta = λ now.
+      (now.pos ≤ now.n)
+    × (now.lineNo ≤ now.pos)
+    × (now.lineNo ≤ now.n)
+    × (now.w ≤ 21474836)
+    × (now.l ≤ 21474836)
+    × (now.dev ≤ 999999999)
+    × (now.dur ≤ 999999999)
+    × ((now.l ≡ 0) → (now.w ≡ 0));
+  rows = λ now.
+      (now.pos ≤ now.n)
+    × (now.lineNo ≤ now.pos)
+    × (now.lineNo ≤ now.n)
+    × (1 ≤ now.w) × (now.w ≤ 21474836)
+    × (1 ≤ now.l) × (now.l ≤ 21474836)
+    × (now.dev ≤ 999999999) × (now.dur ≤ 999999999)
+    × (now.rows ≤ now.dev * now.dur)
+    × (1 ≤ now.curT)
+    × (now.curT ≤ now.dur + 1)
+    × (now.rows ≡ (now.curT - 1) * now.dev + now.curId)
+    × (length now.blocks ≡ now.curT - 1)
+    × (length now.cur ≡ now.curId)
+    × ((i : ℕ) → i < length now.blocks →
+          (length (specs.blk now.blocks i) ≡ now.dev)
+        × specs.PosBnd now.w now.l (specs.blk now.blocks i))
+    × specs.PosBnd now.w now.l now.cur
+    × ((0 < now.dev) → (now.curId < now.dev))
+    × ((now.dev ≡ 0) → (now.curT ≡ 1))
+    × (now.maxX ≡ 100 * now.w) × (now.maxY ≡ 100 * now.l);
+  loop-pad = λ now. (now.pad ≤ now.dur) × (length now.blocks ≡ now.pad)
+    × ((now.pad < now.dur) → (now.dev ≡ 0))
+    × ((i : ℕ) → i < length now.blocks →
+          (length (specs.blk now.blocks i) ≡ now.dev) × specs.PosBnd now.w now.l (specs.blk now.blocks i));
+  meta-measure = λ now. now.n - now.pos;
+  rows-measure = λ now. now.n - now.pos;
+  loop-pad-measure = λ now. now.dur - now.pad;
+}
+
+-- The series loop of `emit.emitSeries`: what has been written is the header and the rows
+-- before `i`.
+abbrev pub emit-emitSeries {𝓁} : emit-emitSeries-given {𝓁, _}
+emit-emitSeries = record {
+  loop-i = λ now.
+      now.out
+        ≡ specs.Emit.seriesPrefix now.o.now.areaW now.o.now.areaL now.o.now.radiusM
+            now.o.now.history now.sha.now
+          ++ specs.Emit.putRows (take now.i now.o.now.series);
+  loop-i-measure = λ now. length now.o.series - now.i;
+}
+
+-- The size of `emit.dec`: the number of digits still to write.
+abbrev pub emit-dec-size {𝓁} : emit-dec-size-type {𝓁}
+emit-dec-size n = n
+
+-- The loops of `sha256.sha256`: the padding, the 64-word schedule and the 64 rounds.
+abbrev pub sha256-sha256 {𝓁} : sha256-sha256-given {𝓁, _}
+sha256-sha256 = record {
+  loop-msg = λ now. ⊤;
+  loop-k = λ now. (now.k ≤ 8);
+  loop-nb = λ now. (now.nb ≤ now.blocks) × (now.m ≡ length now.msg) × (now.blocks ≡ now.m / 64);
+  loop-j = λ now. (now.j ≤ 64) × (now.nb < now.blocks) × (now.nb * 64 + 64 ≤ now.m);
+  loop-jw = λ now. (now.jw ≤ 16);
+  loop-j2 = λ now. (16 ≤ now.j2) × (now.j2 ≤ 64);
+  loop-r = λ now. (now.r ≤ 64);
+  loop-iw = λ now. (now.iw ≤ 8);
+}
+
+-- The remaining loops of the parser (`parse.eqLit`, `parse.charsOk`, `parse.lessSeg`,
+-- `parse.paramToken`, `parse.seedOk`): their bounds, and the measures of the `#[total]` code.
+abbrev pub parse-eqLit {𝓁} : parse-eqLit-given {𝓁, _}
+parse-eqLit = record {
+  loop-k = λ now. ⊤;
+  loop-k-measure = λ now. now.m - now.k;
+}
+
+abbrev pub parse-charsOk {𝓁} : parse-charsOk-given {𝓁, _}
+parse-charsOk = record {
+  loop-i = λ now. ⊤;
+  loop-i-measure = λ now. now.b - now.i;
+}
+
+abbrev pub parse-lessSeg {𝓁} : parse-lessSeg-given {𝓁, _}
+parse-lessSeg = record {
+  loop-decided = λ now. ⊤;
+  loop-decided-measure = λ now. now.b1 - now.i + cond now.decided 0 1;
+}
+
+abbrev pub parse-paramToken {𝓁} : parse-paramToken-given {𝓁, _}
+parse-paramToken = record {
+  loop-i = λ now. ⊤;
+  loop-i-measure = λ now. now.eq - now.i;
+  loop-j = λ now. ⊤;
+  loop-j-measure = λ now. now.b - now.j;
+}
+
+abbrev pub parse-seedOk {𝓁} : parse-seedOk-given {𝓁, _}
+parse-seedOk = record {
+  loop-i = λ now. ⊤;
+  loop-i-measure = λ now. now.b - now.i;
+}

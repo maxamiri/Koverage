@@ -1,0 +1,1 @@
+RangeModel.kt: DiskRange.covers: `dx * dx + dy * dy <= r * r` replaced by `dx * dx + dy * dy < r * r`

@@ -1,0 +1,144 @@
+-- The specification of the emitter (C5 / FC-10): the bytes of the two output files
+-- `<prefix>.series.csv` and `<prefix>.summary.csv` (engine.md §2 DEF-11, REQ-E-9….REQ-E-13,
+-- a `disk` run), as a function of the abstract output record of DEF-9 (`Out`, kcore/src/lib.rt)
+-- and the lower-case hex digest `sha` of the trace (`trace_sha256`).
+--
+-- The rendering is by concatenation of lists of bytes (ℕ): the fixed text of the headers,
+-- the canonical decimal of a number (`Rattle.core.specs.Numbers.Decimal.of_natural`, REQ-E-13:
+-- `0`, or its digits with no leading zero), and `of_integer K` for the history setting (the one
+-- place a `-` is legal).  The implementation `kcore/src/emit.rt` is proved to return exactly
+-- these lists (`emitSeries`, `emitSummary`).
+
+from Prim.Native.Nat use suc, zero, ℕ
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, true, [], ℕ, ◌++◌, ◌∷◌, ◌≡◌, length, ltb
+from RattleIntegers.Integer use pos, negsuc, ℤ, positive_part
+from Rattle.core.specs.Numbers.Decimal use of_natural, of_integer
+
+-- ---- the fixed text of the headers (REQ-E-9, REQ-E-11), as bytes ----------------------
+
+-- `koverage-coverage-series v1\n`
+abbrev pub seriesHead : List ℕ
+seriesHead = [ 107, 111, 118, 101, 114, 97, 103, 101, 45, 99, 111, 118, 101, 114, 97, 103, 101, 45, 115, 101, 114, 105, 101, 115, 32, 118, 49, 10 ]
+
+-- `koverage-coverage-summary v1\n`
+abbrev pub summaryHead : List ℕ
+summaryHead = [ 107, 111, 118, 101, 114, 97, 103, 101, 45, 99, 111, 118, 101, 114, 97, 103, 101, 45, 115, 117, 109, 109, 97, 114, 121, 32, 118, 49, 10 ]
+
+-- `trace_sha256=`
+abbrev pub shaName : List ℕ
+shaName = [ 116, 114, 97, 99, 101, 95, 115, 104, 97, 50, 53, 54, 61 ]
+
+-- `area=`
+abbrev pub areaName : List ℕ
+areaName = [ 97, 114, 101, 97, 61 ]
+
+-- `radius_m=`
+abbrev pub radiusName : List ℕ
+radiusName = [ 114, 97, 100, 105, 117, 115, 95, 109, 61 ]
+
+-- `history=`
+abbrev pub historyName : List ℕ
+historyName = [ 104, 105, 115, 116, 111, 114, 121, 61 ]
+
+-- `t,covered_cells,history_cells\n`
+abbrev pub seriesColumns : List ℕ
+seriesColumns = [ 116, 44, 99, 111, 118, 101, 114, 101, 100, 95, 99, 101, 108, 108, 115, 44, 104, 105, 115, 116, 111, 114, 121, 95, 99, 101, 108, 108, 115, 10 ]
+
+-- `duration=`
+abbrev pub durationName : List ℕ
+durationName = [ 100, 117, 114, 97, 116, 105, 111, 110, 61 ]
+
+-- `total_cells=`
+abbrev pub totalCellsName : List ℕ
+totalCellsName = [ 116, 111, 116, 97, 108, 95, 99, 101, 108, 108, 115, 61 ]
+
+-- `mode=`
+abbrev pub modeName : List ℕ
+modeName = [ 109, 111, 100, 101, 61 ]
+
+-- `window_sum=`
+abbrev pub windowSumName : List ℕ
+windowSumName = [ 119, 105, 110, 100, 111, 119, 95, 115, 117, 109, 61 ]
+
+-- `window_count=`
+abbrev pub windowCountName : List ℕ
+windowCountName = [ 119, 105, 110, 100, 111, 119, 95, 99, 111, 117, 110, 116, 61 ]
+
+-- `final_union_cells=`
+abbrev pub finalUnionName : List ℕ
+finalUnionName = [ 102, 105, 110, 97, 108, 95, 117, 110, 105, 111, 110, 95, 99, 101, 108, 108, 115, 61 ]
+
+-- `percent_num=`
+abbrev pub percentNumName : List ℕ
+percentNumName = [ 112, 101, 114, 99, 101, 110, 116, 95, 110, 117, 109, 61 ]
+
+-- `percent_den=`
+abbrev pub percentDenName : List ℕ
+percentDenName = [ 112, 101, 114, 99, 101, 110, 116, 95, 100, 101, 110, 61 ]
+
+-- `union\n` (DEF-9, mode for K ≤ 0)
+abbrev pub unionName : List ℕ
+unionName = [ 117, 110, 105, 111, 110, 10 ]
+
+-- `window_mean\n` (DEF-9, mode for 1 ≤ K ≤ T)
+abbrev pub windowMeanName : List ℕ
+windowMeanName = [ 119, 105, 110, 100, 111, 119, 95, 109, 101, 97, 110, 10 ]
+
+-- ---- the lines -------------------------------------------------------------------------
+
+-- `area=<w>x<l>` and LF
+abbrev pub putArea : (w l : ℕ) → List ℕ
+putArea w l = areaName ++ of_natural w ++ [ 120 ] ++ of_natural l ++ [ 10 ]
+
+-- `<head><v>` and LF
+abbrev pub putLine : (head : List ℕ) → (v : ℕ) → List ℕ
+putLine head v = head ++ of_natural v ++ [ 10 ]
+
+-- one series row: `t,I,h` and LF
+abbrev pub putRow : ℕ × ℕ × ℕ → List ℕ
+putRow row = of_natural row.0 ++ [ 44 ] ++ of_natural row.1 ++ [ 44 ] ++ of_natural row.2 ++ [ 10 ]
+
+-- the rows of the series file, in order
+abbrev pub putRows : List (ℕ × ℕ × ℕ) → List ℕ
+putRows [] = []
+putRows (row ∷ rest) = putRow row ++ putRows rest
+
+-- ---- the two files (DEF-11, REQ-E-9, REQ-E-11) -----------------------------------------
+
+-- the series file: the six header lines and the `T` rows `t,I(t),h(t)`
+abbrev pub seriesPrefix : (W L r : ℕ) → (K : ℤ) → (sha : List ℕ) → List ℕ
+seriesPrefix W L r K sha =
+    seriesHead ++ shaName ++ sha ++ [ 10 ]
+  ++ putArea W L ++ putLine radiusName r
+  ++ historyName ++ of_integer K ++ [ 10 ]
+  ++ seriesColumns
+
+abbrev pub renderSeries : (W L r : ℕ) → (K : ℤ) → (sha : List ℕ) → List (ℕ × ℕ × ℕ) → List ℕ
+renderSeries W L r K sha rows = seriesPrefix W L r K sha ++ putRows rows
+
+-- the fixed part of the summary before the mode name
+abbrev pub summaryPrefix : (W L r : ℕ) → (K : ℤ) → (T totalCells : ℕ) → (sha : List ℕ) → List ℕ
+summaryPrefix W L r K T totalCells sha =
+    summaryHead ++ shaName ++ sha ++ [ 10 ]
+  ++ putArea W L ++ putLine radiusName r
+  ++ historyName ++ of_integer K ++ [ 10 ]
+  ++ putLine durationName T
+  ++ putLine totalCellsName totalCells
+
+-- the summary file: the thirteen lines, `mode` being the name bytes of DEF-9 (`unionName` or
+-- `windowMeanName`)
+abbrev pub renderSummary : (W L r : ℕ) → (K : ℤ) → (T totalCells wsum wcount finalUnion : ℕ)
+    → (pnum pden : ℕ) → (mode : List ℕ) → (sha : List ℕ) → List ℕ
+renderSummary W L r K T totalCells wsum wcount finalUnion pnum pden mode sha =
+    summaryPrefix W L r K T totalCells sha
+  ++ modeName ++ mode
+  ++ putLine windowSumName wsum
+  ++ putLine windowCountName wcount
+  ++ putLine finalUnionName finalUnion
+  ++ putLine percentNumName pnum
+  ++ putLine percentDenName pden
+
+-- the mode name of a history setting K: `window_mean` for 1 ≤ K (DEF-9), else `union`
+abbrev pub modeOf : ℤ → List ℕ
+modeOf K = cond (ltb 0 (positive_part K)) windowMeanName unionName

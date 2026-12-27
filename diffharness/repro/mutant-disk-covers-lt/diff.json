@@ -1,0 +1,16 @@
+{
+ "diff": {
+  "delta_covered": 1,
+  "delta_history": 1,
+  "kotlin": [
+   "0",
+   "0"
+  ],
+  "rattle": [
+   "1",
+   "1"
+  ],
+  "t": 1
+ },
+ "kind": "series"
+}

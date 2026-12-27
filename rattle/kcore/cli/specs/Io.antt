@@ -1,0 +1,261 @@
+-- The claim of the coverage CLI about its system calls.
+--
+-- Session 1 is the trace file: it is opened, read and closed.  Sessions 2 and 3 are the two
+-- `.part` files: each is created, written and closed.  Sessions 4 and 5 are the two renames of
+-- the `.part` files, and each comes only when both `.part` files are finished (a write that
+-- took some bytes, then a close that succeeded).  Session 0 is the standard error stream: the
+-- report line.  `Exits` says what the verdict claims of the whole log at the end.
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌<◌, ◌≤◌, ◌+◌, ◌/◌, ◌%◌
+pub from Rattle.std.specs.System.Files use Kept
+from Rattle.std.specs.System.Fs.Clauses use IsClose, IsCreate, IsOpen, IsRead, IsWrite
+from Rattle.std.specs.System.Fs.Paths use IsRename
+from Rattle.std.specs.System.Io use count_of
+from Rattle.core.specs.Numbers.Decimal use of_natural
+from RattleDenotation.Platform use Exchange
+from RattleDescriptions.Io.Sessions use Log, history, no_calls, own_calls, then_call
+pub from RattleDescriptions.Io.Started use arguments_in
+from RattleGuarantees.Calls use is_named
+from RattleIntegers.Integer use pos
+from native.Bool use eqb
+from native.List use get_or, length, take
+from std.Bool use Bool, cond, false, true, ◌&&◌
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Logic use ◌⊎◌, ◌≢◌
+from std.Path use ◌≡◌
+
+-- ---- the report lines the CLI prints (REQ-E-7), as the bytes it builds them from
+
+-- `core: E<nn>: invalid run settings\n` (E20…E27)
+abbrev pub coreReport : (code : ℕ) → List ℕ
+coreReport code =
+    ((([ 99, 111, 114, 101, 58, 32, 69 ] ++ [ 48 + (code / 10) % 10, 48 + code % 10 ]) ++ [ 58, 32 ])
+      ++ [ 105, 110, 118, 97, 108, 105, 100, 32, 114, 117, 110, 32, 115, 101, 116, 116, 105, 110,
+           103, 115, 10 ])
+
+-- `kvtrace: E<nn> line <n>: malformed trace\n` (E01…E13)
+abbrev pub kvReport : (code line : ℕ) → List ℕ
+kvReport code line =
+    ((((([ 107, 118, 116, 114, 97, 99, 101, 58, 32, 69 ] ++ [ 48 + (code / 10) % 10, 48 + code % 10 ])
+        ++ [ 32, 108, 105, 110, 101, 32 ]) ++ of_natural line) ++ [ 58, 32 ])
+      ++ [ 109, 97, 108, 102, 111, 114, 109, 101, 100, 32, 116, 114, 97, 99, 101, 10 ])
+
+-- ---- the prefix `--out` names, read from the argument list
+
+-- Byte-for-byte equality of two byte lists, as a test.
+abbrev pub SameText : (a b : List ℕ) → Bool
+SameText [] [] = true
+SameText (x ∷ xs) (y ∷ ys) = cond (eqb x y) (SameText xs ys) false
+SameText _ _ = false
+
+-- The bytes of the option `--out`.
+abbrev pub outOption : List ℕ
+outOption = [ 45, 45, 111, 117, 116 ]
+
+abbrev pub IsOutOption : List ℕ → Bool
+IsOutOption opt = SameText opt outOption
+
+-- The arguments after the program's own name, as the pairs `parseArgs` reads them, up to the first
+-- `--out`.  It is the value after the first `--out`, and it mirrors `parseArgs` on the two
+-- abnormal cases: a `--out` with no value after it is not recorded (`parseArgs` stops there with
+-- `ok` false and leaves `o.out` as it was), so `outAfter (opt ∷ [])` is `[]`, while a separate
+-- `outAfter` call for the rest cannot be reached after a value was taken: a second `--out` stops
+-- `parseArgs` with `ok` false and leaves the first value in `o.out`, and `outAfter` does not look
+-- past the first `--out`, so the first value stands.
+abbrev pub outAfter : List (List ℕ) → List ℕ
+outAfter [] = []
+outAfter (opt ∷ []) = []
+outAfter (opt ∷ val ∷ rest) = cond (IsOutOption opt) val (outAfter rest)
+
+-- The value of `--out` in the arguments: the first argument is the program's own name.
+abbrev pub outPrefix : List (List ℕ) → List ℕ
+outPrefix [] = []
+outPrefix (_ ∷ rest) = outAfter rest
+
+-- ---- the two output files, from the prefix `--out` gave
+
+abbrev pub seriesSuffix : List ℕ
+seriesSuffix = [ 46, 115, 101, 114, 105, 101, 115, 46, 99, 115, 118, 46, 112, 97, 114, 116 ]
+
+abbrev pub seriesFinal : List ℕ
+seriesFinal = [ 46, 115, 101, 114, 105, 101, 115, 46, 99, 115, 118 ]
+
+abbrev pub summarySuffix : List ℕ
+summarySuffix = [ 46, 115, 117, 109, 109, 97, 114, 121, 46, 99, 115, 118, 46, 112, 97, 114, 116 ]
+
+abbrev pub summaryFinal : List ℕ
+summaryFinal = [ 46, 115, 117, 109, 109, 97, 114, 121, 46, 99, 115, 118 ]
+
+-- the `.part` names, as `File::create` takes them (with Unix's zero byte at the end)
+abbrev pub seriesPart : (pre : List ℕ) → List ℕ
+seriesPart pre = (pre ++ seriesSuffix) ++ [ 0 ]
+
+abbrev pub seriesName : (pre : List ℕ) → List ℕ
+seriesName pre = (pre ++ seriesFinal) ++ [ 0 ]
+
+abbrev pub summaryPart : (pre : List ℕ) → List ℕ
+summaryPart pre = (pre ++ summarySuffix) ++ [ 0 ]
+
+abbrev pub summaryName : (pre : List ℕ) → List ℕ
+summaryName pre = (pre ++ summaryFinal) ++ [ 0 ]
+
+-- ---- what a finished `.part` file looks like
+
+-- Its last two calls are a write that took at least one byte, and a close that succeeded.
+pub record IsFinished (calls : List Exchange) : Type 0 where
+  pub before : List Exchange
+  pub write : Exchange
+  pub close : Exchange
+  pub are_all : (before ++ [ write ]) ++ [ close ] ≡ calls
+  pub wrote : (descriptor : ℕ) × (bytes : List ℕ) × IsWrite descriptor bytes write × 0 < count_of write
+  pub closed : (descriptor code : ℕ) × IsClose descriptor close × (close.result ≡ pos code)
+
+-- ---- what the trace's session looks like
+
+-- It was opened, read at least once, and its last read came back with 0: the end of the file.
+pub record IsTraced (calls : List Exchange) : Type 0 where
+  pub path : List ℕ
+  pub opening : Exchange
+  pub reads : List Exchange
+  pub close : Exchange
+  pub are_all : (opening ∷ reads) ++ [ close ] ≡ calls
+  pub is_open : IsOpen path opening
+  pub has_reads : 0 < length reads
+  pub ended : (before : List Exchange) × (last : Exchange) × (descriptor size : ℕ)
+      × (before ++ [ last ] ≡ reads) × IsRead descriptor size last × (last.result ≡ pos 0)
+  pub closed : (descriptor code : ℕ) × IsClose descriptor close × (close.result ≡ pos code)
+
+-- ---- the calls
+
+pub data IsExpected (pre : List ℕ) (earlier : Log) (call : Exchange) : (session : ℕ) → Type 0 where
+  -- session 0: a line on the standard error stream
+  reports : (message : List ℕ) → IsWrite 2 message call → IsExpected pre earlier call 0
+  -- session 1: the trace file
+  opens : (path : List ℕ) → IsOpen path call → IsExpected pre earlier call 1
+  reads : (descriptor size : ℕ) → IsRead descriptor size call → IsExpected pre earlier call 1
+  -- session 2: the series `.part` file
+  createsSeries : IsCreate (seriesPart pre) call → IsExpected pre earlier call 2
+  writesSeries : (descriptor : ℕ) (bytes : List ℕ) → IsWrite descriptor bytes call
+      → IsExpected pre earlier call 2
+  -- session 3: the summary `.part` file
+  createsSummary : IsCreate (summaryPart pre) call → IsExpected pre earlier call 3
+  writesSummary : (descriptor : ℕ) (bytes : List ℕ) → IsWrite descriptor bytes call
+      → IsExpected pre earlier call 3
+  -- sessions 4 and 5: the two renames, only when both files are finished
+  renamesSeries : IsRename (seriesPart pre) (seriesName pre) call
+      → IsFinished (history 2 earlier) → IsFinished (history 3 earlier)
+      → IsExpected pre earlier call 4
+  renamesSummary : IsRename (summaryPart pre) (summaryName pre) call
+      → IsFinished (history 2 earlier) → IsFinished (history 3 earlier)
+      → IsExpected pre earlier call 5
+  -- a close: of the trace (session 1), of the series `.part` file (session 2) or of the summary
+  -- `.part` file (session 3).  No other session takes a close, so a call of session 0 is a write
+  -- to the standard error stream and one of sessions 4 and 5 is a rename.
+  closesTrace : (descriptor : ℕ) → IsClose descriptor call → IsExpected pre earlier call 1
+  closesSeries : (descriptor : ℕ) → IsClose descriptor call → IsExpected pre earlier call 2
+  closesSummary : (descriptor : ℕ) → IsClose descriptor call → IsExpected pre earlier call 3
+
+-- ---- the claim, as a predicate on the log
+
+abbrev pub AllExpected : (pre : List ℕ) → Log → Type 0
+AllExpected pre no_calls = Unit {0}
+AllExpected pre (then_call earlier session call) =
+    AllExpected pre earlier × IsExpected pre earlier call session
+
+abbrev pub ClaimsOf : (pre : List ℕ) → (log : Log) → Type 0
+ClaimsOf pre log = AllExpected pre log
+
+abbrev pub Claims : (log : Log) → Type 0
+Claims log = (pre : List ℕ) × ClaimsOf pre log
+
+-- ---- what `Exits` says of the log at the end
+
+abbrev pub is_rename : Exchange → Bool
+is_rename call = is_named "renameat2" call.request.name
+
+abbrev pub is_report : Exchange → Bool
+is_report call =
+    is_named "write" call.request.name && eqb (get_or call.request.arguments 0 0) 2
+
+-- The own calls that are writes to the standard error stream, in order.
+abbrev pub writtenReports : List Exchange → List Exchange
+writtenReports [] = []
+writtenReports (call ∷ rest) =
+    cond (is_report call) (call ∷ writtenReports rest) (writtenReports rest)
+
+-- The own calls that are renames, in order.
+abbrev pub writtenRenames : List Exchange → List Exchange
+writtenRenames [] = []
+writtenRenames (call ∷ rest) =
+    cond (is_rename call) (call ∷ writtenRenames rest) (writtenRenames rest)
+
+-- A line of the form `core: E<nn>: <detail>` (REQ-E-7) or `kvtrace: E<nn> line <n>: <detail>`.
+abbrev pub IsReported : (message : List ℕ) → Type 0
+IsReported message =
+    ((d1 d2 : ℕ) × (detail : List ℕ)
+      × (48 ≤ d1) × (d1 ≤ 57) × (48 ≤ d2) × (d2 ≤ 57)
+      × (message ≡ ((([ 99, 111, 114, 101, 58, 32, 69 ] ++ [ d1, d2 ]) ++ [ 58, 32 ]) ++ detail) ++ [ 10 ]))
+  ⊎ ((d1 d2 : ℕ) × (line : List ℕ) × (detail : List ℕ)
+      × (48 ≤ d1) × (d1 ≤ 57) × (48 ≤ d2) × (d2 ≤ 57)
+      × (0 < length line)
+      × (message ≡ ((((([ 107, 118, 116, 114, 97, 99, 101, 58, 32, 69 ] ++ [ d1, d2 ])
+            ++ [ 32, 108, 105, 110, 101, 32 ]) ++ line) ++ [ 58, 32 ]) ++ detail) ++ [ 10 ]))
+
+-- A message of the environment (REQ-E-6: outside the contract): one of the fixed lines.
+abbrev pub IsNoted : (message : List ℕ) → Type 0
+IsNoted message =
+    (message ≡ [ 99, 111, 114, 101, 58, 32, 99, 97, 110, 110, 111, 116, 32, 114, 101, 97, 100,
+                 32, 116, 104, 101, 32, 116, 114, 97, 99, 101, 32, 102, 105, 108, 101, 10 ])
+  ⊎ (message ≡ [ 99, 111, 114, 101, 58, 32, 116, 104, 101, 32, 116, 114, 97, 99, 101, 32, 105,
+                 115, 32, 116, 111, 111, 32, 108, 97, 114, 103, 101, 10 ])
+  ⊎ (message ≡ [ 99, 111, 114, 101, 58, 32, 116, 104, 101, 32, 114, 101, 97, 99, 104, 32, 109,
+                 111, 100, 101, 108, 32, 105, 115, 32, 110, 111, 116, 32, 105, 109, 112, 108,
+                 101, 109, 101, 110, 116, 101, 100, 32, 105, 110, 32, 116, 104, 105, 115, 32,
+                 98, 117, 105, 108, 100, 10 ])
+  ⊎ (message ≡ [ 99, 111, 114, 101, 58, 32, 99, 97, 110, 110, 111, 116, 32, 119, 114, 105, 116,
+                 101, 32, 116, 104, 101, 32, 111, 117, 116, 112, 117, 116, 10 ])
+  ⊎ (message ≡ [ 99, 111, 114, 101, 58, 32, 116, 104, 101, 32, 116, 114, 97, 99, 101, 32, 112,
+                 97, 116, 104, 32, 105, 115, 32, 110, 111, 116, 32, 116, 101, 120, 116, 10 ])
+  ⊎ (message ≡ [ 99, 111, 114, 101, 58, 32, 116, 104, 101, 32, 111, 117, 116, 112, 117, 116, 32,
+                 112, 114, 101, 102, 105, 120, 32, 105, 115, 32, 110, 111, 116, 32, 116, 101, 120,
+                 116, 10 ])
+
+-- Both files were written, closed and renamed; the trace was read to its end; nothing on stderr.
+abbrev pub IsProduced : (log : Log) → Type 0
+IsProduced log =
+    (pre : List ℕ)
+  × IsTraced (history 1 log)
+  × IsFinished (history 2 log)
+  × IsFinished (history 3 log)
+  × ((r : Exchange) × (history 4 log ≡ [ r ]) × IsRename (seriesPart pre) (seriesName pre) r)
+  × ((r : Exchange) × (history 5 log ≡ [ r ]) × IsRename (summaryPart pre) (summaryName pre) r)
+  × (writtenReports (own_calls log) ≡ [])
+
+-- The bytes a write call took: the first `count_of` bytes of the `sent` of its request (what the
+-- write took, not the bytes it offered).  A short write took a prefix, and the next call offers the
+-- rest, so the calls joined give the exact line.  Also the bytes of a list of them, joined in
+-- order.
+abbrev pub writeBytes : Exchange → List ℕ
+writeBytes call = take (count_of call) (get_or call.request.sent 0 [])
+
+abbrev pub joinedReports : List Exchange → List ℕ
+joinedReports [] = []
+joinedReports (call ∷ rest) = writeBytes call ++ joinedReports rest
+
+-- The bytes the standard error stream took in session 0, joined in the order of the calls.
+abbrev pub reportLine : (log : Log) → List ℕ
+reportLine log = joinedReports (writtenReports (history 0 log))
+
+-- One line on stderr (in one write, or in several that join to it: a short write is not a
+-- failure), and no rename.
+abbrev pub IsRefused : (log : Log) → Type 0
+IsRefused log =
+    ((message : List ℕ)
+      × (reportLine log ≡ message)
+      × (IsReported message ⊎ IsNoted message))
+  × (writtenRenames (own_calls log) ≡ [])
+
+abbrev pub Exits : (status : ℕ) → Log → Type 0
+Exits status log =
+    Claims log
+  × (((status ≡ 0) × IsProduced log) ⊎ ((status ≢ 0) × IsRefused log))
